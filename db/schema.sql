@@ -108,3 +108,4 @@ GROUP BY e.snapshot_id, e.primary_id, e.name_en;
 -- 迁移：在上面的基线之上按序应用，新库与已有库走同一份 SQL
 \ir migrations/0001_provenance_guards.sql
 \ir migrations/0002_resolver.sql
+\ir migrations/0003_mechanism.sql

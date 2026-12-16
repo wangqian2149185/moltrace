@@ -1,4 +1,4 @@
-"""从完整快照截取解析层测试样本（真实记录，内容原样）。
+"""从完整快照截取解析层与机制层测试样本（真实记录，内容原样）。
 
 用法：python tests/fixtures/make_resolver_fixture.py data/raw/<snapshot_id>
 """
@@ -66,6 +66,7 @@ def main(raw: Path, out: Path) -> None:
     tables = ("molecule_dictionary", "compound_structures", "molecule_hierarchy")
     for t in (*tables, "molecule_synonyms"):
         subset(f"chembl/{t}.jsonl.gz", lambda r: r["molregno"] in regs)
+    mechanisms(raw, regs, subset, lines)
     cids: set[str] = set()
 
     def keep_map(p: list[str]) -> bool:
@@ -82,6 +83,32 @@ def main(raw: Path, out: Path) -> None:
     for t in ("ids", "cas", "names_zh"):
         subset(f"wikidata/{t}.jsonl.gz", lambda r: r["item"] in items)
     print(json.dumps({"molecules": len(regs), "cids": len(cids), "wikidata_items": len(items)}))
+
+
+def mechanisms(raw: Path, regs: set[str], subset, lines) -> None:
+    """T3：样本分子的机制，及其靶点、成员蛋白。"""
+
+    def rows(table: str, field: str, values: set[str]) -> list[dict]:
+        return [r for r in read_table(raw / f"chembl/{table}.jsonl.gz") if r[field] in values]
+
+    mechs = rows("drug_mechanism", "molregno", regs)
+    tids = {m["tid"] for m in mechs if m["tid"]}
+    comp_ids = {r["component_id"] for r in rows("target_components", "tid", tids)}
+    accessions = {r["accession"] for r in rows("component_sequences", "component_id", comp_ids)}
+    for table, field, values in (
+        ("drug_mechanism", "molregno", regs),
+        ("mechanism_refs", "mec_id", {m["mec_id"] for m in mechs}),
+        ("target_dictionary", "tid", tids),
+        ("target_components", "tid", tids),
+        ("component_sequences", "component_id", comp_ids),
+        ("variant_sequences", "variant_id", {m["variant_id"] for m in mechs}),
+    ):
+        subset(f"chembl/{table}.jsonl.gz", lambda r, f=field, v=values: r[f] in v)
+    lines(
+        "uniprot/human_reviewed.jsonl.gz",
+        lambda p: json.loads("\t".join(p))["primaryAccession"] in accessions,
+        header=False,
+    )
 
 
 if __name__ == "__main__":

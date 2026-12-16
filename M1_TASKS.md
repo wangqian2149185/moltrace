@@ -95,7 +95,7 @@ CREATE INDEX ON synonym (snapshot_id, term_norm);
 - [x] 母体取 ChEMBL `molecule_hierarchy`。InChIKey 前 14 位只用于列候选，**不能**匹配盐型（见 DECISIONS.md）
 - [x] 建立 `compound.parent_id` 指向母体；靶点与通路**一律挂在母体上**
 - [x] UI 展示用户输入的具体盐型，但数据查询走母体
-- [ ] 测试：`氯吡格雷` vs `硫酸氢氯吡格雷` 必须解析到同一母体（英文名已通过；中文盐型名在现有数据源中无记录，待定）
+- [x] 测试：`氯吡格雷` vs `硫酸氢氯吡格雷` 必须解析到同一母体（英文名已通过；中文盐型名在现有数据源中无记录，Mason 已接受此缺口，提示用户改用 CAS 号）
 
 ### T2.3 · CAS 的特殊处理
 - [x] CAS 命中后**必须二次确认**（PubChem 的 CAS 来自 synonym 聚合，非权威）
@@ -108,26 +108,26 @@ CREATE INDEX ON synonym (snapshot_id, term_norm);
 **验收**（硬性，不通过不进 T3）：
 - [x] 黄金集 8 个分子全部解析到正确 InChIKey
 - [x] `对乙酰氨基酚` / `acetaminophen` / `paracetamol` / `APAP` / `103-90-2` / `CC(=O)Nc1ccc(O)cc1` / `CHEMBL112` / `1983` 全部命中同一条记录
-- [ ] 盐型测试通过（同上，仅剩中文盐型名）
+- [x] 盐型测试通过（中文盐型名除外，缺口已接受，同上）
 - [x] 构造 10 个无效输入，全部返回正确的失败类型，无一例外抛异常或静默返回空
 
 ---
 
 ## T3 · ChEMBL 机制 adapter（药效学，A 级）
 
-- [ ] 从 fetch 层提取的 `data/raw/<snapshot_id>/chembl/*.jsonl.gz` 读 `drug_mechanism` + `action_type` + `mechanism_refs`
-- [ ] 每条机制 → 一条 edge：`class='pharmacodynamics'`，`interaction` 直接取 `action_type`（受控词表，**不要自己造词**）
-- [ ] `mechanism_refs` → `evidence` 表（kind='pmid'）
-- [ ] `edge_source.share_alike = true`（ChEMBL 是 CC BY-SA 3.0）
+- [x] 从 fetch 层提取的 `data/raw/<snapshot_id>/chembl/*.jsonl.gz` 读 `drug_mechanism` + `action_type` + `mechanism_refs`
+- [x] 每条机制 → 一条 edge：`class='pharmacodynamics'`，`interaction` 直接取 `action_type`（受控词表，**不要自己造词**）
+- [x] `mechanism_refs` → `evidence` 表（PubMed 为 kind='pmid'，其余类型的取舍见 DECISIONS.md）
+- [x] `edge_source.share_alike = true`（ChEMBL 是 CC BY-SA 3.0）
 
 ### T3.1 · 蛋白家族展开 ⚠️
 ChEMBL 的 `target_chembl_id` 可能指向**蛋白家族或复合物**，不是单个蛋白。
 
-- [ ] 读 `target_components` 把家族/复合物展开到具体 UniProt accession
-- [ ] 展开后的每条边保留"原始靶点是家族"的标记，UI 上归组显示
-- [ ] 测试：CHEMBL112 → CHEMBL2094253（Cyclooxygenase）必须展开为 PTGS1 (P23219) 与 PTGS2 (P35354) 两个节点
+- [x] 读 `target_components` 把家族/复合物展开到具体 UniProt accession
+- [x] 展开后的每条边保留"原始靶点是家族"的标记，UI 上归组显示（标记已入库，归组显示在 T7 做）
+- [x] 测试：CHEMBL112 → CHEMBL2094253（Cyclooxygenase）必须展开为 PTGS1 (P23219) 与 PTGS2 (P35354) 两个节点
 
-**验收**：对乙酰氨基酚产出 3 条机制、展开后 4 个蛋白节点、8 条 PMID 证据，与 `tests/fixtures/chembl_CHEMBL112.json` 逐字段匹配。
+**验收**：对乙酰氨基酚产出 3 条机制、展开后 4 个蛋白节点、8 条 PMID 证据（按机制计；COX 的 5 篇展开后同时支持两条边，边级共 13 行），与 `tests/fixtures/chembl_CHEMBL112.json` 逐字段匹配。
 
 ---
 

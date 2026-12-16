@@ -96,3 +96,28 @@
 - 检索键去空格与标点，但保留旋光标记 (+)/(-)/(±) 与数字间的分隔符，避免把不同物质压成同一个键。
 **局限**：`硫酸氢氯吡格雷` 在现有数据源中没有记录，解析为"不在本快照收录范围"。不按"硫酸氢"等字样拆名推断。
 **影响**：`resolver/`；`tests/test_resolver.py`。
+
+## 2026-12-16 · 不新增 NMPA 目录，接受中文盐型名缺口
+**理由**：现有白名单数据源没有中文盐型名。NMPA 目录可以补上，Mason 决定不加。
+**决策**：`硫酸氢氯吡格雷` 这类名称返回"不在本快照收录范围"，并提示用户改用 CAS 号。
+**影响**：`resolver/`；M1_TASKS T2.2。
+
+## 2026-12-16 · ChEMBL 机制如何成为药效学边
+**决策**：
+- 一条边 = 母体分子 + 人类 reviewed 蛋白 + `action_type` 原词。盐型与母体的记录合并为一条边，每条来源记录各留一行 `edge_source`，注明原本属于哪个形式。
+- 靶点为家族、复合物等时，按 `target_components` 展开。原始靶点的 ID、名称、类型与成员总数保留在 `edge_source`。**来源库策展的是"作用于该家族/复合物"，不是"分别作用于每个成员"**，因此 UI 必须归组显示，不得把成员当作各自独立的策展结论。
+- `homologue` 不为 0 的成员是来源库用同源蛋白代替的，按 R1 不采用。
+- 来源限定的突变型与策展备注原样保留（如对乙酰氨基酚对 TRPV1 的作用来自代谢物 AM404），UI 须显示。
+**影响**：`etl/normalize/mechanisms.py`；`db/migrations/0003_mechanism.sql`；T7 须归组显示。
+
+## 2026-12-16 · 哪些 ChEMBL 引用算证据
+**决策**：
+- 采用 PubMed、PMC、DOI、专利，以及监管文件 FDA、DailyMed（FDA 说明书）、EMA、HMA、PMDA。`evidence.kind` 因此增加 `pmcid`。
+- 不采用 Wikipedia、KEGG（许可禁止）、ISBN、ClinicalTrials、Expert、BNF、IUPHAR 及 Other 等其余类型，因为它们不在 R3 列出的可验证证据之内。
+- 没有可采用引用的边，以 ChEMBL 机制记录 ID 作证据（kind=`db_record`）。R3 允许这样做，但 UI 须按 R2 第 4 类注明"无文献引用"。
+**影响**：`etl/normalize/mechanisms.py`；T7。
+
+## 2026-12-16 · 画不成边的机制记录必须留下原因
+**理由**：顺铂的靶点是 DNA，抗生素的靶点属于细菌。只说"无靶点记录"与事实不符（R2）。
+**决策**：`mechanism_gap` 逐条记录原因：来源未指明靶点、无动作类型、靶点非人类、靶点非蛋白、靶点无组成蛋白、成员不在 UniProt 人类 reviewed 集合、成员为同源替代。没有 InChIKey 的分子不在此表，解析时已返回 `no_structure_identifier`。
+**影响**：`mechanism_gap`；T6 的 `gaps[]` 与 T7 的无数据文案。

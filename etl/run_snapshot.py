@@ -1,6 +1,6 @@
 """MolTrace snapshot 编排：fetch → normalize → merge → precompute。
 
-已实现：fetch（T1）、normalize 的分子解析部分（T2）。merge / precompute 仍为空实现。
+已实现：fetch（T1）、normalize 的分子解析（T2）与 ChEMBL 机制（T3）。merge / precompute 仍为空实现。
 --dry-run 跑空流程，不下载，仅写一条 snapshot 记录。
 
 约定：
@@ -25,6 +25,7 @@ sys.path.insert(0, str(REPO_ROOT))  # 允许 python etl/run_snapshot.py 直接�
 from etl.fetch.common import source_version  # noqa: E402
 from etl.fetch.sources import FETCHERS, fetch_source  # noqa: E402
 from etl.normalize.compounds import load_compounds  # noqa: E402
+from etl.normalize.mechanisms import load_mechanisms  # noqa: E402
 
 # M1 需要的源（见 M1_TASKS.md T1）。新增源前必须更新 DATA_SOURCES.md 并记入 DECISIONS.md。
 M1_SOURCES: tuple[str, ...] = tuple(FETCHERS)
@@ -63,9 +64,10 @@ def stage_normalize(ctx: RunContext) -> None:
         return
     import psycopg
 
-    with psycopg.connect(ctx.dsn) as conn:
-        stats = load_compounds(conn, ctx.snapshot_id, ctx.raw_dir)
-    ctx.log.append(f"normalize compounds: {stats}")
+    for name, load in (("compounds", load_compounds), ("mechanisms", load_mechanisms)):
+        with psycopg.connect(ctx.dsn) as conn:
+            stats = load(conn, ctx.snapshot_id, ctx.raw_dir)
+        ctx.log.append(f"normalize {name}: {stats}")
 
 
 def stage_merge(ctx: RunContext) -> None:
