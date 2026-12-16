@@ -1,0 +1,16 @@
+# 数据快照：体量大且可重建，不进版本库
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# 环境
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 系统
+.DS_Store

@@ -1,0 +1,116 @@
+"""MolTrace snapshot 编排：fetch → normalize → merge → precompute。
+
+T0 阶段只有骨架：各阶段为空实现，--dry-run 跑通空流程并写一条 snapshot 记录。
+
+约定：
+- source_versions 中值为 None 表示"本次未获取"（未查询），不是"无此源"。
+  这与 entity.pdb_ids 的 NULL/空数组语义一致：NULL = 未知，不得填近似值。
+- 同一 snapshot_id 重跑幂等：snapshot 记录已存在则不覆盖。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = REPO_ROOT / "data"
+
+# M1 需要的源（见 M1_TASKS.md T1）。新增源前必须更新 DATA_SOURCES.md 并记入 DECISIONS.md。
+M1_SOURCES: tuple[str, ...] = ("chembl", "uniprot", "pubchem", "uberon", "go", "anatomogram")
+
+STAGES: tuple[str, ...] = ("fetch", "normalize", "merge", "precompute")
+
+
+@dataclass
+class RunContext:
+    snapshot_id: str
+    dry_run: bool
+    raw_dir: Path
+    slices_dir: Path
+    # None = 未获取。fetch 阶段填入 {"version":..., "sha256":..., "fetched_at":...}
+    source_versions: dict[str, dict | None] = field(default_factory=dict)
+    log: list[str] = field(default_factory=list)
+
+
+def stage_fetch(ctx: RunContext) -> None:
+    ctx.source_versions = {s: None for s in M1_SOURCES}
+    ctx.log.append(f"fetch: {'skipped (dry-run)' if ctx.dry_run else 'no adapters yet'}")
+
+
+def stage_normalize(ctx: RunContext) -> None:
+    ctx.log.append("normalize: no adapters yet")
+
+
+def stage_merge(ctx: RunContext) -> None:
+    ctx.log.append("merge: no adapters yet")
+
+
+def stage_precompute(ctx: RunContext) -> None:
+    ctx.log.append("precompute: no slices yet")
+
+
+STAGE_FUNCS = {
+    "fetch": stage_fetch,
+    "normalize": stage_normalize,
+    "merge": stage_merge,
+    "precompute": stage_precompute,
+}
+
+
+def write_snapshot_record(ctx: RunContext, dsn: str) -> bool:
+    """写入 snapshot 记录。返回 True 表示新插入，False 表示已存在（幂等跳过）。"""
+    import psycopg
+
+    notes = "dry-run: empty pipeline" if ctx.dry_run else None
+    with psycopg.connect(dsn) as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO snapshot (id, source_versions, notes)
+            VALUES (%s, %s::jsonb, %s)
+            ON CONFLICT (id) DO NOTHING
+            """,
+            (ctx.snapshot_id, json.dumps(ctx.source_versions, sort_keys=True), notes),
+        )
+        return cur.rowcount == 1
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="MolTrace snapshot ETL")
+    p.add_argument("--snapshot-id", help="快照 ID，如 2026-12-chembl37-uniprot2026_05；dry-run 默认 'dry-run'")
+    p.add_argument("--dry-run", action="store_true", help="跑空流程，不下载、不转换，仅写 snapshot 记录")
+    p.add_argument("--fetch-only", action="store_true", help="只执行 fetch 阶段（T1）")
+    p.add_argument("--dsn", default=os.environ.get("MOLTRACE_DSN", "dbname=moltrace"))
+    return p.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    snapshot_id = args.snapshot_id or ("dry-run" if args.dry_run else None)
+    if not snapshot_id:
+        print("error: --snapshot-id is required unless --dry-run", file=sys.stderr)
+        return 2
+
+    ctx = RunContext(
+        snapshot_id=snapshot_id,
+        dry_run=args.dry_run,
+        raw_dir=DATA_DIR / "raw" / snapshot_id,
+        slices_dir=DATA_DIR / "slices" / snapshot_id,
+    )
+    stages = ("fetch",) if args.fetch_only else STAGES
+    for name in stages:
+        STAGE_FUNCS[name](ctx)
+
+    inserted = write_snapshot_record(ctx, args.dsn)
+    for line in ctx.log:
+        print(line)
+    print(f"snapshot '{ctx.snapshot_id}': {'inserted' if inserted else 'already exists (unchanged)'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

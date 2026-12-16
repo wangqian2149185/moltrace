@@ -1,0 +1,150 @@
+# DATA_SOURCES.md — MolTrace 数据源清单与接入方式
+
+核实时间：2026-12-16。许可条款会变，每次大版本前重新核实一遍。
+
+---
+
+## 1. 分子解析层（name / CAS / SMILES → 标识符）
+
+| 源 | 端点 | 说明 |
+|---|---|---|
+| PubChem PUG-REST | `pubchem.ncbi.nlm.nih.gov/rest/pug/` | name/SMILES/InChIKey → CID。**对自动抓取 robots-disallowed**，批量走 FTP：`ftp.ncbi.nlm.nih.gov/pubchem/` |
+| UniChem | `ebi.ac.uk/unichem/` | 跨库 ID 映射的权威入口，优先于自写匹配 |
+| ChEBI | EBI | 小分子本体，代谢物首选 |
+| ChEMBL | `ebi.ac.uk/chembl/api/data/` | molecule 端点，药物名与 synonym |
+| RxNorm | NLM | 临床药名、复方制剂拆解 |
+
+**坑**：CAS 号在 PubChem 中来自 synonym 聚合，非权威；一个 CAS 可能命中多个 CID（盐型、水合物）。必须做盐型/母体归一（parent compound）后再查靶点。
+
+---
+
+## 2. 药物作用机制层（药效学）
+
+### ChEMBL — 主力，A 级
+- 端点：`https://www.ebi.ac.uk/chembl/api/data/mechanism?molecule_chembl_id={id}&format=json`
+- 字段：`mechanism_of_action`、`action_type`、`target_chembl_id`、`mechanism_refs[]`
+- `action_type` 是受控词表（agonist / inhibitor / opener / degrader / blocker …），直接作为边的类型，不要自己造词
+- 许可：CC BY-SA 3.0（ShareAlike，见 CLAUDE.md §2）
+- 批量：下载 SQLite/Postgres dump，不要靠 REST 遍历
+
+**实测样例**（对乙酰氨基酚 CHEMBL112，3 条记录）：
+- Cyclooxygenase inhibitor / INHIBITOR / CHEMBL2094253 → 5 条 PMID
+- Anandamide amidohydrolase inhibitor / INHIBITOR / CHEMBL2243 → 1 条 PMID
+- Vanilloid receptor opener / OPENER / CHEMBL4794 → 2 条 PMID
+
+注意：ChEMBL 的靶点可能是**蛋白家族或复合物**（如 CHEMBL2094253 = Cyclooxygenase，涵盖 PTGS1+PTGS2），渲染时必须展开到具体 UniProt 成员，不要把家族当单个蛋白画。
+
+### Open Targets — 交叉验证
+- GraphQL：`https://api.platform.opentargets.org/api/v4/graphql`，无需鉴权
+- 批量：FTP / BigQuery / AWS Open Data
+- 许可：开放，学术与商业均可，需引用
+- 用途：`mechanismsOfAction`、靶点-疾病、药理警戒；与 ChEMBL 不一致时标记冲突，不要自动择一
+
+### Guide to PHARMACOLOGY (IUPHAR/BPS)
+- 受体与配体的权威定量数据，补充 ChEMBL 覆盖不到的受体药理
+
+---
+
+## 3. 药代/代谢通路层
+
+### PharmGKB — PK/PD 策展通路，A 级
+- 通路页：`pharmgkb.org/pathway/{PA_id}`，每条通路提供 PDF 图 + TSV + BioPAX（部分有 GPML）
+- 内容：药物如何被代谢（PK）/ 如何起效（PD），标出关键药物基因
+- 许可：CC BY-SA 4.0（ShareAlike）
+- **接入方式：走官方 Downloads 批量包，不要调 API**（`api.pharmgkb.org` 在受限网络下不稳定）
+
+### PathBank — 器官/细胞器注释最全
+- `pathbank.org`，Open Database License
+- 下载：SVG/PNG 图像 + BioPAX / SBGN / SBML / PWML；化合物与蛋白复合物信息
+- 关键优势：每条通路带**器官、细胞器、亚细胞区室、辅因子、分子定位**注释 —— 这是"肝脏背景图"需求的直接数据来源
+- 2.0 版强化了药物代谢与药物作用机制通路
+- 注意：>95% 的通路不在其他库中，覆盖面大但需要与 Reactome 做去重
+
+### Reactome — 通路骨架，A 级
+- ContentService：`https://reactome.org/ContentService/`（**robots-disallowed，ETL 走官方下载页/FTP**）
+- 关键字段：`compartment`（亚细胞区室）、`literatureReference`（文献）—— 直接满足两项核心需求
+- 层级：TopLevelPathway → Pathway → Reaction → PhysicalEntity，天然适合做"全局灰底 + 局部高亮"的分层缩放
+- 许可：注释 CC0，代码 CC BY 4.0
+- ⚠️ **不要碰 Functional Interaction (FI) Network**（含授权 KEGG 注释，不可再分发）
+
+### WikiPathways
+- CC0，GPML 格式，社区策展，用于补 Reactome/PathBank 的空缺
+
+---
+
+## 4. 毒理层
+
+### AOP-Wiki — 毒理级联的理想结构
+- 结构：Stressor → MIE（分子起始事件）→ KE（关键事件，带生物组织层级）→ KER（关键事件关系）→ AO（不良结局）
+- 这正好对应"级联反应"需求，而且**层级标注**（Molecular / Cellular / Tissue / Organ / Individual / Population）可直接映射到 UBERON 与 GO-CC
+- 下载：全量 XML（季度存档 + 每晚导出 `aopwiki.org/downloads/aop-wiki-xml.gz`）；另有 RDF/SPARQL 端点
+- 注意：未关联到 AOP 的孤立 KE/KER 不在 XML 导出中
+
+### 补充
+- **CTD**（Comparative Toxicogenomics Database）：化学物-基因-疾病关系，带 PMID
+- **EPA CompTox / ToxCast**：高通量筛选数据，可作为"硬性指标"证据类型
+- **T3DB**：毒素与毒性靶点
+
+---
+
+## 5. 蛋白与结构层
+
+### UniProt — 可用，REST 稳定
+- `https://rest.uniprot.org/uniprotkb/{accession}.json?fields=...`
+- 批量查询：`/uniprotkb/search?query=accession:(P1 OR P2)&fields=...`（注意 URL 长度上限，分批）
+- 关键字段：`cc_subcellular_location`（亚细胞定位，含翻译后转运等细节）、`xref_pdb`（PDB 交叉引用）
+- 许可：CC BY 4.0
+
+**实测注意**：人源 UGT1A1、UGT1A6、FAAH 在 UniProt 中**没有 PDB 交叉引用**。
+这类情况必须显示「无结构数据」，不得用同源模型或非人源结构顶替（R1）。
+
+### RCSB PDB
+- 结构详情与图片链接：`https://www.rcsb.org/structure/{pdb_id}`
+- 原型中只存 PDB ID + 链接，不下载结构文件
+
+---
+
+## 6. 解剖与本体层
+
+### EBI anatomogram — 人体器官 SVG
+- npm：`@ebi-gene-expression-group/anatomogram`（代码 Apache-2.0；SVG 资源随 Expression Atlas 以 **CC BY 4.0** 发布，必须署名）
+- 人类文件：`homo_sapiens.male.svg` / `.female.svg` / `.brain.svg`
+- 每个器官路径的 `id` 就是 **UBERON ID**（如 `UBERON_0002107` = 肝脏）→ 与通路的器官注释直接对齐，无需手工映射
+- ⚠️ **坑**：部分器官（肾、脑、肺、心）的路径带祖先 `transform`（matrix/translate）。直接取 `d` 会错位，必须把变换链展平或连同 transform 一起渲染
+- 原型中已抽取 12 个器官，含展平后的包围盒，总计约 49KB
+
+### 本体
+- UBERON（器官/组织）、GO Cellular Component（亚细胞）、EFO（疾病/表型）
+
+---
+
+## 7. 文献层
+
+- **Europe PMC REST**：`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=...`，用于把 PMID 渲染成"作者/期刊/年份/标题"
+- 严格限制：**只渲染数据库自带的 PMID，不做自由检索补全**。否则等于用检索结果替数据库下结论，违反 R1
+
+---
+
+## 8. 明确排除
+
+| 源 | 原因 |
+|---|---|
+| KEGG | API/下载的商业与再分发受授权限制 |
+| DrugBank | CC BY-NC 4.0 非商用；2026 年起学术版下载暂停（官方称正在更新分发方式） |
+| Reactome FI Network | 含授权 KEGG 注释，不可再分发 |
+
+---
+
+## 9. ETL 节奏建议
+
+| 源 | 更新频率 | 拉取方式 |
+|---|---|---|
+| ChEMBL | 季度 | 完整 dump |
+| Reactome | 季度 | 下载页全量 |
+| PathBank | 不定期 | 全量包 |
+| PharmGKB | 月 | Downloads 批量 |
+| UniProt | 每 8 周 | 人类 reviewed 子集 |
+| AOP-Wiki | 季度 | XML 存档 |
+| Open Targets | 季度 | FTP release |
+
+每次全量重建生成新的 `snapshot_version`，旧版本保留至少两代以便回滚与对比。

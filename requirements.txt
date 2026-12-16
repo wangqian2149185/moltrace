@@ -1,0 +1,6 @@
+psycopg[binary]==3.3.10
+httpx==0.29.0
+lxml==6.2.1
+pydantic==2.14.4
+pytest==9.2.0
+rdkit==2026.9.3
