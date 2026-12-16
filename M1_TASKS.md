@@ -51,18 +51,19 @@ moltrace/
 
 | 源 | 获取方式 | 大致体量 |
 |---|---|---|
-| ChEMBL | FTP `ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/latest/`，取 SQLite dump | 数 GB |
+| ChEMBL | `ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/`，取 MySQL dump，按表提取后删除原始包 | 2.1 GB |
+| UniChem | `ftp.ebi.ac.uk/pub/databases/chembl/UniChem/data/wholeSourceMapping/src_id1/src1src22.txt.gz`（ChEMBL ↔ PubChem CID） | 23 MB |
 | UniProt | 人类 reviewed 子集（Swiss-Prot, taxonomy 9606） | 数百 MB |
-| PubChem | FTP `ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/`，取 `CID-InChI-Key` 与 `CID-Synonym-filtered` | ~1–2 GB |
+| PubChem | FTP `ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/`，只取 `CID-Synonym-filtered`，筛选 ChEMBL 已收录分子后删除原始包 | 1.0 GB |
 | UBERON | `purl.obolibrary.org/obo/uberon.obo` | 数十 MB |
-| GO | `purl.obolibrary.org/obo/go-basic.obo` | 数十 MB |
+| GO | `current.geneontology.org/ontology/go-basic.obo`（purl 地址 2026-12-16 实测 404） | 数十 MB |
 | anatomogram | `npm pack @ebi-gene-expression-group/anatomogram` | ~5 MB |
 
 > 路径与文件名在首次运行时核对一遍再写死；体量为量级参考。
 
-- [ ] 每个 fetch 记录下载时间、文件 sha256、源版本号，写入 `snapshot.source_versions`
-- [ ] 支持断点续传与"已存在则跳过"
-- [ ] ❌ 不要写任何爬虫。Reactome ContentService 与 PubChem PUG-REST 对自动抓取 robots-disallowed
+- [x] 每个 fetch 记录下载时间、文件 sha256、源版本号，写入 `snapshot.source_versions`
+- [x] 支持断点续传与"已存在则跳过"
+- [x] ❌ 不要写任何爬虫。Reactome ContentService 与 PubChem PUG-REST 对自动抓取 robots-disallowed
 
 **验收**：`run_snapshot.py --fetch-only` 从零跑通，`data/raw/` 下文件齐全且校验和匹配。
 
@@ -114,7 +115,7 @@ CREATE INDEX ON synonym (snapshot_id, term_norm);
 
 ## T3 · ChEMBL 机制 adapter（药效学，A 级）
 
-- [ ] 从 SQLite dump 读 `drug_mechanism` + `action_type` + `mechanism_refs`
+- [ ] 从 fetch 层提取的 `data/raw/<snapshot_id>/chembl/*.jsonl.gz` 读 `drug_mechanism` + `action_type` + `mechanism_refs`
 - [ ] 每条机制 → 一条 edge：`class='pharmacodynamics'`，`interaction` 直接取 `action_type`（受控词表，**不要自己造词**）
 - [ ] `mechanism_refs` → `evidence` 表（kind='pmid'）
 - [ ] `edge_source.share_alike = true`（ChEMBL 是 CC BY-SA 3.0）

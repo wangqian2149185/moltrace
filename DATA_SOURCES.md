@@ -9,7 +9,7 @@
 | 源 | 端点 | 说明 |
 |---|---|---|
 | PubChem PUG-REST | `pubchem.ncbi.nlm.nih.gov/rest/pug/` | name/SMILES/InChIKey → CID。**对自动抓取 robots-disallowed**，批量走 FTP：`ftp.ncbi.nlm.nih.gov/pubchem/` |
-| UniChem | `ebi.ac.uk/unichem/` | 跨库 ID 映射的权威入口，优先于自写匹配 |
+| UniChem | `ebi.ac.uk/unichem/` | 跨库 ID 映射的权威入口，优先于自写匹配。批量映射文件在 `ftp.ebi.ac.uk/pub/databases/chembl/UniChem/data/wholeSourceMapping/` |
 | ChEBI | EBI | 小分子本体，代谢物首选 |
 | ChEMBL | `ebi.ac.uk/chembl/api/data/` | molecule 端点，药物名与 synonym |
 | RxNorm | NLM | 临床药名、复方制剂拆解 |
@@ -25,7 +25,7 @@
 - 字段：`mechanism_of_action`、`action_type`、`target_chembl_id`、`mechanism_refs[]`
 - `action_type` 是受控词表（agonist / inhibitor / opener / degrader / blocker …），直接作为边的类型，不要自己造词
 - 许可：CC BY-SA 3.0（ShareAlike，见 CLAUDE.md §2）
-- 批量：下载 SQLite/Postgres dump，不要靠 REST 遍历
+- 批量：下载 dump，不要靠 REST 遍历。实际使用 MySQL dump（2.1 GB，纯文本 SQL，可按表提取）
 
 **实测样例**（对乙酰氨基酚 CHEMBL112，3 条记录）：
 - Cyclooxygenase inhibitor / INHIBITOR / CHEMBL2094253 → 5 条 PMID

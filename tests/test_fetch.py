@@ -128,3 +128,11 @@ def test_jsonl_gz_is_byte_reproducible(tmp_path):
         w.close()
     assert (tmp_path / "a").read_bytes() == (tmp_path / "b").read_bytes()
     assert json.loads(gzip.decompress((tmp_path / "a").read_bytes())) == ["β", None, ""]
+
+
+def test_download_gives_up_without_progress(tmp_path, monkeypatch):
+    waits = []
+    monkeypatch.setattr(common.time, "sleep", waits.append)
+    with pytest.raises(common.FetchError, match="without progress"):
+        common.download("http://127.0.0.1:1/f", tmp_path / "f")
+    assert waits == [15, 30, 60, 120, 240, 480, 600]

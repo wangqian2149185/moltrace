@@ -17,7 +17,10 @@ import httpx
 
 CHUNK = 1 << 20
 TIMEOUT = httpx.Timeout(60.0, connect=30.0)
-MAX_ATTEMPTS = 8
+# 连续多少次没有任何进展才放弃。间隔 15s 起翻倍、上限 10 分钟，合计约 26 分钟：
+# 服务器拒绝连接可能是限流，宁可慢等也不密集重试
+MAX_STALLED = 8
+BACKOFF_BASE, BACKOFF_CAP = 15, 600
 
 
 class FetchError(RuntimeError):
@@ -57,7 +60,8 @@ def download(url: str, dest: Path, expected: tuple[str, str] | None = None) -> d
     dest.parent.mkdir(parents=True, exist_ok=True)
 
     last_modified = None
-    for attempt in range(1, MAX_ATTEMPTS + 1):
+    stalled, best = 0, 0
+    while True:
         try:
             headers = {"Accept-Encoding": "identity"}
             validator = meta.read_text() if meta.exists() else ""
@@ -90,9 +94,12 @@ def download(url: str, dest: Path, expected: tuple[str, str] | None = None) -> d
                 raise httpx.TransportError(f"truncated: {size} of {total} bytes")
             break
         except (httpx.TransportError, httpx.HTTPStatusError) as e:
-            if attempt == MAX_ATTEMPTS:
-                raise FetchError(f"{url}: {e!r} after {attempt} attempts") from e
-            time.sleep(min(2**attempt, 60))
+            size = part.stat().st_size if part.exists() else 0
+            stalled = 1 if size > best else stalled + 1
+            best = max(best, size)
+            if stalled >= MAX_STALLED:
+                raise FetchError(f"{url}: {e!r}, {stalled} attempts without progress") from e
+            time.sleep(min(BACKOFF_BASE * 2 ** (stalled - 1), BACKOFF_CAP))
 
     if expected:
         actual = file_hash(part, expected[0])

@@ -54,3 +54,20 @@
 - `primary_id`、`source_db`、`source_record_id`、`ref_id`、`from_db` 不得为空白字符串。
 - schema 变更走 `db/migrations/`，由 `schema.sql` 末尾按序引入。
 **影响**：`db/migrations/0001_provenance_guards.sql`；后续 adapter 须在同一事务内写入边、来源与证据。
+
+## 2026-12-16 · T1 采用精简批量包，大包提取后删除
+**理由**：原清单约需下载 14 GB。Mason 要求更快、更省且不损失准确性的办法，并选定此方案（约 3.2 GB）。
+**决策**：
+- ChEMBL 改用同版本 MySQL dump，只提取 `etl/fetch/sources.py` 中 `CHEMBL_TABLES` 列出的表；`compound_structures.molfile`（坐标块）不保留。
+- InChIKey 取自 ChEMBL 自带的 `standard_inchi_key`，不下载 PubChem `CID-InChI-Key`（6.9 GB）。PubChem CID 走 UniChem 官方映射。
+- PubChem 同义词只保留 UniChem 映射内的 CID，行内容原样。
+- 提取只筛行、筛列，不改值、不做标识符映射。原始大包按官方校验和验证后删除，其 URL、大小、校验和与下载时间保留在各源的 `manifest.json`。
+**代价**：
+- 这是对 ARCHITECTURE.md §2.1"原样落盘"的例外，只适用于 ChEMBL 与 PubChem 两个大包。补取其他表需重新下载。
+- ChEMBL 未收录的分子无法解析。对用户须说明"不在本快照收录范围"，不得说成"分子不存在"（R2）。
+**影响**：`etl/fetch/`；T2 解析层的失败分类。
+
+## 2026-12-16 · 快照不可变，上游版本钉死在代码里
+**理由**：同一 snapshot 重跑必须得到一致结果。
+**决策**：ChEMBL、UniProt、anatomogram 的版本写在 `etl/fetch/sources.py`，上游版本不符则报错。PubChem、UniChem、UBERON、GO 无法按版本请求，以首次下载的文件为准，记录上游日期或 `data-version`。已有 manifest 的源只复核 sha256，不重新下载；同一 snapshot id 的源版本与库内记录不一致则报错。
+**影响**：`etl/fetch/`；`etl/run_snapshot.py`。

@@ -23,7 +23,7 @@
 
 ### 2.1 ETL 分三段
 
-1. **fetch**：每个源一个 adapter，原样落盘（保留原始响应，便于审计与回溯）
+1. **fetch**：每个源一个 adapter，原样落盘（保留原始响应，便于审计与回溯；ChEMBL 与 PubChem 大包例外，见 DECISIONS.md 2026-12-16）
 2. **normalize**：映射到统一标识符体系（见 CLAUDE.md §3），输出统一中间格式
 3. **merge**：跨源去重与冲突标记
 
