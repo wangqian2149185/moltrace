@@ -1,48 +1,66 @@
-# MolTrace · 分子足迹
+# MolTrace
 
-分子在人体内的通路图谱 —— **只呈现已策展的证据**。
+**English** | [简体中文](README.zh-CN.md)
 
-输入一个分子（名称 / CAS / SMILES / 数据库 ID），展示它在人体内的代谢通路、
-药效学通路与毒理通路，定位到器官与亚细胞层级，每条作用关系都附带来源数据库与文献引用。
+A map of a molecule's pathways in the human body, **showing curated evidence only**.
 
-## 核心原则
+Enter a molecule (name, CAS number, SMILES or database ID) and MolTrace shows its metabolic,
+pharmacodynamic and toxicological pathways in the human body, located by organ and subcellular
+compartment. Every interaction carries its source database and literature references.
 
-**不做任何预测。** 查不到就显示「无数据」，不用模型、同源推断或相似性外推补全。
-每条展示的作用关系至少携带 1 条可验证证据（PMID / DOI / 专利号 / 监管文件）。
+## Core principle
 
-完整约束见 [CLAUDE.md](CLAUDE.md)。
+**No predictions, ever.** When nothing is found, MolTrace says "no data". It never fills a gap with
+a model, homology inference or similarity extrapolation. Every interaction shown has at least one
+verifiable piece of evidence (PMID, DOI, patent number or regulatory document).
 
-## 文档
+The full set of constraints is in [CLAUDE.md](CLAUDE.md) (in Chinese).
 
-| 文件 | 内容 |
+## Status
+
+Early development (milestone M1). The web page is still a single-molecule prototype
+(acetaminophen), and the data pipeline is being built.
+
+## Documentation
+
+The documents below are in Chinese.
+
+| File | Contents |
 |---|---|
-| `CLAUDE.md` | 不可违反的规则、许可白名单、标识符规范、证据分级。**Claude Code 会自动读取** |
-| `DATA_SOURCES.md` | 数据源清单、许可条款、接入方式与已知陷阱 |
-| `ARCHITECTURE.md` | 架构、三层渲染、里程碑、开放问题 |
-| `M1_TASKS.md` | M1 阶段 step-by-step 任务清单与验收标准 |
-| `DECISIONS.md` | 决策日志。涉及数据源、ID 规范、证据分级的改动必须记录 |
-| `db/schema.sql` | 规范化图 schema |
-| `prototype/` | M0 原型（单分子，对乙酰氨基酚），用于验证视觉范式 |
+| `CLAUDE.md` | Hard rules, license allowlist, identifier standards and evidence tiers |
+| `DATA_SOURCES.md` | Data sources, license terms, access methods and known pitfalls |
+| `ARCHITECTURE.md` | Architecture, the three rendering layers, milestones and open questions |
+| `M1_TASKS.md` | Step-by-step M1 tasks with acceptance criteria |
+| `DECISIONS.md` | Decision log. Changes to sources, identifiers or evidence tiers must be recorded here |
+| `db/schema.sql` | Schema of the normalized graph |
+| `prototype/` | M0 prototype for one molecule (acetaminophen), used to validate the visual design |
 
-## 快速开始
+## Quick start
 
 ```bash
-# 看原型
-open prototype/index.html
+# Environment (Python 3.11+, Postgres)
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
-# 建库
-createdb moltrace && psql moltrace -f db/schema.sql
+# Create the database
+createdb moltrace && psql moltrace -v ON_ERROR_STOP=1 -f db/schema.sql
+
+# Check the empty pipeline (downloads nothing)
+.venv/bin/python etl/run_snapshot.py --dry-run
+
+# Local preview: http://localhost:8000/prototype/index.html
+./dev.sh
 ```
 
-开发请从 `M1_TASKS.md` 的 T0 开始，按顺序执行，每步通过验收标准后再进入下一步。
+Development follows `M1_TASKS.md` in order. Each task must pass its acceptance criteria before the
+next one starts.
 
-## 数据来源与署名
+## Data sources and attribution
 
-解剖图 © EMBL-EBI Expression Atlas anatomogram (CC BY 4.0)
-机制数据 ChEMBL (CC BY-SA 3.0) · 蛋白数据 UniProt (CC BY 4.0)
-完整清单见 `DATA_SOURCES.md`。
+Anatomical images © EMBL-EBI Expression Atlas anatomogram (CC BY 4.0)
+· Mechanism data from ChEMBL (CC BY-SA 3.0) · Protein data from UniProt (CC BY 4.0).
+See `DATA_SOURCES.md` for the full list.
 
-## 声明
+## Disclaimer
 
-本工具仅展示公共数据库中已策展的记录，不做任何预测或推断。
-内容不构成医疗建议，不得用于临床决策。
+This tool only displays records already curated in public databases. It makes no predictions or
+inferences. Its content is not medical advice and must not be used for clinical decisions.
