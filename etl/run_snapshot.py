@@ -1,11 +1,12 @@
 """MolTrace snapshot 编排：fetch → normalize → merge → precompute。
 
-T0 阶段只有骨架：各阶段为空实现，--dry-run 跑通空流程并写一条 snapshot 记录。
+fetch 已实现（T1）；normalize / merge / precompute 仍为空实现。
+--dry-run 跑空流程，不下载，仅写一条 snapshot 记录。
 
 约定：
 - source_versions 中值为 None 表示"本次未获取"（未查询），不是"无此源"。
   这与 entity.pdb_ids 的 NULL/空数组语义一致：NULL = 未知，不得填近似值。
-- 同一 snapshot_id 重跑幂等：snapshot 记录已存在则不覆盖。
+- 同一 snapshot_id 重跑幂等：记录已存在且源版本一致则不动；不一致则报错，快照不可变。
 """
 
 from __future__ import annotations
@@ -19,9 +20,13 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
+sys.path.insert(0, str(REPO_ROOT))  # 允许 python etl/run_snapshot.py 直接运行
+
+from etl.fetch.common import source_version  # noqa: E402
+from etl.fetch.sources import FETCHERS, fetch_source  # noqa: E402
 
 # M1 需要的源（见 M1_TASKS.md T1）。新增源前必须更新 DATA_SOURCES.md 并记入 DECISIONS.md。
-M1_SOURCES: tuple[str, ...] = ("chembl", "uniprot", "pubchem", "uberon", "go", "anatomogram")
+M1_SOURCES: tuple[str, ...] = tuple(FETCHERS)
 
 STAGES: tuple[str, ...] = ("fetch", "normalize", "merge", "precompute")
 
@@ -39,7 +44,15 @@ class RunContext:
 
 def stage_fetch(ctx: RunContext) -> None:
     ctx.source_versions = {s: None for s in M1_SOURCES}
-    ctx.log.append(f"fetch: {'skipped (dry-run)' if ctx.dry_run else 'no adapters yet'}")
+    if ctx.dry_run:
+        ctx.log.append("fetch: skipped (dry-run)")
+        return
+    for name in M1_SOURCES:
+        print(f"fetch {name} ...", flush=True)
+        manifest, fresh = fetch_source(name, ctx.raw_dir)
+        ctx.source_versions[name] = source_version(manifest)
+        state = "downloaded" if fresh else "already present, checksums verified"
+        print(f"fetch {name}: {state}, version {manifest['version']}", flush=True)
 
 
 def stage_normalize(ctx: RunContext) -> None:
@@ -76,13 +89,26 @@ def write_snapshot_record(ctx: RunContext, dsn: str) -> bool:
             """,
             (ctx.snapshot_id, json.dumps(ctx.source_versions, sort_keys=True), notes),
         )
-        return cur.rowcount == 1
+        if cur.rowcount == 1:
+            return True
+        stored = conn.execute(
+            "SELECT source_versions FROM snapshot WHERE id = %s", (ctx.snapshot_id,)
+        ).fetchone()[0]
+        if stored != ctx.source_versions:
+            raise RuntimeError(
+                f"snapshot '{ctx.snapshot_id}' already exists with different source versions"
+            )
+        return False
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="MolTrace snapshot ETL")
-    p.add_argument("--snapshot-id", help="快照 ID，如 2026-12-chembl37-uniprot2026_05；dry-run 默认 'dry-run'")
-    p.add_argument("--dry-run", action="store_true", help="跑空流程，不下载、不转换，仅写 snapshot 记录")
+    p.add_argument(
+        "--snapshot-id", help="快照 ID，如 2026-12-chembl37-uniprot2026_05；dry-run 默认 'dry-run'"
+    )
+    p.add_argument(
+        "--dry-run", action="store_true", help="跑空流程，不下载、不转换，仅写 snapshot 记录"
+    )
     p.add_argument("--fetch-only", action="store_true", help="只执行 fetch 阶段（T1）")
     p.add_argument("--dsn", default=os.environ.get("MOLTRACE_DSN", "dbname=moltrace"))
     return p.parse_args(argv)
@@ -108,7 +134,9 @@ def main(argv: list[str] | None = None) -> int:
     inserted = write_snapshot_record(ctx, args.dsn)
     for line in ctx.log:
         print(line)
-    print(f"snapshot '{ctx.snapshot_id}': {'inserted' if inserted else 'already exists (unchanged)'}")
+    print(
+        f"snapshot '{ctx.snapshot_id}': {'inserted' if inserted else 'already exists (unchanged)'}"
+    )
     return 0
 
 
