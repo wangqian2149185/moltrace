@@ -46,3 +46,11 @@
 ## 2026-12-16 · `snapshot.source_versions` 中 null = 本次未获取
 **理由**：与 `entity.pdb_ids` 的 NULL/空数组语义保持一致（R2）：null 表示未查询/未获取，不得用其他快照的版本号顶替。fetch 成功后才写入 `{version, sha256, fetched_at}`。
 **影响**：`etl/run_snapshot.py`；T1 fetch 层。
+
+## 2026-12-16 · R3/R4 由数据库强制执行，覆盖所有证据等级与删除操作
+**理由**：原 schema 只在写入边时检查证据。实测可以写入没有 `edge_source` 的边、来源字段为空字符串的实体，也可以在事后删掉 A 级边的全部证据。只靠 adapter 自觉，漏一次就会有无来源的记录进入生产表。
+**决策**：
+- 每条边（含 D 级）至少一条 `edge_source`；A/B/C 级边至少一条 `evidence`。提交时按最终状态检查，删除与更新同样触发。
+- `primary_id`、`source_db`、`source_record_id`、`ref_id`、`from_db` 不得为空白字符串。
+- schema 变更走 `db/migrations/`，由 `schema.sql` 末尾按序引入。
+**影响**：`db/migrations/0001_provenance_guards.sql`；后续 adapter 须在同一事务内写入边、来源与证据。

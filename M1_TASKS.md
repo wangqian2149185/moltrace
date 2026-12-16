@@ -36,10 +36,10 @@ moltrace/
     └── slices/<snapshot_id>/   # 预计算切片
 ```
 
-- [ ] `.gitignore` 排除 `data/`、`*.db`、`.env`
-- [ ] Postgres 起库，`psql -f db/schema.sql`
-- [ ] Python 3.11+ venv，依赖：`psycopg[binary]` `httpx` `lxml` `pydantic` `pytest` `rdkit`
-- [ ] `run_snapshot.py --dry-run` 能跑通空流程并写出一条 snapshot 记录
+- [x] `.gitignore` 排除 `data/`、`*.db`、`.env`
+- [x] Postgres 起库，`psql -f db/schema.sql`
+- [x] Python 3.11+ venv，依赖：`psycopg[binary]` `httpx` `lxml` `pydantic` `pytest` `rdkit`
+- [x] `run_snapshot.py --dry-run` 能跑通空流程并写出一条 snapshot 记录
 
 **验收**：空库建成，snapshot 表有一条记录，CI 跑通 `pytest`（0 个测试也行）。
 
