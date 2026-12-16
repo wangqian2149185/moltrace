@@ -1,4 +1,5 @@
 """R3 / R4 的数据库级兜底。每个测试都在事务内进行并回滚，不留数据。"""
+
 import os
 
 import pytest
@@ -22,7 +23,8 @@ def conn():
 
 def add_entity(c, primary_id, source_db="test", source_record_id="r1"):
     return c.execute(
-        """INSERT INTO entity (snapshot_id, type, primary_id, name_en, source_db, source_record_id, tier)
+        """INSERT INTO entity
+             (snapshot_id, type, primary_id, name_en, source_db, source_record_id, tier)
            VALUES (%s, 'protein', %s, 'n', %s, %s, 'A') RETURNING id""",
         (SID, primary_id, source_db, source_record_id),
     ).fetchone()[0]
@@ -39,7 +41,9 @@ def add_edge(c, tier="A", source=True, evidence=True):
         c.execute("INSERT INTO edge_source VALUES (%s, 'test', 'r1')", (eid,))
     if evidence:
         c.execute(
-            "INSERT INTO evidence (edge_id, kind, ref_id, from_db) VALUES (%s, 'pmid', '1', 'test')", (eid,)
+            "INSERT INTO evidence (edge_id, kind, ref_id, from_db)"
+            " VALUES (%s, 'pmid', '1', 'test')",
+            (eid,),
         )
     return eid
 

@@ -54,12 +54,29 @@ jobs:
   test:
     name: 测试
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: moltrace
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    env:
+      MOLTRACE_TEST_DSN: postgresql://postgres:postgres@localhost:5432/moltrace
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pytest
+      - run: pip install -r requirements.txt
+      - run: psql "$MOLTRACE_TEST_DSN" -v ON_ERROR_STOP=1 -f db/schema.sql
+      - run: python etl/run_snapshot.py --dry-run --dsn "$MOLTRACE_TEST_DSN"
       - name: pytest（暂无测试时不算失败）
         run: |
           pytest || code=$?
