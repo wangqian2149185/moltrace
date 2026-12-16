@@ -57,7 +57,7 @@ next one starts.
 ## Data sources and attribution
 
 Anatomical images © EMBL-EBI Expression Atlas anatomogram (CC BY 4.0)
-· Mechanism data from ChEMBL (CC BY-SA 3.0) · Protein data from UniProt (CC BY 4.0).
+· Chinese names from Wikidata (CC0) · Mechanism data from ChEMBL (CC BY-SA 3.0) · Protein data from UniProt (CC BY 4.0).
 See `DATA_SOURCES.md` for the full list.
 
 ## Disclaimer

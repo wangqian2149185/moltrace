@@ -64,6 +64,7 @@ PMID / DOI / 专利号 / 监管文件编号（FDA label、EMA SmPC）/ 数据库
 | AOP-Wiki | 公开 XML/RDF | 毒理级联（MIE→KE→AO） |
 | EBI anatomogram | CC BY 4.0 | 人体器官 SVG（UBERON 绑定） |
 | UBERON / GO / ChEBI | 开放本体 | 器官、亚细胞、化合物本体 |
+| Wikidata | CC0 | **仅限**名称/CAS → 分子的解析，以及补 ChEMBL 缺失的 InChIKey。不得作为任何作用关系的证据 |
 
 ### ❌ 禁止
 | 源 | 原因 |

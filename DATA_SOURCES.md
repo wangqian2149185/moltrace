@@ -12,7 +12,12 @@
 | UniChem | `ebi.ac.uk/unichem/` | 跨库 ID 映射的权威入口，优先于自写匹配。批量映射文件在 `ftp.ebi.ac.uk/pub/databases/chembl/UniChem/data/wholeSourceMapping/` |
 | ChEBI | EBI | 小分子本体，代谢物首选 |
 | ChEMBL | `ebi.ac.uk/chembl/api/data/` | molecule 端点，药物名与 synonym |
+| Wikidata | `query.wikidata.org/sparql` | CC0。中文名、CAS、ChEMBL 缺失的 InChIKey。**社区编辑，仅用于解析，不作证据** |
 | RxNorm | NLM | 临床药名、复方制剂拆解 |
+
+**坑（Wikidata）**：查询超时也返回 HTTP 200，正文截断后附异常栈，CSV 会静默丢行，必须用 JSON 并分批。按 User-Agent 拒绝匿名客户端。
+
+**坑（InChIKey）**：标准 InChI 不编码金属配位几何，顺铂与反铂的 InChIKey 完全相同，名称不能按 InChIKey 关联。
 
 **坑**：CAS 号在 PubChem 中来自 synonym 聚合，非权威；一个 CAS 可能命中多个 CID（盐型、水合物）。必须做盐型/母体归一（parent compound）后再查靶点。
 

@@ -71,3 +71,27 @@
 **理由**：同一 snapshot 重跑必须得到一致结果。
 **决策**：ChEMBL、UniProt、anatomogram 的版本写在 `etl/fetch/sources.py`，上游版本不符则报错。PubChem、UniChem、UBERON、GO 无法按版本请求，以首次下载的文件为准，记录上游日期或 `data-version`。已有 manifest 的源只复核 sha256，不重新下载；同一 snapshot id 的源版本与库内记录不一致则报错。
 **影响**：`etl/fetch/`；`etl/run_snapshot.py`。
+
+## 2026-12-16 · 新增 Wikidata，仅用于分子解析
+**理由**：白名单内的源没有中文名；ChEMBL 未收录顺铂等金属配合物的结构，因而没有 InChIKey。Wikidata 为 CC0，Mason 已同意。
+**决策**：
+- 只取带 ChEMBL ID 的条目的中文名、CAS 号与 InChIKey。不作为任何作用关系的证据（它是社区编辑，不是策展库）。
+- 名称与 CAS 按 ChEMBL ID 关联，且两边 InChIKey 必须一致。不按 InChIKey 关联，否则反铂的名称会落到顺铂上。
+- 补 InChIKey 的条件：ChEMBL 标为小分子、非聚合物、Wikidata 中键唯一、不与任何其他分子冲突。来源记在 `compound.inchikey_source`。
+- 凡以结构式或 InChIKey 命中这类分子，须让用户确认。
+**影响**：CLAUDE.md §2；`etl/fetch/sources.py`；`etl/normalize/compounds.py`。新增源使源版本集合变化，按快照不可变原则启用新快照 `2026-12-chembl37-uniprot2026_04-r2`。
+
+## 2026-12-16 · 盐型到母体只用 ChEMBL molecule_hierarchy，不用 InChIKey 骨架
+**理由**：M1_TASKS T2.2 原写"前 14 位骨架匹配不同盐型"，实际不成立：氯吡格雷为 GKTWGGQPFAXNFI，其硫酸氢盐为 FDEODCTUSIWGLK。骨架相同的反而可能是不同的立体异构体。
+**决策**：母体取策展记录；没有记录时 `parent_inchikey` 为 NULL，数据挂在分子自身。骨架相同的分子只作为候选列出，由用户选择。
+**影响**：`compound.parent_inchikey`；`resolver/`。
+
+## 2026-12-16 · 解析结果只有三种：唯一命中、候选列表、分类失败
+**决策**：
+- 失败原因在原定两类之外增加 `no_structure_identifier`（来源库有记录但没有 InChIKey，多为生物药）。这类条目按 §3 不入 `compound`，单列于 `unkeyed_molecule`，以免误报为"库中无此分子"。
+- 一个名称命中多种形式时，仅当它们同属一个母体且母体本身也命中才取母体，否则列候选。
+- ChEMBL 标明某名称没有单一结构、而有结构的命中只来自 PubChem 等聚合来源时，判为 `no_structure_identifier`。用 4,225 个已批准药物名核对时发现，否则庆大霉素、维生素 E 等 21 个名称会指到单一组分或其他形式。
+- CAS 须校验位正确；至少两个独立来源一致才算确认，否则要求用户确认；命中多个分子时列候选。
+- 检索键去空格与标点，但保留旋光标记 (+)/(-)/(±) 与数字间的分隔符，避免把不同物质压成同一个键。
+**局限**：`硫酸氢氯吡格雷` 在现有数据源中没有记录，解析为"不在本快照收录范围"。不按"硫酸氢"等字样拆名推断。
+**影响**：`resolver/`；`tests/test_resolver.py`。

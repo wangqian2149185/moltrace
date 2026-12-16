@@ -12,6 +12,7 @@ import io
 import json
 import re
 import tarfile
+import time
 from pathlib import Path
 
 import httpx
@@ -275,6 +276,73 @@ def fetch_anatomogram(d: Path, root: Path) -> dict:
     return write_manifest(d, ANATOMOGRAM_VERSION, [info])
 
 
+WIKIDATA_SPARQL = "https://query.wikidata.org/sparql"
+WIKIDATA_BATCH = 500
+# Wikimedia 拒绝未声明身份的客户端；用通用名称，不附个人或项目联系方式
+WIKIDATA_UA = "offline-snapshot-etl/1.0 (sequential low-rate batch script; python-httpx)"
+
+
+def _sparql(c: httpx.Client, query: str) -> list[dict[str, str]]:
+    """只收 JSON：服务端超时时仍返回 200，但正文被截断并附上异常栈，JSON 解析会失败而非静默丢行。"""
+    for attempt in range(6):
+        r = c.post(WIKIDATA_SPARQL, data={"query": query}, headers={"Accept": "application/json"})
+        if r.status_code in (429, 500, 502, 503, 504):
+            time.sleep(int(r.headers.get("retry-after", 15 * 2**attempt)))
+            continue
+        r.raise_for_status()
+        try:
+            rows = r.json()["results"]["bindings"]
+        except ValueError:
+            time.sleep(15 * 2**attempt)
+            continue
+        return [{k: v["value"] for k, v in row.items()} for row in rows]
+    raise FetchError("wikidata: query kept failing or timing out")
+
+
+def fetch_wikidata(d: Path, root: Path) -> dict:
+    """仅用于名称解析与补缺失的 InChIKey（见 DECISIONS.md），只取带 ChEMBL ID 的条目。"""
+    base = "SELECT DISTINCT ?i {v} WHERE {{ ?i wdt:P592 ?chembl; wdt:P235 ?inchikey{more} }}"
+    headers = {"User-Agent": WIKIDATA_UA}
+    with httpx.Client(timeout=httpx.Timeout(90.0), headers=headers) as c:
+        ids = _sparql(c, base.format(v="?chembl ?inchikey", more=""))
+        cas = _sparql(c, base.format(v="?cas", more="; wdt:P231 ?cas"))
+        items = sorted({r["i"].rsplit("/", 1)[1] for r in ids})
+        names = []
+        for n in range(0, len(items), WIKIDATA_BATCH):
+            values = " ".join(f"wd:{q}" for q in items[n : n + WIKIDATA_BATCH])
+            names += _sparql(
+                c,
+                f"SELECT DISTINCT ?i ?name WHERE {{ VALUES ?i {{ {values} }} "
+                "?i (rdfs:label|skos:altLabel) ?l. "
+                'FILTER(STRSTARTS(LANG(?l), "zh")) BIND(STR(?l) AS ?name) }',
+            )
+            time.sleep(0.5)
+    tables = {
+        "ids": (ids, ("chembl", "inchikey")),
+        "cas": (cas, ("cas",)),
+        "names_zh": (names, ("name",)),
+    }
+    counts = {}
+    for table, (rows, fields) in tables.items():
+        w = JsonlGz(d / f"{table}.jsonl.gz")
+        w.write(["item", *fields])
+        for row in sorted({(r["i"].rsplit("/", 1)[1], *(r[f] for f in fields)) for r in rows}):
+            w.write(row)
+            w.rows += 1
+        w.close()
+        counts[table] = w.rows
+    now = utcnow()
+    info = {
+        "url": WIKIDATA_SPARQL,
+        "bytes": None,
+        "sha256": None,
+        "last_modified": None,
+        "upstream_checksum": None,
+        "fetched_at": now,
+    }
+    return write_manifest(d, now[:10], [info], {"row_counts": counts})
+
+
 # 顺序有意义：pubchem 的筛选依赖 unichem
 FETCHERS = {
     "unichem": fetch_unichem,
@@ -284,6 +352,7 @@ FETCHERS = {
     "go": fetch_go,
     "anatomogram": fetch_anatomogram,
     "chembl": fetch_chembl,
+    "wikidata": fetch_wikidata,
 }
 
 

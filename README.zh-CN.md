@@ -47,7 +47,7 @@ createdb moltrace && psql moltrace -v ON_ERROR_STOP=1 -f db/schema.sql
 ## 数据来源与署名
 
 解剖图 © EMBL-EBI Expression Atlas anatomogram (CC BY 4.0)
-机制数据 ChEMBL (CC BY-SA 3.0) · 蛋白数据 UniProt (CC BY 4.0)
+中文名 Wikidata (CC0) · 机制数据 ChEMBL (CC BY-SA 3.0) · 蛋白数据 UniProt (CC BY 4.0)
 完整清单见 `DATA_SOURCES.md`。
 
 ## 声明

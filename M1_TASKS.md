@@ -74,9 +74,9 @@ moltrace/
 输入：用户输入的任意字符串。输出：唯一的 compound primary_id（InChIKey）或明确的解析失败。
 
 ### T2.1 · 标准化入口
-- [ ] 判别输入类型：名称 / CAS / SMILES / InChI / InChIKey / 数据库 ID（CHEMBL*, CID 数字）
-- [ ] SMILES 经 RDKit 规范化 → 标准 InChIKey
-- [ ] 建 `synonym` 表（见下方 DDL），从 PubChem `CID-Synonym-filtered` 与 ChEMBL molecule_synonyms 灌入
+- [x] 判别输入类型：名称 / CAS / SMILES / InChI / InChIKey / 数据库 ID（CHEMBL*, CID 数字）
+- [x] SMILES 经 RDKit 规范化 → 标准 InChIKey
+- [x] 建 `synonym` 表（见下方 DDL），从 PubChem `CID-Synonym-filtered` 与 ChEMBL molecule_synonyms 灌入
 
 ```sql
 CREATE TABLE synonym (
@@ -92,24 +92,24 @@ CREATE INDEX ON synonym (snapshot_id, term_norm);
 ```
 
 ### T2.2 · 盐型与母体归一 ⚠️ 最容易出错的地方
-- [ ] InChIKey 前 14 位（skeleton）用于匹配同一母体的不同盐型/水合物/同位素
-- [ ] 建立 `compound.parent_id` 指向母体；靶点与通路**一律挂在母体上**
-- [ ] UI 展示用户输入的具体盐型，但数据查询走母体
-- [ ] 测试：`氯吡格雷` vs `硫酸氢氯吡格雷` 必须解析到同一母体
+- [x] 母体取 ChEMBL `molecule_hierarchy`。InChIKey 前 14 位只用于列候选，**不能**匹配盐型（见 DECISIONS.md）
+- [x] 建立 `compound.parent_id` 指向母体；靶点与通路**一律挂在母体上**
+- [x] UI 展示用户输入的具体盐型，但数据查询走母体
+- [ ] 测试：`氯吡格雷` vs `硫酸氢氯吡格雷` 必须解析到同一母体（英文名已通过；中文盐型名在现有数据源中无记录，待定）
 
 ### T2.3 · CAS 的特殊处理
-- [ ] CAS 命中后**必须二次确认**（PubChem 的 CAS 来自 synonym 聚合，非权威）
-- [ ] 一个 CAS 命中多个 CID 时 → 返回候选列表让用户选，**不要自动选第一个**
+- [x] CAS 命中后**必须二次确认**（PubChem 的 CAS 来自 synonym 聚合，非权威）
+- [x] 一个 CAS 命中多个 CID 时 → 返回候选列表让用户选，**不要自动选第一个**
 
 ### T2.4 · 歧义与失败
-- [ ] 多个候选 → 返回候选列表 + 各自的来源依据
-- [ ] 零命中 → 返回解析失败，区分"格式无法识别"与"格式正确但库中无此分子"
+- [x] 多个候选 → 返回候选列表 + 各自的来源依据
+- [x] 零命中 → 返回解析失败，区分"格式无法识别"与"格式正确但库中无此分子"
 
 **验收**（硬性，不通过不进 T3）：
-- [ ] 黄金集 8 个分子全部解析到正确 InChIKey
-- [ ] `对乙酰氨基酚` / `acetaminophen` / `paracetamol` / `APAP` / `103-90-2` / `CC(=O)Nc1ccc(O)cc1` / `CHEMBL112` / `1983` 全部命中同一条记录
-- [ ] 盐型测试通过
-- [ ] 构造 10 个无效输入，全部返回正确的失败类型，无一例外抛异常或静默返回空
+- [x] 黄金集 8 个分子全部解析到正确 InChIKey
+- [x] `对乙酰氨基酚` / `acetaminophen` / `paracetamol` / `APAP` / `103-90-2` / `CC(=O)Nc1ccc(O)cc1` / `CHEMBL112` / `1983` 全部命中同一条记录
+- [ ] 盐型测试通过（同上，仅剩中文盐型名）
+- [x] 构造 10 个无效输入，全部返回正确的失败类型，无一例外抛异常或静默返回空
 
 ---
 

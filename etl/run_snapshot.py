@@ -1,6 +1,6 @@
 """MolTrace snapshot 编排：fetch → normalize → merge → precompute。
 
-fetch 已实现（T1）；normalize / merge / precompute 仍为空实现。
+已实现：fetch（T1）、normalize 的分子解析部分（T2）。merge / precompute 仍为空实现。
 --dry-run 跑空流程，不下载，仅写一条 snapshot 记录。
 
 约定：
@@ -24,6 +24,7 @@ sys.path.insert(0, str(REPO_ROOT))  # 允许 python etl/run_snapshot.py 直接�
 
 from etl.fetch.common import source_version  # noqa: E402
 from etl.fetch.sources import FETCHERS, fetch_source  # noqa: E402
+from etl.normalize.compounds import load_compounds  # noqa: E402
 
 # M1 需要的源（见 M1_TASKS.md T1）。新增源前必须更新 DATA_SOURCES.md 并记入 DECISIONS.md。
 M1_SOURCES: tuple[str, ...] = tuple(FETCHERS)
@@ -37,6 +38,7 @@ class RunContext:
     dry_run: bool
     raw_dir: Path
     slices_dir: Path
+    dsn: str = ""
     # None = 未获取。fetch 阶段填入 {"version":..., "sha256":..., "fetched_at":...}
     source_versions: dict[str, dict | None] = field(default_factory=dict)
     log: list[str] = field(default_factory=list)
@@ -56,7 +58,14 @@ def stage_fetch(ctx: RunContext) -> None:
 
 
 def stage_normalize(ctx: RunContext) -> None:
-    ctx.log.append("normalize: no adapters yet")
+    if ctx.dry_run:
+        ctx.log.append("normalize: skipped (dry-run)")
+        return
+    import psycopg
+
+    with psycopg.connect(ctx.dsn) as conn:
+        stats = load_compounds(conn, ctx.snapshot_id, ctx.raw_dir)
+    ctx.log.append(f"normalize compounds: {stats}")
 
 
 def stage_merge(ctx: RunContext) -> None:
@@ -126,12 +135,14 @@ def main(argv: list[str] | None = None) -> int:
         dry_run=args.dry_run,
         raw_dir=DATA_DIR / "raw" / snapshot_id,
         slices_dir=DATA_DIR / "slices" / snapshot_id,
+        dsn=args.dsn,
     )
-    stages = ("fetch",) if args.fetch_only else STAGES
-    for name in stages:
+    # snapshot 记录是后续各阶段所有表的外键目标，fetch 完成后立即写入
+    stage_fetch(ctx)
+    inserted = write_snapshot_record(ctx, args.dsn)
+    for name in () if args.fetch_only else STAGES[1:]:
         STAGE_FUNCS[name](ctx)
 
-    inserted = write_snapshot_record(ctx, args.dsn)
     for line in ctx.log:
         print(line)
     print(
