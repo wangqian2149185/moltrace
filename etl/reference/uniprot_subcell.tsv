@@ -1,0 +1,548 @@
+# UniProt subcell.txt, CC BY 4.0	release=2026_04	sha256=4dfa9c49ba12f794d3577cbd4981adfc72230cd8508d9964918fc257d3fd348c
+SL-0002	Acidocalcisome	GO:0020022
+SL-0003	Acidocalcisome membrane	GO:0033102
+SL-0004	Acrosome inner membrane	GO:0002079
+SL-0005	Acrosome lumen	GO:0043160
+SL-0006	Acrosome membrane	GO:0002080
+SL-0007	Acrosome	GO:0001669
+SL-0008	Actin patch	GO:0030479
+SL-0009	Adherens junction	GO:0005912
+SL-0010	Aleurone grain	GO:0033095
+SL-0011	Aleurone grain membrane	GO:0032578
+SL-0012	Amyloplast	GO:0009501
+SL-0013	Amyloplast inner membrane	GO:0033098
+SL-0014	Amyloplast membrane	GO:0033097
+SL-0015	Apical cell membrane	GO:0016324
+SL-0016	Apical lamina	GO:0032579
+SL-0017	Apicolateral cell membrane	GO:0016327
+SL-0018	Apicoplast	GO:0020011
+SL-0019	Apoplast	GO:0048046
+SL-0020	Attachment organelle	GO:0033099
+SL-0021	Attachment organelle membrane	GO:0033111
+SL-0022	Autophagosome membrane	GO:0000421
+SL-0023	Autophagosome	GO:0005776
+SL-0024	Basal cell membrane	GO:0009925
+SL-0025	Basement membrane	GO:0005604
+SL-0026	Basolateral cell membrane	GO:0016323
+SL-0027	Bud	GO:0005933
+SL-0028	Bud membrane	GO:0033101
+SL-0029	Bud neck	GO:0005935
+SL-0030	Bud tip	GO:0005934
+SL-0031	Cajal body	GO:0015030
+SL-0032	Calyx	GO:0033150
+SL-0033	Capsule	GO:0042603
+SL-0034	Carboxysome	GO:0031470
+SL-0035	Caveola	GO:0005901
+SL-0036	Cell envelope	GO:0030313
+SL-0037	Cell inner membrane	GO:0005886
+SL-0038	Cell junction	GO:0070161
+SL-0039	Cell membrane	GO:0005886
+SL-0040	Cell outer membrane	GO:0009279
+SL-0041	Cell wall	GO:0005618
+SL-0042	Cellular chromatophore membrane	GO:0042717
+SL-0043	Cellular thylakoid	GO:0030075
+SL-0044	Cellular thylakoid lumen	GO:0031979
+SL-0045	Cellular thylakoid membrane	GO:0031676
+SL-0046	Centriole	GO:0005814
+SL-0047	Centromere	GO:0000775
+SL-0048	Centrosome	GO:0005813
+SL-0049	Chloroplast	GO:0009507
+SL-0050	Chloroplast envelope	GO:0009941
+SL-0051	Chloroplast inner membrane	GO:0009706
+SL-0052	Chloroplast intermembrane space	GO:0031972
+SL-0053	Chloroplast membrane	GO:0031969
+SL-0054	Chloroplast outer membrane	GO:0009707
+SL-0055	Chloroplast stroma	GO:0009570
+SL-0056	Chloroplast thylakoid	GO:0009534
+SL-0057	Chloroplast thylakoid lumen	GO:0009543
+SL-0058	Chloroplast thylakoid membrane	GO:0009535
+SL-0059	Chlorosome	GO:0046858
+SL-0060	Chlorosome envelope	GO:0033105
+SL-0061	Chromaffin granule	GO:0042583
+SL-0062	Chromaffin granule membrane	GO:0042584
+SL-0063	Chromoplast	GO:0009509
+SL-0064	Chromoplast membrane	GO:0046862
+SL-0065	Chromoplast stroma	GO:0009575
+SL-0066	Cilium	GO:0005929
+SL-0067	cis-Golgi network	GO:0005801
+SL-0068	cis-Golgi network membrane	GO:0033106
+SL-0069	Clathrin-coated pit	GO:0005905
+SL-0070	Clathrin-coated vesicle	GO:0030136
+SL-0071	Clathrin-coated vesicle membrane	GO:0030665
+SL-0072	Coated pit	
+SL-0073	Contractile vacuole	GO:0000331
+SL-0074	Contractile vacuole membrane	GO:0031164
+SL-0075	COPI-coated vesicle	GO:0030137
+SL-0076	COPI-coated vesicle membrane	GO:0030663
+SL-0077	COPII-coated vesicle	GO:0030134
+SL-0078	COPII-coated vesicle membrane	GO:0012507
+SL-0079	Cornified envelope	GO:0001533
+SL-0080	Cvt vesicle	GO:0033107
+SL-0081	Cvt vesicle membrane	GO:0033110
+SL-0082	Cyanelle	GO:0009842
+SL-0083	Cyanelle membrane	GO:0033113
+SL-0084	Cyanelle thylakoid lumen	GO:0033114
+SL-0085	Cyanelle thylakoid membrane	GO:0033115
+SL-0086	Cytoplasm	GO:0005737
+SL-0087	Cilium basal body	
+SL-0088	Cytoplasmic vesicle	GO:0031410
+SL-0089	Cytoplasmic vesicle membrane	GO:0030659
+SL-0090	Cytoskeleton	GO:0005856
+SL-0091	Cytosol	GO:0005829
+SL-0092	Desmosome	GO:0030057
+SL-0093	Early endosome membrane	GO:0031901
+SL-0094	Early endosome	GO:0005769
+SL-0095	Endoplasmic reticulum	GO:0005783
+SL-0096	Endoplasmic reticulum lumen	GO:0005788
+SL-0097	Endoplasmic reticulum membrane	GO:0005789
+SL-0098	Endoplasmic reticulum-Golgi intermediate compartment	GO:0005793
+SL-0099	Endoplasmic reticulum-Golgi intermediate compartment membrane	GO:0033116
+SL-0100	Endosome membrane	GO:0010008
+SL-0101	Endosome	GO:0005768
+SL-0108	Esterosome membrane	GO:0033118
+SL-0109	Esterosome	GO:0033117
+SL-0110	Etioplast	GO:0009513
+SL-0111	Extracellular matrix	
+SL-0112	Extracellular space	GO:0005576
+SL-0113	Fimbrium	GO:0009289
+SL-0114	Flagellum axoneme	
+SL-0115	Flagellum membrane	
+SL-0116	Flagellar pocket	GO:0020016
+SL-0117	Flagellum	GO:0031514
+SL-0118	Focal adhesion	GO:0005925
+SL-0119	Forespore	GO:0042763
+SL-0120	Forespore inner membrane	
+SL-0121	Forespore intermembrane space	
+SL-0122	Forespore membrane	
+SL-0123	Forespore outer membrane	
+SL-0124	Gap junction	GO:0005921
+SL-0125	Gas vesicle	GO:0031411
+SL-0126	Gas vesicle shell	
+SL-0127	Gem	GO:0097504
+SL-0128	Glycosome membrane	GO:0046860
+SL-0129	Glycosome	GO:0020015
+SL-0130	Glyoxysome membrane	GO:0046861
+SL-0131	Glyoxysome	GO:0009514
+SL-0132	Golgi apparatus	GO:0005794
+SL-0133	Golgi apparatus lumen	GO:0005796
+SL-0134	Golgi apparatus membrane	GO:0000139
+SL-0135	Golgi stack	GO:0005795
+SL-0136	Golgi stack membrane	GO:0032580
+SL-0137	Hemidesmosome	GO:0030056
+SL-0138	Cell cortex	GO:0005938
+SL-0139	Chloroplast nucleoid	GO:0042644
+SL-0140	Plastid nucleoid	GO:0042646
+SL-0141	Uropodium	GO:0001931
+SL-0142	Bacterial flagellum basal body	GO:0009425
+SL-0143	Hyaline layer	GO:0033166
+SL-0144	Hydrogenosome membrane	GO:0046859
+SL-0145	Hydrogenosome	GO:0042566
+SL-0146	Interphotoreceptor matrix	GO:0033165
+SL-0147	Endomembrane system	GO:0012505
+SL-0148	Invadopodium	
+SL-0149	Kinetochore	
+SL-0150	Kinetoplast	GO:0020023
+SL-0151	Late endosome membrane	GO:0031902
+SL-0152	Late endosome	GO:0005770
+SL-0153	Lateral cell membrane	GO:0016328
+SL-0154	Lipid droplet	GO:0005811
+SL-0156	Lysosome lumen	GO:0043202
+SL-0157	Lysosome membrane	GO:0005765
+SL-0158	Lysosome	GO:0005764
+SL-0159	Lytic vacuole	GO:0000323
+SL-0160	Melanosome membrane	GO:0033162
+SL-0161	Melanosome	GO:0042470
+SL-0162	Membrane	GO:0016020
+SL-0163	Microneme	GO:0020009
+SL-0164	Microneme membrane	GO:0033163
+SL-0165	Microsome membrane	
+SL-0166	Microsome	
+SL-0167	Mitochondrion envelope	GO:0005740
+SL-0168	Mitochondrion inner membrane	GO:0005743
+SL-0169	Mitochondrion intermembrane space	GO:0005758
+SL-0170	Mitochondrion matrix	GO:0005759
+SL-0171	Mitochondrion membrane	GO:0031966
+SL-0172	Mitochondrion outer membrane	GO:0005741
+SL-0173	Mitochondrion	GO:0005739
+SL-0174	Multivesicular body	GO:0005771
+SL-0175	Multivesicular body membrane	GO:0032585
+SL-0176	Myelin membrane	GO:0043209
+SL-0177	Nematocyst	GO:0042151
+SL-0178	Nucleus envelope	GO:0005635
+SL-0179	Nucleus inner membrane	GO:0005637
+SL-0180	Nucleus lamina	GO:0005652
+SL-0181	Nucleus matrix	GO:0016363
+SL-0182	Nucleus membrane	GO:0031965
+SL-0183	Nucleus outer membrane	GO:0005640
+SL-0184	Nucleus intermembrane space	GO:0005641
+SL-0185	Nuclear pore complex	GO:0005643
+SL-0186	Nucleus speckle	GO:0016607
+SL-0187	Nucleoid	GO:0009295
+SL-0188	Nucleolus	GO:0005730
+SL-0189	Nucleomorph	GO:0033009
+SL-0190	Nucleoplasm	GO:0005654
+SL-0191	Nucleus	GO:0005634
+SL-0192	Paranodal septate junction	GO:0033010
+SL-0193	Parasitophorous vacuole membrane	GO:0020005
+SL-0194	Parasitophorous vacuole	GO:0020003
+SL-0195	Peribacteroid membrane	GO:0043661
+SL-0196	Peribacteroid space	GO:0043662
+SL-0197	Perikaryon	GO:0043204
+SL-0198	Perinuclear region	GO:0048471
+SL-0199	Perinuclear theca	GO:0033011
+SL-0200	Periplasm	GO:0042597
+SL-0201	Periplasmic flagellum	GO:0055040
+SL-0202	Peroxisome matrix	GO:0005782
+SL-0203	Peroxisome membrane	GO:0005778
+SL-0204	Peroxisome	GO:0005777
+SL-0205	Phagosome membrane	GO:0030670
+SL-0206	Phagosome	GO:0045335
+SL-0207	Phragmoplast	GO:0009524
+SL-0208	Plasmodesma	GO:0009506
+SL-0209	Plastid	GO:0009536
+SL-0210	Plastid envelope	GO:0009526
+SL-0211	Plastid inner membrane	GO:0009528
+SL-0212	Plastid intermembrane space	GO:0009529
+SL-0213	Plastid membrane	GO:0042170
+SL-0214	Plastid outer membrane	GO:0009527
+SL-0215	Plastid stroma	GO:0009532
+SL-0216	Plastid thylakoid membrane	GO:0055035
+SL-0217	Plastoglobule	GO:0010287
+SL-0218	Porosome	GO:0033012
+SL-0219	Postsynaptic cell membrane	GO:0045211
+SL-0220	Preautophagosomal structure	GO:0000407
+SL-0221	Preautophagosomal structure membrane	GO:0034045
+SL-0222	Presynaptic cell membrane	GO:0042734
+SL-0223	Prevacuolar compartment	
+SL-0224	Prevacuolar compartment membrane	
+SL-0225	Primary cell wall	GO:0009530
+SL-0226	Prolamellar body	GO:0009541
+SL-0227	Protein storage vacuole membrane	GO:0032586
+SL-0228	Protein storage vacuole	GO:0000326
+SL-0229	Protoplasm	GO:0005622
+SL-0230	P-body	GO:0000932
+SL-0231	Recycling endosome membrane	GO:0055038
+SL-0232	Recycling endosome	GO:0055037
+SL-0233	Rhoptry	GO:0020008
+SL-0234	Rhoptry membrane	GO:0033016
+SL-0235	Rough endoplasmic reticulum	GO:0005791
+SL-0236	Rough endoplasmic reticulum lumen	GO:0048237
+SL-0237	Rough endoplasmic reticulum membrane	GO:0030867
+SL-0238	Sarcolemma	GO:0042383
+SL-0239	Sarcoplasmic reticulum	GO:0016529
+SL-0240	Sarcoplasmic reticulum lumen	GO:0033018
+SL-0241	Sarcoplasmic reticulum membrane	GO:0033017
+SL-0242	Secondary cell wall	GO:0009531
+SL-0243	Secreted	GO:0005576
+SL-0244	Secretory vesicle	GO:0030133
+SL-0245	Secretory vesicle membrane	GO:0030658
+SL-0246	Septate junction	GO:0005918
+SL-0247	Slime layer	GO:0030114
+SL-0248	Smooth endoplasmic reticulum	GO:0005790
+SL-0249	Smooth endoplasmic reticulum lumen	GO:0048238
+SL-0250	Smooth endoplasmic reticulum membrane	GO:0030868
+SL-0251	Spindle	GO:0005819
+SL-0252	Spindle pole body	GO:0005816
+SL-0253	Spore core	
+SL-0254	Spore wall	GO:0031160
+SL-0255	Surface film	
+SL-0256	Symbiosome	GO:0043659
+SL-0257	Symplast	GO:0055044
+SL-0258	Synapse	GO:0045202
+SL-0259	Synaptic vesicle	GO:0008021
+SL-0260	Synaptic vesicle membrane	GO:0030672
+SL-0261	Synaptosome	
+SL-0262	S-layer	GO:0030115
+SL-0263	Tegument	
+SL-0264	Tegument membrane	
+SL-0265	Tight junction	GO:0005923
+SL-0266	trans-Golgi network	GO:0005802
+SL-0267	trans-Golgi network membrane	GO:0032588
+SL-0268	Trichocyst	GO:0055039
+SL-0269	Mitochondrion nucleoid	GO:0042645
+SL-0270	Vacuole lumen	GO:0005775
+SL-0271	Vacuole membrane	GO:0005774
+SL-0272	Vacuole	GO:0005773
+SL-0273	Virion tegument	GO:0019033
+SL-0274	Virion	
+SL-0275	Virion membrane	GO:0055036
+SL-0276	Telomere	GO:0000781
+SL-0277	Cyanelle thylakoid	GO:0009843
+SL-0278	Plastid thylakoid	GO:0031976
+SL-0279	Axon	GO:0030424
+SL-0280	Cell projection	GO:0042995
+SL-0281	Cytoplasmic granule	
+SL-0282	Cytoplasmic granule membrane	
+SL-0283	Dendrite	GO:0030425
+SL-0284	Dendritic spine	GO:0043197
+SL-0285	Dendritic spine membrane	GO:0032591
+SL-0286	Filopodium	GO:0030175
+SL-0287	Filopodium membrane	GO:0031527
+SL-0288	Growth cone	GO:0030426
+SL-0289	Growth cone membrane	GO:0032584
+SL-0290	Invadopodium membrane	
+SL-0291	Lamellipodium	GO:0030027
+SL-0292	Lamellipodium membrane	GO:0031258
+SL-0293	Microvillus	GO:0005902
+SL-0294	Microvillus membrane	GO:0031528
+SL-0295	Podosome	GO:0002102
+SL-0296	Podosome membrane	
+SL-0297	Postsynaptic density	GO:0014069
+SL-0298	Pseudopodium	GO:0031143
+SL-0299	Pseudopodium membrane	GO:0031260
+SL-0300	Ruffle	GO:0001726
+SL-0301	Ruffle membrane	GO:0032587
+SL-0302	Stereocilium	GO:0032420
+SL-0303	Stereocilium membrane	GO:0060171
+SL-0304	Cilium axoneme	GO:0005930
+SL-0305	Cilium membrane	GO:0060170
+SL-0306	Archaeal flagellum	GO:0097589
+SL-0307	Bacterial flagellum	GO:0009288
+SL-0308	Flagellum basal body	
+SL-0309	Plastid thylakoid lumen	GO:0031978
+SL-0310	Cell surface	GO:0009986
+SL-0311	Sarcoplasm	GO:0016528
+SL-0312	Myofibril	GO:0030016
+SL-0313	Sarcomere	GO:0030017
+SL-0314	Z line	GO:0030018
+SL-0315	M line	GO:0031430
+SL-0316	Acidocalcisome lumen	GO:0033985
+SL-0317	Aleurone grain lumen	GO:0034422
+SL-0318	Autophagosome lumen	GO:0034423
+SL-0319	Clathrin-coated vesicle lumen	
+SL-0320	Contractile vacuole lumen	
+SL-0321	COPI-coated vesicle lumen	
+SL-0322	COPII-coated vesicle lumen	
+SL-0323	Cvt vesicle lumen	
+SL-0324	Cytoplasmic granule lumen	
+SL-0325	Cytoplasmic vesicle lumen	GO:0060205
+SL-0326	Endoplasmic reticulum-Golgi intermediate compartment lumen	
+SL-0327	Endosome lumen	GO:0031904
+SL-0328	Esterosome lumen	GO:0034467
+SL-0329	Etioplast membrane	GO:0034426
+SL-0330	Etioplast stroma	GO:0009578
+SL-0331	Gas vesicle lumen	
+SL-0332	Glycosome matrix	GO:0034468
+SL-0333	Glyoxysome matrix	GO:0031908
+SL-0334	Golgi stack lumen	GO:0034469
+SL-0335	Hydrogenosome lumen	GO:0034492
+SL-0336	Late endosome lumen	GO:0031906
+SL-0337	Early endosome lumen	GO:0031905
+SL-0338	Melanosome lumen	GO:0034493
+SL-0339	Microneme lumen	GO:0034494
+SL-0340	Multivesicular body lumen	
+SL-0341	Parasitophorous vacuole lumen	
+SL-0342	Phagosome lumen	
+SL-0343	Prevacuolar compartment lumen	
+SL-0344	Protein storage vacuole lumen	GO:0034495
+SL-0345	Recycling endosome lumen	GO:0034777
+SL-0346	Rhoptry lumen	GO:0034591
+SL-0347	Secretory vesicle lumen	
+SL-0348	Synaptic vesicle lumen	GO:0034592
+SL-0349	Chromaffin granule lumen	GO:0034466
+SL-0350	Cyanelle stroma	GO:0034060
+SL-0351	Organellar chromatophore	GO:0070111
+SL-0352	Organellar chromatophore membrane	GO:0070112
+SL-0353	Organellar chromatophore stroma	
+SL-0354	Organellar chromatophore thylakoid	GO:0070116
+SL-0355	Organellar chromatophore thylakoid lumen	GO:0070117
+SL-0356	Organellar chromatophore thylakoid membrane	GO:0070118
+SL-0357	Bacterial flagellum hook	GO:0009424
+SL-0358	Bacterial flagellum filament	GO:0009420
+SL-0359	Organellar chromatophore inner membrane	GO:0070113
+SL-0360	Organellar chromatophore intermembrane space	GO:0070115
+SL-0361	Organellar chromatophore outer membrane	GO:0070114
+SL-0362	Inner membrane complex	GO:0070258
+SL-0363	Spore membrane	
+SL-0364	Spore cortex	GO:0043595
+SL-0365	Spore outer membrane	GO:0043594
+SL-0366	Spore coat	
+SL-0367	Perispore	
+SL-0368	Prospore membrane	GO:0005628
+SL-0369	Prospore	GO:0042764
+SL-0370	Membrane raft	GO:0045121
+SL-0371	Pollen coat	GO:0070505
+SL-0372	Host apical cell membrane	GO:0020002
+SL-0373	Host cell inner membrane	GO:0020002
+SL-0374	Host cell junction	GO:0044156
+SL-0375	Host cell membrane	GO:0020002
+SL-0376	Host cell outer membrane	GO:0020002
+SL-0377	Host cell projection	GO:0044157
+SL-0378	Host cell surface	GO:0044228
+SL-0379	Host filopodium	GO:0044176
+SL-0380	Host membrane	GO:0033644
+SL-0381	Host cytoplasm	GO:0030430
+SL-0382	Host perinuclear region	GO:0044220
+SL-0383	Host cytoskeleton	GO:0044163
+SL-0384	Host cytosol	GO:0044164
+SL-0385	Host plasmodesma	GO:0044219
+SL-0386	Host cytoplasmic vesicle	GO:0044161
+SL-0387	Host cytoplasmic vesicle membrane	GO:0044162
+SL-0388	Host endoplasmic reticulum	GO:0044165
+SL-0389	Host endoplasmic reticulum lumen	GO:0044166
+SL-0390	Host endoplasmic reticulum membrane	GO:0044167
+SL-0391	Host endoplasmic reticulum-Golgi intermediate compartment	GO:0044172
+SL-0392	Host endoplasmic reticulum-Golgi intermediate compartment membrane	GO:0044173
+SL-0393	Host endosome	GO:0044174
+SL-0394	Host endosome membrane	GO:0044175
+SL-0395	Host Golgi apparatus	GO:0044177
+SL-0396	Host cis-Golgi network	
+SL-0397	Host cis-Golgi network membrane	
+SL-0398	Host endomembrane system	GO:0033645
+SL-0399	Host late endosome	GO:0044184
+SL-0400	Host late endosome membrane	GO:0044185
+SL-0401	Host lipid droplet	GO:0044186
+SL-0403	Host lysosome	GO:0044187
+SL-0404	Host lysosome membrane	GO:0044188
+SL-0405	Host microsome	GO:0033648
+SL-0406	Host microsome membrane	GO:0033648
+SL-0407	Host mitochondrion	GO:0033650
+SL-0408	Host mitochondrion envelope	GO:0044190
+SL-0409	Host mitochondrion inner membrane	GO:0044192
+SL-0410	Host mitochondrion membrane	GO:0044191
+SL-0411	Host mitochondrion outer membrane	GO:0044193
+SL-0412	Host nucleolus	GO:0044196
+SL-0413	Host nucleoplasm	GO:0044095
+SL-0414	Host nucleus	GO:0042025
+SL-0415	Host nucleus envelope	GO:0044199
+SL-0416	Host nucleus lamina	GO:0044203
+SL-0417	Host nucleus matrix	GO:0044204
+SL-0418	Host nucleus membrane	GO:0044200
+SL-0419	Host nucleus inner membrane	GO:0044201
+SL-0420	Host periplasm	GO:0044229
+SL-0421	Host cell envelope	GO:0044230
+SL-0422	Host rough endoplasmic reticulum	GO:0044168
+SL-0423	Host rough endoplasmic reticulum membrane	GO:0044169
+SL-0424	Host cell wall	GO:0044158
+SL-0425	Host extracellular space	GO:0043655
+SL-0426	Host Golgi apparatus membrane	GO:0044178
+SL-0427	Host cell	GO:0043657
+SL-0428	Host caveola	GO:0044155
+SL-0429	Host cellular thylakoid	GO:0044159
+SL-0430	Host cellular thylakoid membrane	GO:0044160
+SL-0431	Host	GO:0018995
+SL-0432	Host phagosome	
+SL-0433	Host phagosome membrane	
+SL-0434	Host presynaptic cell membrane	GO:0044231
+SL-0435	Host synapse	GO:0044221
+SL-0436	Spore polar tube	GO:0044099
+SL-0437	Mitosome	GO:0032047
+SL-0438	Mitosome envelope	
+SL-0439	Mitosome inner membrane	
+SL-0440	Mitosome intermembrane space	
+SL-0441	Mitosome matrix	
+SL-0442	Mitosome membrane	
+SL-0443	Mitosome outer membrane	
+SL-0444	Host smooth endoplasmic reticulum	GO:0044170
+SL-0445	Host smooth endoplasmic reticulum membrane	GO:0044171
+SL-0446	Host nucleus outer membrane	GO:0044202
+SL-0447	Acrosome outer membrane	GO:0002081
+SL-0448	Spindle pole	GO:0000922
+SL-0449	Host thylakoid	GO:0044159
+SL-0450	Thylakoid	GO:0009579
+SL-0451	Target cell membrane	
+SL-0452	Target membrane	
+SL-0453	Host multivesicular body	GO:0072494
+SL-0454	Barrier septum	GO:0000935
+SL-0455	Cell septum	GO:0030428
+SL-0456	Cell tip	GO:0051286
+SL-0457	Photoreceptor inner segment	GO:0001917
+SL-0458	Photoreceptor outer segment	GO:0001750
+SL-0459	Host basolateral cell membrane	
+SL-0460	Kinocilium	GO:0060091
+SL-0461	Host early endosome	
+SL-0462	Host early endosome membrane	
+SL-0463	Host trans-Golgi network	
+SL-0464	Host trans-Golgi network membrane	
+SL-0465	PML body	GO:0016605
+SL-0466	Extracellular exosome	
+SL-0467	Cleavage furrow	GO:0032154
+SL-0468	Chromosome	GO:0005694
+SL-0469	Midbody	GO:0030496
+SL-0470	Filopodium tip	GO:0032433
+SL-0471	Pseudopodium tip	
+SL-0472	Bleb	GO:0032059
+SL-0473	Phagocytic cup	GO:0001891
+SL-0474	Host glyoxysome	
+SL-0475	Host peroxisome	GO:0120149
+SL-0476	A band	GO:0031672
+SL-0477	H zone	GO:0031673
+SL-0478	I band	GO:0031674
+SL-0479	Cyanelle envelope	GO:0033112
+SL-0480	Cyanelle inner membrane	GO:0036012
+SL-0481	Cyanelle intermembrane space	GO:0036014
+SL-0482	Cyanelle outer membrane	GO:0036013
+SL-0483	Host chloroplast envelope	
+SL-0484	Microtubule organizing center	GO:0005815
+SL-0485	Centriolar satellite	GO:0034451
+SL-0486	Target cell cytoplasm	
+SL-0487	Target cell	GO:0044216
+SL-0488	Inflammasome	GO:0061702
+SL-0489	Bacterial extracellular vesicle	GO:0097691
+SL-0490	Midbody ring	GO:0090543
+SL-0491	Anammoxosome	GO:0044222
+SL-0492	Anammoxosome membrane	
+SL-0494	Nuclear body	GO:0016604
+SL-0495	Cytoplasmic ribonucleoprotein granule	GO:0036464
+SL-0496	Stress granule	GO:0010494
+SL-0497	Nucleolus fibrillar center	GO:0001650
+SL-0498	Vesicle	GO:0031982
+SL-0499	Extracellular vesicle	GO:1903561
+SL-0500	Extracellular vesicle membrane	
+SL-0501	Stress fiber	GO:0001725
+SL-0502	Host synaptic vesicle	
+SL-0503	Host synaptic vesicle membrane	
+SL-0504	Host secretory vesicle	
+SL-0505	T-tubule	GO:0030315
+SL-0506	Host vacuole	
+SL-0507	Host pathogen-containing vacuole	GO:0140220
+SL-0508	Host pathogen-containing vacuole lumen	GO:0140222
+SL-0509	Host pathogen-containing vacuole membrane	GO:0140221
+SL-0510	Magnetosome	GO:0110143
+SL-0511	Magnetosome lumen	GO:0110145
+SL-0512	Magnetosome membrane	GO:0110146
+SL-0513	Photoreceptor outer segment membrane	
+SL-0514	Photoreceptor inner segment membrane	
+SL-0515	Postsynapse	GO:0098794
+SL-0516	Presynapse	GO:0098793
+SL-0517	Synaptic cleft	GO:0043083
+SL-0518	Neuron projection	GO:0043005
+SL-0519	Presynaptic active zone	GO:0048786
+SL-0520	Postsynaptic density membrane	GO:0098839
+SL-0521	Golgi outpost	
+SL-0522	Postsynaptic endosome	GO:0098845
+SL-0523	Postsynaptic early endosome	GO:0098842
+SL-0524	Postsynaptic recycling endosome	GO:0098837
+SL-0525	Presynaptic endosome	GO:0098830
+SL-0526	Neuronal dense core vesicle	GO:0098992
+SL-0527	Presynaptic active zone membrane	GO:0048787
+SL-0528	Postsynaptic endocytic zone	GO:0098843
+SL-0529	Presynaptic endocytic zone	GO:0098833
+SL-0530	Spine apparatus	GO:0097444
+SL-0531	Synaptic cell membrane	GO:0097060
+SL-0532	Neuronal dense core vesicle membrane	GO:0099012
+SL-0533	Postsynaptic recycling endosome membrane	GO:0098944
+SL-0534	Postsynaptic early endosome membrane	GO:0098896
+SL-0535	Autolysosome	GO:0044754
+SL-0536	Autolysosome membrane	GO:0120281
+SL-0537	Autolysosome lumen	GO:0120282
+SL-0538	Ascus epiplasm	GO:0072324
+SL-0539	Spore	
+SL-0540	Zona pellucida	GO:0035805
+SL-0541	Cortical granule	GO:0060473
+SL-0542	Dynein axonemal particle	GO:0120293
+SL-0543	Cytolytic granule	GO:0044194
+SL-0544	Bacterial microcompartment	GO:0031469
+SL-0545	Zymogen granule	GO:0042588
+SL-0546	Cytolytic granule lumen	
+SL-0547	Cytolytic granule membrane	GO:0101004
+SL-0548	Zymogen granule lumen	
+SL-0549	Zymogen granule membrane	GO:0042589
+SL-0550	Encapsulin nanocompartment	GO:0140737
+SL-0551	Rhabdomere	GO:0016028
+SL-0552	Rhabdomere membrane	GO:0033583
+SL-0553	U-body	GO:0071254
+SL-0554	Apicoplast membrane	
+SL-0555	Host cell apoplast	
+SL-0556	Endoplasmic reticulum-mitochondrion membrane contact site	
+SL-0557	Membrane contact site	

@@ -3,13 +3,12 @@
 - 边挂在母体上；记录原本属于哪个盐型保留在 edge_source.molecule_record_id
 - interaction 直接取 action_type 原词
 - 靶点为家族/复合物时按 target_components 展开到人类 reviewed 蛋白，原始靶点保留在 edge_source
+- 蛋白实体由 proteins.py 先行写入，这里只引用
 - 画不成边的记录写入 mechanism_gap 并注明原因
 """
 
 from __future__ import annotations
 
-import gzip
-import json
 from collections import defaultdict
 from pathlib import Path
 
@@ -34,21 +33,6 @@ REF_KINDS = {
 HUMAN = "Homo sapiens"
 
 
-def read_proteins(path: Path) -> dict[str, dict]:
-    """UniProt 人类 reviewed 条目：{accession: {name, xrefs}}。"""
-    out = {}
-    with gzip.open(path, "rt", encoding="utf-8") as f:
-        for line in f:
-            e = json.loads(line)
-            xrefs = {"uniprot_id": e["uniProtkbId"]}
-            genes = e.get("genes") or [{}]
-            if symbol := genes[0].get("geneName", {}).get("value"):
-                xrefs["gene_symbol"] = symbol
-            name = e["proteinDescription"]["recommendedName"]["fullName"]["value"]
-            out[e["primaryAccession"]] = {"name": name, "xrefs": xrefs}
-    return out
-
-
 def classify(mech: dict, target: dict | None, members: list[dict]) -> str | None:
     """整条记录无法成边的原因；None 表示可以展开。"""
     if target is None:
@@ -71,7 +55,15 @@ def load_mechanisms(conn, snapshot_id: str, raw: Path) -> dict[str, int]:
     def table(name: str):
         return read_table(chembl / f"{name}.jsonl.gz")
 
-    proteins = read_proteins(raw / "uniprot" / "human_reviewed.jsonl.gz")
+    proteins = {
+        r[0]
+        for r in conn.execute(
+            "SELECT primary_id FROM entity WHERE snapshot_id = %s AND type = 'protein'",
+            (snapshot_id,),
+        )
+    }
+    if not proteins:
+        raise ValueError("load_proteins must run before load_mechanisms")
     targets = {r["tid"]: r for r in table("target_dictionary")}
     components = {r["component_id"]: r for r in table("component_sequences")}
     members: dict[str, list[dict]] = defaultdict(list)
@@ -162,11 +154,11 @@ def load_mechanisms(conn, snapshot_id: str, raw: Path) -> dict[str, int]:
             e["sources"].append(source)
             e["evidence"] |= evidence
 
-    _write(conn, snapshot_id, compounds, proteins, edges, gaps, stats)
+    _write(conn, snapshot_id, compounds, edges, gaps, stats)
     return dict(stats)
 
 
-def _write(conn, snapshot_id, compounds, proteins, edges, gaps, stats) -> None:
+def _write(conn, snapshot_id, compounds, edges, gaps, stats) -> None:
     with conn.cursor() as cur:
         # 只清除本 adapter 写入的内容；其他来源对同一条边的支持保留
         scope = "USING edge e WHERE x.edge_id = e.id AND e.snapshot_id = %s"
@@ -180,14 +172,10 @@ def _write(conn, snapshot_id, compounds, proteins, edges, gaps, stats) -> None:
         )
         cur.execute("DELETE FROM mechanism_gap WHERE snapshot_id = %s AND source_db = %s", args)
 
-        used = sorted({accession for _, accession, _ in edges})
         rows = [
             (snapshot_id, "compound", key, name, {"chembl": record, "pubchem_cids": cids})
             + (SOURCE, record)
             for key, (name, record, cids) in sorted(compounds.items())
-        ] + [
-            (snapshot_id, "protein", a, proteins[a]["name"], proteins[a]["xrefs"], "uniprot", a)
-            for a in used
         ]
         cur.executemany(
             """INSERT INTO entity (snapshot_id, type, primary_id, name_en, xrefs, source_db,
@@ -235,5 +223,5 @@ def _write(conn, snapshot_id, compounds, proteins, edges, gaps, stats) -> None:
             gaps,
         )
     stats["compounds"] = len(compounds)
-    stats["proteins"] = len(used)
+    stats["proteins"] = len({accession for _, accession, _ in edges})
     stats["edges"] = len(edges)

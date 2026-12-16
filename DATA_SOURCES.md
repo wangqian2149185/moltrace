@@ -98,6 +98,7 @@
 - `https://rest.uniprot.org/uniprotkb/{accession}.json?fields=...`
 - 批量查询：`/uniprotkb/search?query=accession:(P1 OR P2)&fields=...`（注意 URL 长度上限，分批）
 - 关键字段：`cc_subcellular_location`（亚细胞定位，含翻译后转运等细节）、`xref_pdb`（PDB 交叉引用）
+- 定位词表：`docs/subcell.txt`，给出 SL 编号到 GO-CC 的官方对照；已提取为 `etl/reference/uniprot_subcell.tsv`，须与快照的 UniProt 版本一致
 - 许可：CC BY 4.0
 
 **实测注意**：人源 UGT1A1、UGT1A6、FAAH 在 UniProt 中**没有 PDB 交叉引用**。

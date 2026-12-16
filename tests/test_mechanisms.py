@@ -11,6 +11,7 @@ import pytest
 
 from etl.normalize.compounds import load_compounds, read_table
 from etl.normalize.mechanisms import REF_KINDS, classify, load_mechanisms
+from etl.normalize.proteins import load_proteins
 
 DSN = os.environ.get("MOLTRACE_TEST_DSN")
 FULL = os.environ.get("MOLTRACE_SNAPSHOT")
@@ -41,6 +42,7 @@ def db(request):
     with psycopg.connect(DSN) as conn:
         conn.execute("INSERT INTO snapshot (id, source_versions) VALUES (%s, '{}')", (SID,))
         load_compounds(conn, SID, RAW)
+        load_proteins(conn, SID, RAW)
         load_mechanisms(conn, SID, RAW)
         conn.execute("SET CONSTRAINTS ALL IMMEDIATE")  # 触发 R3/R4 检查，等同提交
         conn.execute("SET CONSTRAINTS ALL DEFERRED")

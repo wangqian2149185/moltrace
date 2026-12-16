@@ -26,6 +26,9 @@ SEEDS = {
 }  # fmt: skip
 
 
+FIXTURE = Path(__file__).parent / "resolver"
+
+
 def main(raw: Path, out: Path) -> None:
     c = raw / "chembl"
     ids = {r["chembl_id"]: r["molregno"] for r in read_table(c / "molecule_dictionary.jsonl.gz")}
@@ -95,6 +98,8 @@ def mechanisms(raw: Path, regs: set[str], subset, lines) -> None:
     tids = {m["tid"] for m in mechs if m["tid"]}
     comp_ids = {r["component_id"] for r in rows("target_components", "tid", tids)}
     accessions = {r["accession"] for r in rows("component_sequences", "component_id", comp_ids)}
+    # T4 验收：CYP2E1（定位全部依据同源蛋白）、UGT1A1 与 UGT1A6（无 PDB）
+    accessions |= {"P05181", "P22309", "P19224"}
     for table, field, values in (
         ("drug_mechanism", "molregno", regs),
         ("mechanism_refs", "mec_id", {m["mec_id"] for m in mechs}),
@@ -109,7 +114,9 @@ def mechanisms(raw: Path, regs: set[str], subset, lines) -> None:
         lambda p: json.loads("\t".join(p))["primaryAccession"] in accessions,
         header=False,
     )
+    version = json.loads((raw / "uniprot/manifest.json").read_text())["version"]
+    (FIXTURE / "uniprot/manifest.json").write_text(json.dumps({"version": version}) + "\n")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(__file__).parent / "resolver")
+    main(Path(sys.argv[1]), FIXTURE)

@@ -133,14 +133,14 @@ ChEMBL 的 `target_chembl_id` 可能指向**蛋白家族或复合物**，不是�
 
 ## T4 · UniProt adapter（蛋白实体）
 
-- [ ] 人类 reviewed 条目 → entity（type='protein'，primary_id=accession）
-- [ ] `cc_subcellular_location` → `cc_go[]`（映射到 GO-CC ID；自由文本部分保留原文供 UI 显示）
-- [ ] `xref_pdb` → `pdb_ids[]`
-- [ ] ⚠️ **空数组表示"明确无结构数据"，与 NULL（未查询）严格区分**
+- [x] 人类 reviewed 条目 → entity（type='protein'，primary_id=accession）
+- [x] `cc_subcellular_location` → `cc_go[]`（映射到 GO-CC ID；自由文本部分保留原文供 UI 显示）
+- [x] `xref_pdb` → `pdb_ids[]`
+- [x] ⚠️ **空数组表示"明确无结构数据"，与 NULL（未查询）严格区分**
 
 **验收**：
-- [ ] P05181 (CYP2E1) 的 `pdb_ids` 含 6 条，亚细胞含内质网与线粒体双定位
-- [ ] P22309 / P19224 / O00519 的 `pdb_ids` 为空数组（不是 NULL），UI 显示「无结构数据」
+- [x] P05181 (CYP2E1) 的 `pdb_ids` 含 6 条，亚细胞含内质网与线粒体双定位（两处均为 UniProt 依据大鼠同源蛋白注释，单独标注，见 DECISIONS.md）
+- [x] P22309 / P19224 / O00519 的 `pdb_ids` 为空数组（不是 NULL），UI 显示「无结构数据」（数据已区分，界面在 T7 做）
 
 ---
 

@@ -109,3 +109,4 @@ GROUP BY e.snapshot_id, e.primary_id, e.name_en;
 \ir migrations/0001_provenance_guards.sql
 \ir migrations/0002_resolver.sql
 \ir migrations/0003_mechanism.sql
+\ir migrations/0004_protein_location.sql
