@@ -150,6 +150,47 @@ def test_invalid_inputs_fail_with_a_reason(r, query, failure):
     assert res.compound is None and not res.candidates
 
 
+# ---- 查不到名称时引导用户改用 CAS ----
+@pytest.mark.parametrize("query", ["硫酸氢氯吡格雷", "zzqxnotamolecule", "!!!???"])
+def test_unknown_name_suggests_cas(r, query):
+    assert "CAS" in r.resolve(query).hint
+
+
+def test_unknown_name_is_not_reported_as_unknown_molecule(r):
+    # 分子在库里，只是没有这个中文名
+    assert r.resolve("硫酸氢氯吡格雷").message == "本快照中没有此名称的记录"
+
+
+@pytest.mark.parametrize("query", ["103-90-3", "7732-18-5", "adalimumab", "CHEMBL99999999999"])
+def test_no_cas_hint_when_it_would_not_help(r, query):
+    res = r.resolve(query)
+    assert res.status == "resolved" or res.hint is None
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "CAS 103-90-2",
+        "cas:103-90-2",
+        "CAS号：103-90-2",
+        "CAS No. 103-90-2",
+        "１０３－９０－２",
+        "103–90–2",
+    ],
+)
+def test_cas_spellings(r, query):
+    res = r.resolve(query)
+    assert (res.status, res.input_type) == ("resolved", "cas")
+    assert res.compound.inchikey == APAP
+
+
+def test_salt_missing_by_chinese_name_is_reachable_by_cas(r):
+    res = r.resolve("120202-66-6")
+    assert res.status in ("resolved", "ambiguous")
+    found = [res.compound] if res.compound else [c.compound for c in res.candidates]
+    assert CLOPIDOGREL_BISULFATE in {c.inchikey for c in found}
+
+
 # ---- 顺铂 ----
 def test_cisplatin_key_comes_from_wikidata_and_structure_needs_confirmation(r):
     assert r.resolve("cisplatin").compound.inchikey_source == "wikidata"

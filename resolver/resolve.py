@@ -34,6 +34,8 @@ _INCHIKEY = re.compile(r"^[A-Z]{14}-[A-Z]{10}-[A-Z]$")
 _INCHIKEY_LIKE = re.compile(r"^[A-Z]{14}-[A-Z0-9-]*$")
 _CHEMBL = re.compile(r"^CHEMBL\d+$", re.I)
 _CID = re.compile(r"^(?:(?:pubchem\s*)?cid\s*:?\s*)?(\d+)$", re.I)
+_CAS_PREFIX = re.compile(r"^cas(?:\s*(?:号|登记号|no\.?|rn|number))?\s*[:#]?\s*(?=\d)", re.I)
+CAS_HINT = "可以改用 CAS 号查询，例如 103-90-2；CAS 号比名称更确切"
 # 名称里不会出现、只有结构式才用的写法
 _SMILES_ONLY = re.compile(
     r"[=#@\\]|\[[A-Za-z0-9+\-@]+\]|[A-Za-z]\(|\)[A-Za-z]|[cnosCNOS]\d[A-Za-z(]"
@@ -85,6 +87,7 @@ class Resolution(BaseModel):
     notes: list[str] = []
     failure: Failure | None = None
     message: str | None = None
+    hint: str | None = None  # 下一步建议，UI 须与 message 一并显示
 
 
 _COLUMNS = (
@@ -127,10 +130,12 @@ class Resolver:
         if m := _CID.match(text):
             rows = self._select("c.pubchem_cids @> ARRAY[%s]", str(int(m[1])))
             return self._decide(query, "pubchem_cid", rows, [f"pubchem CID {int(m[1])}"])
-        if looks_like_cas(text):
-            if not is_valid_cas(text):
+        # fold 把全角冒号、全角数字和各种连字符统一后再去前缀
+        cas = _CAS_PREFIX.sub("", fold(text))
+        if looks_like_cas(cas):
+            if not is_valid_cas(cas):
                 return self._fail(query, "cas", "unrecognized_format", "CAS 号校验位不正确")
-            return self._by_cas(query, fold(text))
+            return self._by_cas(query, cas)
         return self._by_name_or_smiles(query, text)
 
     # ---- 各输入类型 ----
@@ -314,7 +319,18 @@ class Resolver:
     def _fail(
         self, query: str, kind: InputType | None, failure: Failure, detail: str | None = None
     ) -> Resolution:
-        message = MESSAGES[failure] + (f"：{detail}" if detail else "")
+        message = MESSAGES[failure]
+        if failure == "not_in_snapshot" and kind in ("name", "cas"):
+            # 名称或 CAS 没有记录，不等于分子没有收录
+            message = f"本快照中没有此{'名称' if kind == 'name' else ' CAS 号'}的记录"
+        message += f"：{detail}" if detail else ""
+        # 只在换成 CAS 号有用时提示：已经输入 CAS，或来源库本就没有结构标识符时，提示无意义
+        useful = failure != "no_structure_identifier" and kind in (None, "name")
         return Resolution(
-            query=query, status="failed", input_type=kind, failure=failure, message=message
+            query=query,
+            status="failed",
+            input_type=kind,
+            failure=failure,
+            message=message,
+            hint=CAS_HINT if useful else None,
         )
