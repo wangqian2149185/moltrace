@@ -223,7 +223,6 @@ def build_slice(sid: str, inchikey: str, edges: list[dict], data: dict) -> dict:
 
 def write_slices(conn, sid: str, out: Path) -> int:
     """先写到临时目录再整体替换，避免新旧切片混在一起。"""
-    conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
     data = _load(conn, sid)
     by_compound = defaultdict(list)
     for e in data["edges"]:

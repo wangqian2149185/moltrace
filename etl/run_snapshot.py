@@ -93,6 +93,9 @@ def stage_precompute(ctx: RunContext) -> None:
 
     ctx.log.append(f"precompute: {write_organs(ctx.raw_dir)} organ outlines")
     with psycopg.connect(ctx.dsn) as conn:
+        # 多条查询须看到同一时刻的数据
+        conn.isolation_level = psycopg.IsolationLevel.REPEATABLE_READ
+        conn.read_only = True
         count = write_slices(conn, ctx.snapshot_id, ctx.slices_dir)
     ctx.log.append(f"precompute: {count} slices")
 

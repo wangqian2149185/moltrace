@@ -153,3 +153,12 @@
 - 药效学与药代动力学之间始终分开（`edge.class`）。
 - 来源明确记录为某器官特有的通路（如日后的 PharmGKB、Reactome）须按来源分开。现有 `edge` 唯一约束不含 `class` 与 `organ_uberon`，接入这些源之前须先修改。
 **影响**：T6 切片结构；T7 筛选；接入新通路源前的 schema 修改。
+
+## 2026-12-16 · 分子切片的内容
+**决策**：
+- 结构沿用原型的 `DB`，坐标除外（由前端布局）。只为有 A 级边的分子生成；其余分子走"无数据"。
+- 代谢、毒理、转运在 `gaps[]` 中标为 `source_not_integrated`（本快照未接入来源），不得显示为"没有记录"。
+- 没有可采用文献的边，`refs` 只含 ChEMBL 记录号，并标 `has_literature: false`，UI 须注明"无文献引用"。
+- 仅由序列模型预测的定位不写入切片，只给出条数 `locations_withheld`。
+- ChEMBL 派生的边逐条标 `share_alike`，切片头部列出各来源许可。
+**影响**：`precompute/slices.py`；T7。

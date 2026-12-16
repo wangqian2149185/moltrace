@@ -158,13 +158,13 @@ ChEMBL 的 `target_chembl_id` 可能指向**蛋白家族或复合物**，不是�
 
 ## T6 · 预计算切片
 
-- [ ] 为每个有至少一条 A 级边的 compound 生成 `data/slices/<snapshot_id>/<inchikey>.json`
-- [ ] 切片 schema 与前端数据模型一一对应（直接复用原型里的 `DB` 结构）
-- [ ] 蛋白节点的器官为列表（可多个），器官筛选按"包含"判断；作用关系不按器官拆分（见 DECISIONS.md）
-- [ ] 包含 `snapshot_version` 与 `gaps[]`（显式声明的缺口）
-- [ ] 无 A 级边的分子不生成切片 → 前端走「无数据」路径
+- [x] 为每个有至少一条 A 级边的 compound 生成 `data/slices/<snapshot_id>/<inchikey>.json`
+- [x] 切片 schema 与前端数据模型一一对应（直接复用原型里的 `DB` 结构）
+- [x] 蛋白节点的器官为列表（可多个），器官筛选按"包含"判断；作用关系不按器官拆分（见 DECISIONS.md）
+- [x] 包含 `snapshot_version` 与 `gaps[]`（显式声明的缺口）
+- [x] 无 A 级边的分子不生成切片 → 前端走「无数据」路径
 
-**验收**：切片总数 == `coverage` 视图中 `tier_a_edges > 0` 的行数。
+**验收**：切片总数 == `coverage` 视图中 `tier_a_edges > 0` 的行数。（已通过：2,862）
 
 ---
 
