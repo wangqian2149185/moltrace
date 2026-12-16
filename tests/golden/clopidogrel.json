@@ -1,0 +1,262 @@
+{
+ "resolution": {
+  "query": "氯吡格雷",
+  "status": "resolved",
+  "input_type": "name",
+  "compound": {
+   "inchikey": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+   "inchikey_source": "chembl",
+   "name_en": "CLOPIDOGREL",
+   "source_db": "chembl",
+   "source_record_id": "CHEMBL1771",
+   "pubchem_cids": [
+    "60606"
+   ],
+   "parent_inchikey": "GKTWGGQPFAXNFI-HNNXBMFYSA-N"
+  },
+  "data_inchikey": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+  "basis": [
+   "wikidata 名称: 氯吡格雷"
+  ],
+  "components": [],
+  "candidates": [],
+  "candidates_truncated": false,
+  "needs_confirmation": false,
+  "notes": [],
+  "failure": null,
+  "message": null,
+  "hint": null
+ },
+ "has_slice": true,
+ "gaps": [],
+ "slice": {
+  "schema_version": 1,
+  "licenses": {
+   "chembl": {
+    "license": "CC BY-SA 3.0",
+    "share_alike": true
+   },
+   "uniprot": {
+    "license": "CC BY 4.0",
+    "share_alike": false
+   },
+   "wikidata": {
+    "license": "CC0",
+    "share_alike": false
+   }
+  },
+  "molecule": {
+   "zh_names": [
+    "氯吡格雷"
+   ],
+   "en": "CLOPIDOGREL",
+   "ids": {
+    "inchikey": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+    "chembl": "CHEMBL1771",
+    "pubchem_cid": [
+     "60606"
+    ]
+   },
+   "inchikey_source": "chembl"
+  },
+  "organs": [],
+  "nodes": [
+   {
+    "id": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+    "kind": "compound",
+    "en": "CLOPIDOGREL",
+    "ids": {
+     "inchikey": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+     "chembl": "CHEMBL1771",
+     "pubchem_cid": [
+      "60606"
+     ]
+    },
+    "tier": "A",
+    "source_db": "chembl",
+    "source_record_id": "CHEMBL1771"
+   },
+   {
+    "id": "Q9H244",
+    "kind": "target",
+    "zh": null,
+    "en": "P2Y purinoceptor 12",
+    "symbol": "P2RY12",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9H244",
+     "hgnc": [
+      "HGNC:18124"
+     ],
+     "uniprot_id": "P2Y12_HUMAN",
+     "gene_symbol": "P2RY12",
+     "ensembl_gene": [
+      "ENSG00000169313"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cell membrane",
+      "go": [
+       "GO:0005886"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "11196645",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "12578987",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "24670650",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "24784220",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "4NTJ",
+     "4PXZ",
+     "4PY0",
+     "7PP1",
+     "7XXI"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9H244"
+   }
+  ],
+  "edges": [
+   {
+    "id": "GKTWGGQPFAXNFI-HNNXBMFYSA-N|Q9H244|ANTAGONIST",
+    "s": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+    "t": "Q9H244",
+    "cls": "pd",
+    "label": "ANTAGONIST",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "10003",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "10003",
+      "share_alike": true,
+      "target_id": "CHEMBL2001",
+      "target_name": "P2Y purinoceptor 12",
+      "target_type": "SINGLE PROTEIN",
+      "target_members": 1,
+      "molecule_record_id": "CHEMBL6068343",
+      "description": "Purinergic receptor P2Y12 antagonist",
+      "comment": null,
+      "variant": null,
+      "direct_interaction": true
+     },
+     {
+      "source_db": "chembl",
+      "source_record_id": "1501",
+      "share_alike": true,
+      "target_id": "CHEMBL2001",
+      "target_name": "P2Y purinoceptor 12",
+      "target_type": "SINGLE PROTEIN",
+      "target_members": 1,
+      "molecule_record_id": "CHEMBL1083385",
+      "description": "Purinergic receptor P2Y12 antagonist",
+      "comment": "Irreversible inhibitor",
+      "variant": null,
+      "direct_interaction": true
+     },
+     {
+      "source_db": "chembl",
+      "source_record_id": "9915",
+      "share_alike": true,
+      "target_id": "CHEMBL2001",
+      "target_name": "P2Y purinoceptor 12",
+      "target_type": "SINGLE PROTEIN",
+      "target_members": 1,
+      "molecule_record_id": "CHEMBL6068338",
+      "description": "Purinergic receptor P2Y12 antagonist",
+      "comment": null,
+      "variant": null,
+      "direct_interaction": true
+     },
+     {
+      "source_db": "chembl",
+      "source_record_id": "9963",
+      "share_alike": true,
+      "target_id": "CHEMBL2001",
+      "target_name": "P2Y purinoceptor 12",
+      "target_type": "SINGLE PROTEIN",
+      "target_members": 1,
+      "molecule_record_id": "CHEMBL6068333",
+      "description": "Purinergic receptor P2Y12 antagonist",
+      "comment": null,
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "regulatory",
+      "id": "https://www.ema.europa.eu/en/medicines/human/EPAR/clopidogrel-hcs",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/clopidogrel-hcs",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "https://www.ema.europa.eu/en/medicines/human/EPAR/clopidogrel-teva-pharma-bv",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/clopidogrel-teva-pharma-bv",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "https://www.ema.europa.eu/en/medicines/human/EPAR/grepid",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/grepid",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=0078fb3d-3595-4ae1-a059-1d5e81c879cf",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0078fb3d-3595-4ae1-a059-1d5e81c879cf",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   }
+  ],
+  "gaps": [
+   {
+    "reason": "source_not_integrated",
+    "class": "metabolism"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "toxicology"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "transport"
+   }
+  ]
+ }
+}

@@ -33,6 +33,7 @@ The documents below are in Chinese.
 | `ARCHITECTURE.md` | Architecture, the three rendering layers, milestones and open questions |
 | `M1_TASKS.md` | Step-by-step M1 tasks with acceptance criteria |
 | `DECISIONS.md` | Decision log. Changes to sources, identifiers or evidence tiers must be recorded here |
+| `docs/COVERAGE.md` | Coverage report for the current snapshot |
 | `db/schema.sql` | Schema of the normalized graph |
 | `prototype/` | M0 prototype for one molecule (acetaminophen), used to validate the visual design |
 

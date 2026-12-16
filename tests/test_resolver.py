@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from etl.normalize.compounds import load_compounds, wikidata_fills
-from resolver.resolve import Resolver
+from resolver.resolve import Resolver, mixture_keys
 from resolver.terms import is_valid_cas, loose, normalize
 
 DSN = os.environ.get("MOLTRACE_TEST_DSN")
@@ -207,6 +207,49 @@ def test_transplatin_is_never_resolved_to_cisplatin(r):
 
 def test_conflicting_wikidata_keys_are_not_used(r):
     assert r.resolve("CHEMBL414804").failure == "no_structure_identifier"
+
+
+# ---- 混合物 ----
+def test_combination_lists_components_without_merging_or_choosing(r):
+    res = r.resolve("复方新诺明")
+    assert (
+        res.compound.source_record_id
+        == "CHEMBL58061"
+        == r.resolve("CHEMBL58061").compound.source_record_id
+    )
+    assert [c.compound.name_en for c in res.components] == ["TRIMETHOPRIM", "SULFAMETHOXAZOLE"]
+    assert res.data_inchikey == res.compound.inchikey  # 组分的数据不并入复方
+
+
+@pytest.mark.parametrize("query", ["庆大霉素", "1403-66-3"])
+def test_name_hitting_an_unnamed_record_needs_confirmation(r, query):
+    res = r.resolve(query)
+    assert res.status == "resolved" and res.compound.name_en is None
+    assert res.needs_confirmation and any("混合物" in n for n in res.notes)
+
+
+def test_exact_record_id_needs_no_mixture_confirmation(r):
+    assert not r.resolve("CHEMBL329592").needs_confirmation
+
+
+def test_substance_without_single_structure_suggests_components(r):
+    assert "具体组分" in r.resolve("gentamicin").hint
+    assert r.resolve("adalimumab").hint is None  # 抗体，不是混合物
+
+
+@pytest.mark.parametrize(
+    "smiles,count",
+    [
+        ("CCO.CC(C)O", 2),
+        ("CCO.CCO", 0),  # 同一分子写了两次
+        ("CCO", 0),
+        ("[Na+].CC(=O)[O-]", 0),  # 盐
+        ("N.N.Cl[Pt]Cl", 0),  # 配合物
+        (None, 0),
+    ],
+)
+def test_only_neutral_distinct_molecules_count_as_a_mixture(smiles, count):
+    assert len(mixture_keys(smiles)) == count
 
 
 # ---- 歧义 ----

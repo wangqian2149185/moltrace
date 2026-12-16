@@ -1,0 +1,232 @@
+{
+ "resolution": {
+  "query": "华法林",
+  "status": "resolved",
+  "input_type": "name",
+  "compound": {
+   "inchikey": "PJVWKTKQMONHTI-UHFFFAOYSA-N",
+   "inchikey_source": "chembl",
+   "name_en": "WARFARIN",
+   "source_db": "chembl",
+   "source_record_id": "CHEMBL1464",
+   "pubchem_cids": [
+    "54678486"
+   ],
+   "parent_inchikey": "PJVWKTKQMONHTI-UHFFFAOYSA-N"
+  },
+  "data_inchikey": "PJVWKTKQMONHTI-UHFFFAOYSA-N",
+  "basis": [
+   "wikidata 名称: 华法林"
+  ],
+  "components": [],
+  "candidates": [],
+  "candidates_truncated": false,
+  "needs_confirmation": false,
+  "notes": [],
+  "failure": null,
+  "message": null,
+  "hint": null
+ },
+ "has_slice": true,
+ "gaps": [],
+ "slice": {
+  "schema_version": 1,
+  "licenses": {
+   "chembl": {
+    "license": "CC BY-SA 3.0",
+    "share_alike": true
+   },
+   "uniprot": {
+    "license": "CC BY 4.0",
+    "share_alike": false
+   },
+   "wikidata": {
+    "license": "CC0",
+    "share_alike": false
+   }
+  },
+  "molecule": {
+   "zh_names": [
+    "Warfarin",
+    "华法令",
+    "华法林",
+    "滅鼠靈",
+    "華法林"
+   ],
+   "en": "WARFARIN",
+   "ids": {
+    "inchikey": "PJVWKTKQMONHTI-UHFFFAOYSA-N",
+    "chembl": "CHEMBL1464",
+    "pubchem_cid": [
+     "54678486"
+    ]
+   },
+   "inchikey_source": "chembl"
+  },
+  "organs": [],
+  "nodes": [
+   {
+    "id": "PJVWKTKQMONHTI-UHFFFAOYSA-N",
+    "kind": "compound",
+    "en": "WARFARIN",
+    "ids": {
+     "inchikey": "PJVWKTKQMONHTI-UHFFFAOYSA-N",
+     "chembl": "CHEMBL1464",
+     "pubchem_cid": [
+      "54678486"
+     ]
+    },
+    "tier": "A",
+    "source_db": "chembl",
+    "source_record_id": "CHEMBL1464"
+   },
+   {
+    "id": "Q9BQB6",
+    "kind": "target",
+    "zh": null,
+    "en": "Vitamin K epoxide reductase complex subunit 1",
+    "symbol": "VKORC1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9BQB6",
+     "hgnc": [
+      "HGNC:23663"
+     ],
+     "uniprot_id": "VKOR1_HUMAN",
+     "gene_symbol": "VKORC1",
+     "ensembl_gene": [
+      "ENSG00000167397"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "14765194",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "15716279",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "16270630",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "20978134",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "22923610",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "6WV3",
+     "6WV4",
+     "6WV5",
+     "6WV6",
+     "6WV7",
+     "6WVH"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9BQB6"
+   }
+  ],
+  "edges": [
+   {
+    "id": "PJVWKTKQMONHTI-UHFFFAOYSA-N|Q9BQB6|INHIBITOR",
+    "s": "PJVWKTKQMONHTI-UHFFFAOYSA-N",
+    "t": "Q9BQB6",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "443",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "443",
+      "share_alike": true,
+      "target_id": "CHEMBL1930",
+      "target_name": "Vitamin K epoxide reductase complex subunit 1",
+      "target_type": "SINGLE PROTEIN",
+      "target_members": 1,
+      "molecule_record_id": "CHEMBL1200772",
+      "description": "Vitamin k epoxide reductase complex subunit 1 isoform 1 inhibitor",
+      "comment": null,
+      "variant": null,
+      "direct_interaction": true
+     },
+     {
+      "source_db": "chembl",
+      "source_record_id": "444",
+      "share_alike": true,
+      "target_id": "CHEMBL1930",
+      "target_name": "Vitamin K epoxide reductase complex subunit 1",
+      "target_type": "SINGLE PROTEIN",
+      "target_members": 1,
+      "molecule_record_id": "CHEMBL1200879",
+      "description": "Vitamin k epoxide reductase complex subunit 1 isoform 1 inhibitor",
+      "comment": null,
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "14765195",
+      "url": "http://europepmc.org/abstract/MED/14765195",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=ba41b963-ec4a-4421-ac93-26654876a6be#nlm34090-1",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ba41b963-ec4a-4421-ac93-26654876a6be#nlm34090-1",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   }
+  ],
+  "gaps": [
+   {
+    "reason": "source_not_integrated",
+    "class": "metabolism"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "toxicology"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "transport"
+   }
+  ]
+ }
+}

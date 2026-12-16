@@ -36,9 +36,16 @@ _CHEMBL = re.compile(r"^CHEMBL\d+$", re.I)
 _CID = re.compile(r"^(?:(?:pubchem\s*)?cid\s*:?\s*)?(\d+)$", re.I)
 _CAS_PREFIX = re.compile(r"^cas(?:\s*(?:号|登记号|no\.?|rn|number))?\s*[:#]?\s*(?=\d)", re.I)
 CAS_HINT = "可以改用 CAS 号查询，例如 103-90-2；CAS 号比名称更确切"
+MIXTURE_HINT = "如果要查的是混合物，请改为输入其中具体组分的名称或 CAS 号"
+UNNAMED_NOTE = "来源库没有给出该记录的名称，无法核实它是纯净物还是混合物，请确认后再继续"
 # 名称里不会出现、只有结构式才用的写法
 _SMILES_ONLY = re.compile(
     r"[=#@\\]|\[[A-Za-z0-9+\-@]+\]|[A-Za-z]\(|\)[A-Za-z]|[cnosCNOS]\d[A-Za-z(]"
+)
+
+
+_METALS = frozenset(
+    [3, 4, 11, 12, 13, *range(19, 32), *range(37, 51), *range(55, 84), *range(87, 113)]
 )
 
 
@@ -58,6 +65,23 @@ def structure_key(mol) -> str:
     return Chem.MolToInchiKey(cut.GetMol())
 
 
+def mixture_keys(smiles: str | None) -> list[str]:
+    """记录含多个不同的中性分子时，返回各组分的 InChIKey，按结构式中的顺序。
+
+    含离子或金属的记录是盐或配合物，不是复方；任一片段无法生成键时不给出残缺清单。
+    """
+    if not smiles or "." not in smiles:
+        return []
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None or any(a.GetAtomicNum() in _METALS for a in mol.GetAtoms()):
+        return []
+    parts = Chem.GetMolFrags(mol, asMols=True)
+    if any(Chem.GetFormalCharge(p) for p in parts):
+        return []
+    keys = list(dict.fromkeys(structure_key(p) for p in parts))
+    return keys if len(keys) > 1 and "" not in keys else []
+
+
 class Compound(BaseModel):
     inchikey: str
     inchikey_source: str
@@ -66,6 +90,11 @@ class Compound(BaseModel):
     source_record_id: str
     pubchem_cids: list[str]
     parent_inchikey: str | None
+
+
+class Component(BaseModel):
+    inchikey: str
+    compound: Compound | None  # None = 本快照未收录该组分
 
 
 class Candidate(BaseModel):
@@ -81,6 +110,8 @@ class Resolution(BaseModel):
     # 靶点与通路一律挂在它上面。来源库没有母体记录时就是 compound 自身
     data_inchikey: str | None = None
     basis: list[str] = []
+    # 来源库把多个不同结构写在同一条记录里（如复方）。只列出，不判断主次，也不合并数据
+    components: list[Component] = []
     candidates: list[Candidate] = []
     candidates_truncated: bool = False
     needs_confirmation: bool = False
@@ -150,7 +181,7 @@ class Resolver:
                 (self.snapshot_id, chembl_id),
             ).fetchone()
         ):
-            return self._fail(query, "chembl_id", "no_structure_identifier")
+            return self._fail(query, "chembl_id", "no_structure_identifier", unkeyed={chembl_id})
         return self._decide(query, "chembl_id", rows, [f"chembl {chembl_id}"])
 
     def _by_mol(self, query: str, kind: InputType, mol) -> Resolution:
@@ -179,7 +210,7 @@ class Resolver:
         hits, unkeyed = self._terms(cas, cas_only=True)
         if not hits:
             reason = "no_structure_identifier" if unkeyed else "not_in_snapshot"
-            return self._fail(query, "cas", reason)
+            return self._fail(query, "cas", reason, unkeyed=unkeyed)
         if len(hits) > 1:
             return self._candidates(query, "cas", hits)
         (row, basis) = next(iter(hits.values()))
@@ -205,7 +236,7 @@ class Resolver:
                 if res.status != "failed" or not unkeyed:
                     return res
             if unkeyed:
-                return self._fail(query, "name", "no_structure_identifier")
+                return self._fail(query, "name", "no_structure_identifier", unkeyed=unkeyed)
             if _SMILES_ONLY.search(text) and mol is None and not re.search(r"\s", text):
                 return self._fail(query, "smiles", "unrecognized_format", "SMILES 无法解析")
             if not re.search(r"[^\W\d_]", text):
@@ -294,14 +325,31 @@ class Resolver:
 
     def _resolved(self, query: str, kind: InputType, row, basis: list[str]) -> Resolution:
         c = _compound(row)
+        data_key = c.parent_inchikey or c.inchikey
+        # 名称或 CAS 命中一条来源库没有命名的记录：聚合来源常把混合物的名称挂在单一结构上
+        unnamed = kind in ("name", "cas") and not c.name_en
         return Resolution(
             query=query,
             status="resolved",
             input_type=kind,
             compound=c,
-            data_inchikey=c.parent_inchikey or c.inchikey,
+            data_inchikey=data_key,
             basis=list(basis),
+            components=self._components(data_key),
+            needs_confirmation=unnamed,
+            notes=[UNNAMED_NOTE] if unnamed else [],
         )
+
+    def _components(self, inchikey: str) -> list[Component]:
+        row = self.conn.execute(
+            "SELECT smiles FROM compound WHERE snapshot_id = %s AND inchikey = %s",
+            (self.snapshot_id, inchikey),
+        ).fetchone()
+        keys = mixture_keys(row[0]) if row else []
+        if not keys:
+            return []
+        found = {r[1]: _compound(r) for r in self._select("c.inchikey = ANY(%s)", keys)}
+        return [Component(inchikey=k, compound=found.get(k)) for k in keys]
 
     def _candidates(self, query: str, kind: InputType, hits: dict) -> Resolution:
         # 策展名称命中的排在前面，仅影响展示顺序，不代替用户选择
@@ -317,20 +365,34 @@ class Resolver:
         )
 
     def _fail(
-        self, query: str, kind: InputType | None, failure: Failure, detail: str | None = None
+        self,
+        query: str,
+        kind: InputType | None,
+        failure: Failure,
+        detail: str | None = None,
+        unkeyed: set[str] | None = None,
     ) -> Resolution:
         message = MESSAGES[failure]
         if failure == "not_in_snapshot" and kind in ("name", "cas"):
             # 名称或 CAS 没有记录，不等于分子没有收录
             message = f"本快照中没有此{'名称' if kind == 'name' else ' CAS 号'}的记录"
         message += f"：{detail}" if detail else ""
+        hint = None
         # 只在换成 CAS 号有用时提示：已经输入 CAS，或来源库本就没有结构标识符时，提示无意义
-        useful = failure != "no_structure_identifier" and kind in (None, "name")
+        if failure != "no_structure_identifier":
+            hint = CAS_HINT if kind in (None, "name") else None
+        elif self.conn.execute(
+            # 抗体、蛋白等类型明确不是混合物，提示无意义
+            "SELECT 1 FROM unkeyed_molecule WHERE snapshot_id = %s AND source_record_id = ANY(%s)"
+            " AND coalesce(molecule_type, 'Unknown') IN ('Small molecule', 'Unknown') LIMIT 1",
+            (self.snapshot_id, list(unkeyed or ())),
+        ).fetchone():
+            hint = MIXTURE_HINT
         return Resolution(
             query=query,
             status="failed",
             input_type=kind,
             failure=failure,
             message=message,
-            hint=CAS_HINT if useful else None,
+            hint=hint,
         )

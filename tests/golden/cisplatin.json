@@ -1,0 +1,43 @@
+{
+ "resolution": {
+  "query": "顺铂",
+  "status": "resolved",
+  "input_type": "name",
+  "compound": {
+   "inchikey": "LXZZYRPGZAFOLE-UHFFFAOYSA-L",
+   "inchikey_source": "wikidata",
+   "name_en": "CISPLATIN",
+   "source_db": "chembl",
+   "source_record_id": "CHEMBL11359",
+   "pubchem_cids": [],
+   "parent_inchikey": "LXZZYRPGZAFOLE-UHFFFAOYSA-L"
+  },
+  "data_inchikey": "LXZZYRPGZAFOLE-UHFFFAOYSA-L",
+  "basis": [
+   "wikidata 名称: 顺铂"
+  ],
+  "components": [],
+  "candidates": [],
+  "candidates_truncated": false,
+  "needs_confirmation": false,
+  "notes": [],
+  "failure": null,
+  "message": null,
+  "hint": null
+ },
+ "has_slice": false,
+ "gaps": [
+  {
+   "reason": "target_not_protein",
+   "source_db": "chembl",
+   "source_record_id": "1872",
+   "target_id": "CHEMBL2311221",
+   "target_name": "DNA",
+   "target_type": "NUCLEIC-ACID",
+   "target_organism": "Homo sapiens",
+   "description": "DNA inhibitor",
+   "member": null
+  }
+ ],
+ "slice": null
+}

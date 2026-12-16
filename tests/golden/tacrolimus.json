@@ -1,0 +1,314 @@
+{
+ "resolution": {
+  "query": "他克莫司",
+  "status": "resolved",
+  "input_type": "name",
+  "compound": {
+   "inchikey": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+   "inchikey_source": "chembl",
+   "name_en": "TACROLIMUS ANHYDROUS",
+   "source_db": "chembl",
+   "source_record_id": "CHEMBL269732",
+   "pubchem_cids": [
+    "445643"
+   ],
+   "parent_inchikey": "QJJXYPPXXYFBGM-LFZNUXCKSA-N"
+  },
+  "data_inchikey": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+  "basis": [
+   "wikidata 名称: 他克莫司"
+  ],
+  "components": [],
+  "candidates": [],
+  "candidates_truncated": false,
+  "needs_confirmation": false,
+  "notes": [],
+  "failure": null,
+  "message": null,
+  "hint": null
+ },
+ "has_slice": true,
+ "gaps": [],
+ "slice": {
+  "schema_version": 1,
+  "licenses": {
+   "chembl": {
+    "license": "CC BY-SA 3.0",
+    "share_alike": true
+   },
+   "uniprot": {
+    "license": "CC BY 4.0",
+    "share_alike": false
+   },
+   "wikidata": {
+    "license": "CC0",
+    "share_alike": false
+   }
+  },
+  "molecule": {
+   "zh_names": [
+    "他克莫司",
+    "普樂可復"
+   ],
+   "en": "TACROLIMUS ANHYDROUS",
+   "ids": {
+    "inchikey": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+    "chembl": "CHEMBL269732",
+    "pubchem_cid": [
+     "445643"
+    ]
+   },
+   "inchikey_source": "chembl"
+  },
+  "organs": [],
+  "nodes": [
+   {
+    "id": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+    "kind": "compound",
+    "en": "TACROLIMUS ANHYDROUS",
+    "ids": {
+     "inchikey": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+     "chembl": "CHEMBL269732",
+     "pubchem_cid": [
+      "445643"
+     ]
+    },
+    "tier": "A",
+    "source_db": "chembl",
+    "source_record_id": "CHEMBL269732"
+   },
+   {
+    "id": "P62942",
+    "kind": "target",
+    "zh": null,
+    "en": "Peptidyl-prolyl cis-trans isomerase FKBP1A",
+    "symbol": "FKBP1A",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P62942",
+     "hgnc": [
+      "HGNC:3711"
+     ],
+     "uniprot_id": "FKB1A_HUMAN",
+     "gene_symbol": "FKBP1A",
+     "ensembl_gene": [
+      "ENSG00000088832"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytosol",
+      "go": [
+       "GO:0005829"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "1701173",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Sarcoplasmic reticulum membrane",
+      "go": [
+       "GO:0033017"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Cytoplasmic side",
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P62943",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "1A7X",
+     "1B6C",
+     "1BKF",
+     "1BL4",
+     "1D6O",
+     "1D7H",
+     "1D7I",
+     "1D7J",
+     "1EYM",
+     "1F40",
+     "1FAP",
+     "1FKB",
+     "1FKD",
+     "1FKF",
+     "1FKG",
+     "1FKH",
+     "1FKI",
+     "1FKJ",
+     "1FKR",
+     "1FKS",
+     "1FKT",
+     "1J4H",
+     "1J4I",
+     "1J4R",
+     "1NSG",
+     "1QPF",
+     "1QPL",
+     "21KR",
+     "21KS",
+     "21KT",
+     "2DG3",
+     "2DG4",
+     "2DG9",
+     "2FAP",
+     "2FKE",
+     "2ND5",
+     "2PPN",
+     "2PPO",
+     "2PPP",
+     "2RSE",
+     "3FAP",
+     "3H9R",
+     "3MDY",
+     "4DH0",
+     "4FAP",
+     "4IPX",
+     "4N19",
+     "4ODP",
+     "4ODQ",
+     "4ODR",
+     "5I7P",
+     "5I7Q",
+     "6I1S",
+     "6M4U",
+     "6M4V",
+     "6M4W",
+     "6OQA",
+     "6VCU",
+     "6YF0",
+     "6YF1",
+     "6YF2",
+     "6YF3",
+     "7EPD",
+     "7U0T",
+     "7U8D",
+     "8CHI",
+     "8CHJ",
+     "8CHK",
+     "8CHL",
+     "8CHM",
+     "8ER6",
+     "8ER7",
+     "8ERA",
+     "8JCU",
+     "8JCV",
+     "8JCW",
+     "8JCX",
+     "8JCY",
+     "8JCZ",
+     "8JD0",
+     "8JD1",
+     "8JD2",
+     "8JD4",
+     "8JGA",
+     "8PDF",
+     "8POD",
+     "8PPZ",
+     "8X6P",
+     "8XI9",
+     "9CHU",
+     "9CHV",
+     "9CHX",
+     "9CO5",
+     "9DCW",
+     "9DTW",
+     "9DU1",
+     "9LYG",
+     "9PJ1",
+     "9QW8",
+     "9R5N",
+     "9RDA",
+     "9W8H",
+     "9W8I",
+     "9W8K",
+     "9W8L",
+     "9W8M",
+     "9W8N",
+     "9W8O",
+     "9W8P",
+     "9WH0",
+     "9WH2",
+     "9WH5",
+     "9WH6"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P62942"
+   }
+  ],
+  "edges": [
+   {
+    "id": "QJJXYPPXXYFBGM-LFZNUXCKSA-N|P62942|INHIBITOR",
+    "s": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+    "t": "P62942",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "386",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "386",
+      "share_alike": true,
+      "target_id": "CHEMBL1902",
+      "target_name": "Peptidyl-prolyl cis-trans isomerase FKBP1A",
+      "target_type": "SINGLE PROTEIN",
+      "target_members": 1,
+      "molecule_record_id": "CHEMBL3989887",
+      "description": "FK506-binding protein 1A inhibitor",
+      "comment": null,
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "regulatory",
+      "id": "setid=95b03516-34b0-4438-a05c-918d80f70091",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=95b03516-34b0-4438-a05c-918d80f70091",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   }
+  ],
+  "gaps": [
+   {
+    "reason": "source_not_integrated",
+    "class": "metabolism"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "toxicology"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "transport"
+   }
+  ]
+ }
+}

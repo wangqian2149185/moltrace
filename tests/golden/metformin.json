@@ -1,0 +1,5670 @@
+{
+ "resolution": {
+  "query": "二甲双胍",
+  "status": "resolved",
+  "input_type": "name",
+  "compound": {
+   "inchikey": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+   "inchikey_source": "chembl",
+   "name_en": "METFORMIN",
+   "source_db": "chembl",
+   "source_record_id": "CHEMBL1431",
+   "pubchem_cids": [
+    "4091",
+    "152743144",
+    "155906370"
+   ],
+   "parent_inchikey": "XZWYZXLIPXDOLR-UHFFFAOYSA-N"
+  },
+  "data_inchikey": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+  "basis": [
+   "wikidata 名称: 二甲双胍"
+  ],
+  "components": [],
+  "candidates": [],
+  "candidates_truncated": false,
+  "needs_confirmation": false,
+  "notes": [],
+  "failure": null,
+  "message": null,
+  "hint": null
+ },
+ "has_slice": true,
+ "gaps": [],
+ "slice": {
+  "schema_version": 1,
+  "licenses": {
+   "chembl": {
+    "license": "CC BY-SA 3.0",
+    "share_alike": true
+   },
+   "uniprot": {
+    "license": "CC BY 4.0",
+    "share_alike": false
+   },
+   "wikidata": {
+    "license": "CC0",
+    "share_alike": false
+   }
+  },
+  "molecule": {
+   "zh_names": [
+    "二甲双胍",
+    "二甲雙胍",
+    "每福敏"
+   ],
+   "en": "METFORMIN",
+   "ids": {
+    "inchikey": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "chembl": "CHEMBL1431",
+    "pubchem_cid": [
+     "4091",
+     "152743144",
+     "155906370"
+    ]
+   },
+   "inchikey_source": "chembl"
+  },
+  "organs": [],
+  "nodes": [
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "kind": "compound",
+    "en": "METFORMIN",
+    "ids": {
+     "inchikey": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+     "chembl": "CHEMBL1431",
+     "pubchem_cid": [
+      "4091",
+      "152743144",
+      "155906370"
+     ]
+    },
+    "tier": "A",
+    "source_db": "chembl",
+    "source_record_id": "CHEMBL1431"
+   },
+   {
+    "id": "O00217",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 8, mitochondrial",
+    "symbol": "NDUFS8",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O00217",
+     "hgnc": [
+      "HGNC:7715"
+     ],
+     "uniprot_id": "NDUS8_HUMAN",
+     "gene_symbol": "NDUFS8",
+     "ensembl_gene": [
+      "ENSG00000110717"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       },
+       {
+        "id": "9666055",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O00217"
+   },
+   {
+    "id": "O00483",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome c oxidase subunit FA4",
+    "symbol": "COXFA4",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O00483",
+     "hgnc": [
+      "HGNC:7687"
+     ],
+     "uniprot_id": "CXFA4_HUMAN",
+     "gene_symbol": "COXFA4",
+     "ensembl_gene": [
+      "ENSG00000189043"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "23746447",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "30030519",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5Z62",
+     "9I7U"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O00483"
+   },
+   {
+    "id": "O14561",
+    "kind": "target",
+    "zh": null,
+    "en": "Acyl carrier protein, mitochondrial",
+    "symbol": "NDUFAB1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O14561",
+     "hgnc": [
+      "HGNC:7694"
+     ],
+     "uniprot_id": "ACPM_HUMAN",
+     "gene_symbol": "NDUFAB1",
+     "ensembl_gene": [
+      "ENSG00000004779"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion",
+      "go": [
+       "GO:0005739"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "28892042",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "2DNW",
+     "5OOL",
+     "5OOM",
+     "5XTB",
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "6ODD",
+     "7A5H",
+     "7A5J",
+     "7O9K",
+     "7O9M",
+     "7ODR",
+     "7ODS",
+     "7ODT",
+     "7OF0",
+     "7OF2",
+     "7OF3",
+     "7OF5",
+     "7OF7",
+     "7OI6",
+     "7OI7",
+     "7OI8",
+     "7OI9",
+     "7OIC",
+     "7OID",
+     "7OIE",
+     "7PD3",
+     "7PO4",
+     "7QH6",
+     "7QH7",
+     "8K2B",
+     "8PK0",
+     "8QSJ",
+     "8QU5",
+     "9CWT",
+     "9I4I",
+     "9N50",
+     "9N51",
+     "9PRA",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O14561"
+   },
+   {
+    "id": "O15239",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 1",
+    "symbol": "NDUFA1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O15239",
+     "hgnc": [
+      "HGNC:7683"
+     ],
+     "uniprot_id": "NDUA1_HUMAN",
+     "gene_symbol": "NDUFA1",
+     "ensembl_gene": [
+      "ENSG00000125356"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O15239"
+   },
+   {
+    "id": "O43181",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 4, mitochondrial",
+    "symbol": "NDUFS4",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O43181",
+     "hgnc": [
+      "HGNC:7711"
+     ],
+     "uniprot_id": "NDUS4_HUMAN",
+     "gene_symbol": "NDUFS4",
+     "ensembl_gene": [
+      "ENSG00000164258"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "11181577",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "12611891",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "31206022",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": "The interaction with BCAP31 mediates mitochondria localization",
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "31206022",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O43181"
+   },
+   {
+    "id": "O43674",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 5, mitochondrial",
+    "symbol": "NDUFB5",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O43674",
+     "hgnc": [
+      "HGNC:7700"
+     ],
+     "uniprot_id": "NDUB5_HUMAN",
+     "gene_symbol": "NDUFB5",
+     "ensembl_gene": [
+      "ENSG00000136521"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O43674"
+   },
+   {
+    "id": "O43676",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 3",
+    "symbol": "NDUFB3",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O43676",
+     "hgnc": [
+      "HGNC:7698"
+     ],
+     "uniprot_id": "NDUB3_HUMAN",
+     "gene_symbol": "NDUFB3",
+     "ensembl_gene": [
+      "ENSG00000119013"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O43676"
+   },
+   {
+    "id": "O43677",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 subunit C1, mitochondrial",
+    "symbol": "NDUFC1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O43677",
+     "hgnc": [
+      "HGNC:7705"
+     ],
+     "uniprot_id": "NDUC1_HUMAN",
+     "gene_symbol": "NDUFC1",
+     "ensembl_gene": [
+      "ENSG00000109390"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "Q02376",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O43677"
+   },
+   {
+    "id": "O43678",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 2",
+    "symbol": "NDUFA2",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O43678",
+     "hgnc": [
+      "HGNC:7685"
+     ],
+     "uniprot_id": "NDUA2_HUMAN",
+     "gene_symbol": "NDUFA2",
+     "ensembl_gene": [
+      "ENSG00000131495"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "1S3A",
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O43678"
+   },
+   {
+    "id": "O43920",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 5",
+    "symbol": "NDUFS5",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O43920",
+     "hgnc": [
+      "HGNC:7712"
+     ],
+     "uniprot_id": "NDUS5_HUMAN",
+     "gene_symbol": "NDUFS5",
+     "ensembl_gene": [
+      "ENSG00000168653"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Mitochondrion intermembrane space",
+      "go": [
+       "GO:0005758"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": null,
+        "code": "ECO:0000305",
+        "source": null
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O43920"
+   },
+   {
+    "id": "O75251",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 7, mitochondrial",
+    "symbol": "NDUFS7",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O75251",
+     "hgnc": [
+      "HGNC:7714"
+     ],
+     "uniprot_id": "NDUS7_HUMAN",
+     "gene_symbol": "NDUFS7",
+     "ensembl_gene": [
+      "ENSG00000115286"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O75251"
+   },
+   {
+    "id": "O75306",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 2, mitochondrial",
+    "symbol": "NDUFS2",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O75306",
+     "hgnc": [
+      "HGNC:7708"
+     ],
+     "uniprot_id": "NDUS2_HUMAN",
+     "gene_symbol": "NDUFS2",
+     "ensembl_gene": [
+      "ENSG00000158864"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       },
+       {
+        "id": "9585441",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O75306"
+   },
+   {
+    "id": "O75380",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 6, mitochondrial",
+    "symbol": "NDUFS6",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O75380",
+     "hgnc": [
+      "HGNC:7713"
+     ],
+     "uniprot_id": "NDUS6_HUMAN",
+     "gene_symbol": "NDUFS6",
+     "ensembl_gene": [
+      "ENSG00000145494"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O75380"
+   },
+   {
+    "id": "O75438",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 1",
+    "symbol": "NDUFB1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O75438",
+     "hgnc": [
+      "HGNC:7695"
+     ],
+     "uniprot_id": "NDUB1_HUMAN",
+     "gene_symbol": "NDUFB1",
+     "ensembl_gene": [
+      "ENSG00000183648"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O75438"
+   },
+   {
+    "id": "O75489",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] iron-sulfur protein 3, mitochondrial",
+    "symbol": "NDUFS3",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O75489",
+     "hgnc": [
+      "HGNC:7710"
+     ],
+     "uniprot_id": "NDUS3_HUMAN",
+     "gene_symbol": "NDUFS3",
+     "ensembl_gene": [
+      "ENSG00000213619"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "18826940",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       },
+       {
+        "id": "17209039",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O75489"
+   },
+   {
+    "id": "O95139",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 6",
+    "symbol": "NDUFB6",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O95139",
+     "hgnc": [
+      "HGNC:7701"
+     ],
+     "uniprot_id": "NDUB6_HUMAN",
+     "gene_symbol": "NDUFB6",
+     "ensembl_gene": [
+      "ENSG00000165264"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O95139"
+   },
+   {
+    "id": "O95167",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 3",
+    "symbol": "NDUFA3",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O95167",
+     "hgnc": [
+      "HGNC:7686"
+     ],
+     "uniprot_id": "NDUA3_HUMAN",
+     "gene_symbol": "NDUFA3",
+     "ensembl_gene": [
+      "ENSG00000170906",
+      "ENSG00000273642",
+      "ENSG00000274359",
+      "ENSG00000275605",
+      "ENSG00000275724",
+      "ENSG00000276061",
+      "ENSG00000276220",
+      "ENSG00000276766",
+      "ENSG00000277722",
+      "ENSG00000278365"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O95167"
+   },
+   {
+    "id": "O95168",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 4",
+    "symbol": "NDUFB4",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O95168",
+     "hgnc": [
+      "HGNC:7699"
+     ],
+     "uniprot_id": "NDUB4_HUMAN",
+     "gene_symbol": "NDUFB4",
+     "ensembl_gene": [
+      "ENSG00000065518"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O95168"
+   },
+   {
+    "id": "O95169",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 8, mitochondrial",
+    "symbol": "NDUFB8",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O95169",
+     "hgnc": [
+      "HGNC:7703"
+     ],
+     "uniprot_id": "NDUB8_HUMAN",
+     "gene_symbol": "NDUFB8",
+     "ensembl_gene": [
+      "ENSG00000166136",
+      "ENSG00000255339"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O95169"
+   },
+   {
+    "id": "O95178",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 2, mitochondrial",
+    "symbol": "NDUFB2",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O95178",
+     "hgnc": [
+      "HGNC:7697"
+     ],
+     "uniprot_id": "NDUB2_HUMAN",
+     "gene_symbol": "NDUFB2",
+     "ensembl_gene": [
+      "ENSG00000090266"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O95178"
+   },
+   {
+    "id": "O95182",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 7",
+    "symbol": "NDUFA7",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O95182",
+     "hgnc": [
+      "HGNC:7691"
+     ],
+     "uniprot_id": "NDUA7_HUMAN",
+     "gene_symbol": "NDUFA7",
+     "ensembl_gene": [
+      "ENSG00000167774",
+      "ENSG00000267855"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O95182"
+   },
+   {
+    "id": "O95298",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 subunit C2",
+    "symbol": "NDUFC2",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O95298",
+     "hgnc": [
+      "HGNC:7706"
+     ],
+     "uniprot_id": "NDUC2_HUMAN",
+     "gene_symbol": "NDUFC2",
+     "ensembl_gene": [
+      "ENSG00000151366"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O95298"
+   },
+   {
+    "id": "O95299",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 10, mitochondrial",
+    "symbol": "NDUFA10",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O95299",
+     "hgnc": [
+      "HGNC:7684"
+     ],
+     "uniprot_id": "NDUAA_HUMAN",
+     "gene_symbol": "NDUFA10",
+     "ensembl_gene": [
+      "ENSG00000130414"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion matrix",
+      "go": [
+       "GO:0005759"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O95299"
+   },
+   {
+    "id": "O96000",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 10",
+    "symbol": "NDUFB10",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O96000",
+     "hgnc": [
+      "HGNC:7696"
+     ],
+     "uniprot_id": "NDUBA_HUMAN",
+     "gene_symbol": "NDUFB10",
+     "ensembl_gene": [
+      "ENSG00000140990",
+      "ENSG00000291930"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "28040730",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O96000"
+   },
+   {
+    "id": "P03886",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH-ubiquinone oxidoreductase chain 1",
+    "symbol": "MT-ND1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P03886",
+     "hgnc": [
+      "HGNC:7455"
+     ],
+     "uniprot_id": "NU1M_HUMAN",
+     "gene_symbol": "MT-ND1",
+     "ensembl_gene": [
+      "ENSG00000198888"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P03887",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P03886"
+   },
+   {
+    "id": "P03891",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH-ubiquinone oxidoreductase chain 2",
+    "symbol": "MT-ND2",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P03891",
+     "hgnc": [
+      "HGNC:7456"
+     ],
+     "uniprot_id": "NU2M_HUMAN",
+     "gene_symbol": "MT-ND2",
+     "ensembl_gene": [
+      "ENSG00000198763"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P03892",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P03891"
+   },
+   {
+    "id": "P03897",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH-ubiquinone oxidoreductase chain 3",
+    "symbol": "MT-ND3",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P03897",
+     "hgnc": [
+      "HGNC:7458"
+     ],
+     "uniprot_id": "NU3M_HUMAN",
+     "gene_symbol": "MT-ND3",
+     "ensembl_gene": [
+      "ENSG00000198840"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P03898",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P03897"
+   },
+   {
+    "id": "P03901",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH-ubiquinone oxidoreductase chain 4L",
+    "symbol": "MT-ND4L",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P03901",
+     "hgnc": [
+      "HGNC:7460"
+     ],
+     "uniprot_id": "NU4LM_HUMAN",
+     "gene_symbol": "MT-ND4L",
+     "ensembl_gene": [
+      "ENSG00000212907"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P03902",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P03901"
+   },
+   {
+    "id": "P03905",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH-ubiquinone oxidoreductase chain 4",
+    "symbol": "MT-ND4",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P03905",
+     "hgnc": [
+      "HGNC:7459"
+     ],
+     "uniprot_id": "NU4M_HUMAN",
+     "gene_symbol": "MT-ND4",
+     "ensembl_gene": [
+      "ENSG00000198886"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P03910",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P03905"
+   },
+   {
+    "id": "P03915",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH-ubiquinone oxidoreductase chain 5",
+    "symbol": "MT-ND5",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P03915",
+     "hgnc": [
+      "HGNC:7461"
+     ],
+     "uniprot_id": "NU5M_HUMAN",
+     "gene_symbol": "MT-ND5",
+     "ensembl_gene": [
+      "ENSG00000198786"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P03920",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P03915"
+   },
+   {
+    "id": "P03923",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH-ubiquinone oxidoreductase chain 6",
+    "symbol": "MT-ND6",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P03923",
+     "hgnc": [
+      "HGNC:7462"
+     ],
+     "uniprot_id": "NU6M_HUMAN",
+     "gene_symbol": "MT-ND6",
+     "ensembl_gene": [
+      "ENSG00000198695"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P03924",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P03923"
+   },
+   {
+    "id": "P17568",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 7",
+    "symbol": "NDUFB7",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P17568",
+     "hgnc": [
+      "HGNC:7702"
+     ],
+     "uniprot_id": "NDUB7_HUMAN",
+     "gene_symbol": "NDUFB7",
+     "ensembl_gene": [
+      "ENSG00000099795"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "21310150",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Mitochondrion intermembrane space",
+      "go": [
+       "GO:0005758"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "21310150",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P17568"
+   },
+   {
+    "id": "P19404",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] flavoprotein 2, mitochondrial",
+    "symbol": "NDUFV2",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P19404",
+     "hgnc": [
+      "HGNC:7717"
+     ],
+     "uniprot_id": "NDUV2_HUMAN",
+     "gene_symbol": "NDUFV2",
+     "ensembl_gene": [
+      "ENSG00000178127"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P04394",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P19404"
+   },
+   {
+    "id": "P28331",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH-ubiquinone oxidoreductase 75 kDa subunit, mitochondrial",
+    "symbol": "NDUFS1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P28331",
+     "hgnc": [
+      "HGNC:7707"
+     ],
+     "uniprot_id": "NDUS1_HUMAN",
+     "gene_symbol": "NDUFS1",
+     "ensembl_gene": [
+      "ENSG00000023228",
+      "ENSG00000283447"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       },
+       {
+        "id": "30879903",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P28331"
+   },
+   {
+    "id": "P43304",
+    "kind": "target",
+    "zh": null,
+    "en": "Glycerol-3-phosphate dehydrogenase, mitochondrial",
+    "symbol": "GPD2",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P43304",
+     "hgnc": [
+      "HGNC:4456"
+     ],
+     "uniprot_id": "GPDM_HUMAN",
+     "gene_symbol": "GPD2",
+     "ensembl_gene": [
+      "ENSG00000115159"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion",
+      "go": [
+       "GO:0005739"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P43304"
+   },
+   {
+    "id": "P49821",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] flavoprotein 1, mitochondrial",
+    "symbol": "NDUFV1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P49821",
+     "hgnc": [
+      "HGNC:7716"
+     ],
+     "uniprot_id": "NDUV1_HUMAN",
+     "gene_symbol": "NDUFV1",
+     "ensembl_gene": [
+      "ENSG00000167792"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P25708",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P49821"
+   },
+   {
+    "id": "P51970",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 8",
+    "symbol": "NDUFA8",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P51970",
+     "hgnc": [
+      "HGNC:7692"
+     ],
+     "uniprot_id": "NDUA8_HUMAN",
+     "gene_symbol": "NDUFA8",
+     "ensembl_gene": [
+      "ENSG00000119421"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "21310150",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Mitochondrion intermembrane space",
+      "go": [
+       "GO:0005758"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "21310150",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Mitochondrion",
+      "go": [
+       "GO:0005739"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "23676665",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P51970"
+   },
+   {
+    "id": "P56181",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] flavoprotein 3, mitochondrial",
+    "symbol": "NDUFV3",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P56181",
+     "hgnc": [
+      "HGNC:7719"
+     ],
+     "uniprot_id": "NDUV3_HUMAN",
+     "gene_symbol": "NDUFV3",
+     "ensembl_gene": [
+      "ENSG00000160194"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4",
+     "9W2U",
+     "9W2V"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P56181"
+   },
+   {
+    "id": "P56556",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 6",
+    "symbol": "NDUFA6",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P56556",
+     "hgnc": [
+      "HGNC:7690"
+     ],
+     "uniprot_id": "NDUA6_HUMAN",
+     "gene_symbol": "NDUFA6",
+     "ensembl_gene": [
+      "ENSG00000184983",
+      "ENSG00000272765",
+      "ENSG00000273397",
+      "ENSG00000277365",
+      "ENSG00000281013"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P56556"
+   },
+   {
+    "id": "Q16718",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 5",
+    "symbol": "NDUFA5",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q16718",
+     "hgnc": [
+      "HGNC:7688"
+     ],
+     "uniprot_id": "NDUA5_HUMAN",
+     "gene_symbol": "NDUFA5",
+     "ensembl_gene": [
+      "ENSG00000128609"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q16718"
+   },
+   {
+    "id": "Q16795",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 9, mitochondrial",
+    "symbol": "NDUFA9",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q16795",
+     "hgnc": [
+      "HGNC:7693"
+     ],
+     "uniprot_id": "NDUA9_HUMAN",
+     "gene_symbol": "NDUFA9",
+     "ensembl_gene": [
+      "ENSG00000139180"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion matrix",
+      "go": [
+       "GO:0005759"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q16795"
+   },
+   {
+    "id": "Q86Y39",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 11",
+    "symbol": "NDUFA11",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q86Y39",
+     "hgnc": [
+      "HGNC:20371"
+     ],
+     "uniprot_id": "NDUAB_HUMAN",
+     "gene_symbol": "NDUFA11",
+     "ensembl_gene": [
+      "ENSG00000174886",
+      "ENSG00000292058"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q86Y39"
+   },
+   {
+    "id": "Q8N183",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex assembly factor 2",
+    "symbol": "NDUFAF2",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q8N183",
+     "hgnc": [
+      "HGNC:28086"
+     ],
+     "uniprot_id": "NDUF2_HUMAN",
+     "gene_symbol": "NDUFAF2",
+     "ensembl_gene": [
+      "ENSG00000164182"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion",
+      "go": [
+       "GO:0005739"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "15774466",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q8N183"
+   },
+   {
+    "id": "Q9BU61",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex assembly factor 3",
+    "symbol": "NDUFAF3",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9BU61",
+     "hgnc": [
+      "HGNC:29918"
+     ],
+     "uniprot_id": "NDUF3_HUMAN",
+     "gene_symbol": "NDUFAF3",
+     "ensembl_gene": [
+      "ENSG00000178057"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Nucleus",
+      "go": [
+       "GO:0005634"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": null,
+        "code": "ECO:0000250",
+        "source": null
+       }
+      ]
+     },
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "19463981",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9BU61"
+   },
+   {
+    "id": "Q9NRX3",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome c oxidase hypoxia associated subunit FA4L2",
+    "symbol": "COXFA4L2",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9NRX3",
+     "hgnc": [
+      "HGNC:29836"
+     ],
+     "uniprot_id": "CX4L2_HUMAN",
+     "gene_symbol": "COXFA4L2",
+     "ensembl_gene": [
+      "ENSG00000185633"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "22100406",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9NRX3"
+   },
+   {
+    "id": "Q9NX14",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 11, mitochondrial",
+    "symbol": "NDUFB11",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9NX14",
+     "hgnc": [
+      "HGNC:20372"
+     ],
+     "uniprot_id": "NDUBB_HUMAN",
+     "gene_symbol": "NDUFB11",
+     "ensembl_gene": [
+      "ENSG00000147123"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "31206022",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": "The interaction with BCAP31 mediates mitochondria localization",
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "31206022",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9NX14"
+   },
+   {
+    "id": "Q9P032",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex assembly factor 4",
+    "symbol": "NDUFAF4",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9P032",
+     "hgnc": [
+      "HGNC:21034"
+     ],
+     "uniprot_id": "NDUF4_HUMAN",
+     "gene_symbol": "NDUFAF4",
+     "ensembl_gene": [
+      "ENSG00000123545"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion",
+      "go": [
+       "GO:0005739"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "18179882",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Membrane",
+      "go": [
+       "GO:0016020"
+      ],
+      "topology": "Lipid-anchor",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": null,
+        "code": "ECO:0000305",
+        "source": null
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9P032"
+   },
+   {
+    "id": "Q9P0J0",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 13",
+    "symbol": "NDUFA13",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9P0J0",
+     "hgnc": [
+      "HGNC:17194"
+     ],
+     "uniprot_id": "NDUAD_HUMAN",
+     "gene_symbol": "NDUFA13",
+     "ensembl_gene": [
+      "ENSG00000186010"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "12628925",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "15059901",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "15367666",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Nucleus",
+      "go": [
+       "GO:0005634"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "12628925",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": "Localizes mainly in the mitochondrion (PubMed:12628925). May be translocated into the nucleus upon IFN/RA treatment",
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "12628925",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "15059901",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9P0J0"
+   },
+   {
+    "id": "Q9UI09",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 alpha subcomplex subunit 12",
+    "symbol": "NDUFA12",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9UI09",
+     "hgnc": [
+      "HGNC:23987"
+     ],
+     "uniprot_id": "NDUAC_HUMAN",
+     "gene_symbol": "NDUFA12",
+     "ensembl_gene": [
+      "ENSG00000184752"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTB",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9UI09"
+   },
+   {
+    "id": "Q9Y375",
+    "kind": "target",
+    "zh": null,
+    "en": "Complex I intermediate-associated protein 30, mitochondrial",
+    "symbol": "NDUFAF1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9Y375",
+     "hgnc": [
+      "HGNC:18828"
+     ],
+     "uniprot_id": "CIA30_HUMAN",
+     "gene_symbol": "NDUFAF1",
+     "ensembl_gene": [
+      "ENSG00000137806"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion",
+      "go": [
+       "GO:0005739"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "16218961",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "17557076",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Mitochondrion matrix",
+      "go": [
+       "GO:0005759"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "17557076",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": "Peripherally associated with the matrix face of the mitochondrial inner membrane",
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "17557076",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9Y375"
+   },
+   {
+    "id": "Q9Y6M9",
+    "kind": "target",
+    "zh": null,
+    "en": "NADH dehydrogenase [ubiquinone] 1 beta subcomplex subunit 9",
+    "symbol": "NDUFB9",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9Y6M9",
+     "hgnc": [
+      "HGNC:7704"
+     ],
+     "uniprot_id": "NDUB9_HUMAN",
+     "gene_symbol": "NDUFB9",
+     "ensembl_gene": [
+      "ENSG00000147684"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": "Matrix side",
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "12611891",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5XTC",
+     "5XTD",
+     "5XTH",
+     "5XTI",
+     "9CWT",
+     "9I4I",
+     "9TI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9Y6M9"
+   }
+  ],
+  "edges": [
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O00217|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O00217",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O00483|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O00483",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O14561|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O14561",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O15239|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O15239",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O43181|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O43181",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O43674|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O43674",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O43676|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O43676",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O43677|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O43677",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O43678|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O43678",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O43920|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O43920",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O75251|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O75251",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O75306|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O75306",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O75380|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O75380",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O75438|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O75438",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O75489|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O75489",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O95139|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O95139",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O95167|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O95167",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O95168|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O95168",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O95169|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O95169",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O95178|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O95178",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O95182|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O95182",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O95298|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O95298",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O95299|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O95299",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|O96000|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "O96000",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P03886|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P03886",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P03891|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P03891",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P03897|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P03897",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P03901|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P03901",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P03905|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P03905",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P03915|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P03915",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P03923|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P03923",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P17568|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P17568",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P19404|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P19404",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P28331|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P28331",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P43304|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P43304",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "2370",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "2370",
+      "share_alike": true,
+      "target_id": "CHEMBL3391681",
+      "target_name": "Glycerol-3-phosphate dehydrogenase, mitochondrial",
+      "target_type": "SINGLE PROTEIN",
+      "target_members": 1,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial glycerol-3-phosphate dehydrogenase inhibitor",
+      "comment": null,
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "24847880",
+      "url": "http://europepmc.org/abstract/MED/24847880",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P49821|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P49821",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P51970|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P51970",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P56181|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P56181",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|P56556|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "P56556",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q16718|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q16718",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q16795|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q16795",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q86Y39|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q86Y39",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q8N183|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q8N183",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q9BU61|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q9BU61",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q9NRX3|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q9NRX3",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q9NX14|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q9NX14",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q9P032|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q9P032",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q9P0J0|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q9P0J0",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q9UI09|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q9UI09",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q9Y375|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q9Y375",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N|Q9Y6M9|INHIBITOR",
+    "s": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+    "t": "Q9Y6M9",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1570",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1570",
+      "share_alike": true,
+      "target_id": "CHEMBL2363065",
+      "target_name": "Mitochondrial complex I (NADH dehydrogenase)",
+      "target_type": "PROTEIN COMPLEX",
+      "target_members": 50,
+      "molecule_record_id": "CHEMBL1703",
+      "description": "Mitochondrial complex I (NADH dehydrogenase) inhibitor",
+      "comment": "May not be direct target",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "23277337",
+      "url": "http://europepmc.org/abstract/MED/23277337",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "23358356",
+      "url": "http://europepmc.org/abstract/MED/23358356",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "25017630",
+      "url": "http://europepmc.org/abstract/MED/25017630",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   }
+  ],
+  "gaps": [
+   {
+    "reason": "source_not_integrated",
+    "class": "metabolism"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "toxicology"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "transport"
+   }
+  ]
+ }
+}

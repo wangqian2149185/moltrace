@@ -1,0 +1,33 @@
+{
+ "resolution": {
+  "query": "CHEMBL6329",
+  "status": "resolved",
+  "input_type": "chembl_id",
+  "compound": {
+   "inchikey": "OWRSAHYFSSNENM-UHFFFAOYSA-N",
+   "inchikey_source": "chembl",
+   "name_en": null,
+   "source_db": "chembl",
+   "source_record_id": "CHEMBL6329",
+   "pubchem_cids": [
+    "12846578"
+   ],
+   "parent_inchikey": "OWRSAHYFSSNENM-UHFFFAOYSA-N"
+  },
+  "data_inchikey": "OWRSAHYFSSNENM-UHFFFAOYSA-N",
+  "basis": [
+   "chembl CHEMBL6329"
+  ],
+  "components": [],
+  "candidates": [],
+  "candidates_truncated": false,
+  "needs_confirmation": false,
+  "notes": [],
+  "failure": null,
+  "message": null,
+  "hint": null
+ },
+ "has_slice": false,
+ "gaps": [],
+ "slice": null
+}

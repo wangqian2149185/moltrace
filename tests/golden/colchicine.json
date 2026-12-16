@@ -1,0 +1,1673 @@
+{
+ "resolution": {
+  "query": "秋水仙碱",
+  "status": "resolved",
+  "input_type": "name",
+  "compound": {
+   "inchikey": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+   "inchikey_source": "chembl",
+   "name_en": "COLCHICINE",
+   "source_db": "chembl",
+   "source_record_id": "CHEMBL107",
+   "pubchem_cids": [
+    "6167"
+   ],
+   "parent_inchikey": "IAKHMKGGTNLKSZ-INIZCTEOSA-N"
+  },
+  "data_inchikey": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+  "basis": [
+   "wikidata 名称: 秋水仙碱"
+  ],
+  "components": [],
+  "candidates": [],
+  "candidates_truncated": false,
+  "needs_confirmation": false,
+  "notes": [],
+  "failure": null,
+  "message": null,
+  "hint": null
+ },
+ "has_slice": true,
+ "gaps": [],
+ "slice": {
+  "schema_version": 1,
+  "licenses": {
+   "chembl": {
+    "license": "CC BY-SA 3.0",
+    "share_alike": true
+   },
+   "uniprot": {
+    "license": "CC BY 4.0",
+    "share_alike": false
+   },
+   "wikidata": {
+    "license": "CC0",
+    "share_alike": false
+   }
+  },
+  "molecule": {
+   "zh_names": [
+    "秋水仙碱",
+    "秋水仙素"
+   ],
+   "en": "COLCHICINE",
+   "ids": {
+    "inchikey": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "chembl": "CHEMBL107",
+    "pubchem_cid": [
+     "6167"
+    ]
+   },
+   "inchikey_source": "chembl"
+  },
+  "organs": [],
+  "nodes": [
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "kind": "compound",
+    "en": "COLCHICINE",
+    "ids": {
+     "inchikey": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+     "chembl": "CHEMBL107",
+     "pubchem_cid": [
+      "6167"
+     ]
+    },
+    "tier": "A",
+    "source_db": "chembl",
+    "source_record_id": "CHEMBL107"
+   },
+   {
+    "id": "P04350",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin beta-4A chain",
+    "symbol": "TUBB4A",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P04350",
+     "hgnc": [
+      "HGNC:20774"
+     ],
+     "uniprot_id": "TBB4A_HUMAN",
+     "gene_symbol": "TUBB4A",
+     "ensembl_gene": [
+      "ENSG00000104833"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P04350"
+   },
+   {
+    "id": "P07437",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin beta chain",
+    "symbol": "TUBB",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P07437",
+     "hgnc": [
+      "HGNC:20778"
+     ],
+     "uniprot_id": "TBB5_HUMAN",
+     "gene_symbol": "TUBB",
+     "ensembl_gene": [
+      "ENSG00000183311",
+      "ENSG00000196230",
+      "ENSG00000224156",
+      "ENSG00000227739",
+      "ENSG00000229684",
+      "ENSG00000232421",
+      "ENSG00000232575",
+      "ENSG00000235067"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "26637975",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "3QNZ",
+     "3QO0",
+     "5N5N",
+     "6I2I",
+     "6QUS",
+     "6QUY",
+     "6QVE",
+     "6QVJ",
+     "7TRG",
+     "7TTN",
+     "7TTT",
+     "7TUB",
+     "7X0S",
+     "8BPO",
+     "8T42",
+     "8U3Z",
+     "8V2J",
+     "9BP6",
+     "9CMM",
+     "9COC",
+     "9HQ4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P07437"
+   },
+   {
+    "id": "P0DPH7",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin alpha-3C chain",
+    "symbol": "TUBA3C",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P0DPH7",
+     "hgnc": [
+      "HGNC:12408"
+     ],
+     "uniprot_id": "TBA3C_HUMAN",
+     "gene_symbol": "TUBA3C",
+     "ensembl_gene": [
+      "ENSG00000075886",
+      "ENSG00000198033"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P0DPH7"
+   },
+   {
+    "id": "P68363",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin alpha-1B chain",
+    "symbol": "TUBA1B",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P68363",
+     "hgnc": [
+      "HGNC:18809"
+     ],
+     "uniprot_id": "TBA1B_HUMAN",
+     "gene_symbol": "TUBA1B",
+     "ensembl_gene": [
+      "ENSG00000123416"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "34996871",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "35482892",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "2E4H",
+     "5IJ0",
+     "5IJ9",
+     "5N5N",
+     "6E7B",
+     "6E7C",
+     "6I2I",
+     "6J4V",
+     "6J8O",
+     "6QUS",
+     "6QUY",
+     "6QVE",
+     "6QVJ",
+     "6S8L",
+     "7LXB",
+     "7M18",
+     "7M20",
+     "7PJF",
+     "7SJ7",
+     "7SJ8",
+     "7SJ9",
+     "7SJA",
+     "7Z6S",
+     "7ZCW",
+     "8T42",
+     "8U3Z",
+     "8V2J",
+     "8VA2",
+     "8VRJ",
+     "8VRK",
+     "8VT7",
+     "9BP6",
+     "9CMM",
+     "9COC",
+     "9F3B",
+     "9F3H",
+     "9F3R",
+     "9F3S",
+     "9HQ4",
+     "9SMX"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P68363"
+   },
+   {
+    "id": "P68366",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin alpha-4A chain",
+    "symbol": "TUBA4A",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P68366",
+     "hgnc": [
+      "HGNC:12407"
+     ],
+     "uniprot_id": "TBA4A_HUMAN",
+     "gene_symbol": "TUBA4A",
+     "ensembl_gene": [
+      "ENSG00000127824"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P68366"
+   },
+   {
+    "id": "P68371",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin beta-4B chain",
+    "symbol": "TUBB4B",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P68371",
+     "hgnc": [
+      "HGNC:20771"
+     ],
+     "uniprot_id": "TBB4B_HUMAN",
+     "gene_symbol": "TUBB4B",
+     "ensembl_gene": [
+      "ENSG00000188229"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P68372",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": "Cytoplasm, cytoskeleton, flagellum axoneme",
+      "go": [],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P68372",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "7UN1",
+     "7UNG",
+     "8J07",
+     "8SH7"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P68371"
+   },
+   {
+    "id": "Q13509",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin beta-3 chain",
+    "symbol": "TUBB3",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q13509",
+     "hgnc": [
+      "HGNC:20772"
+     ],
+     "uniprot_id": "TBB3_HUMAN",
+     "gene_symbol": "TUBB3",
+     "ensembl_gene": [
+      "ENSG00000258947"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "34996871",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "35482892",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Cell projection, growth cone",
+      "go": [
+       "GO:0030426"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "Q9ERD7",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": "Cell projection, lamellipodium",
+      "go": [
+       "GO:0030027"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "Q9ERD7",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": "Cell projection, filopodium",
+      "go": [
+       "GO:0030175"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "Q9ERD7",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "22AJ",
+     "22AK",
+     "5IJ0",
+     "5IJ9",
+     "5JCO",
+     "6E7B",
+     "6S8L",
+     "6WSL",
+     "7LXB",
+     "7M18",
+     "7M20",
+     "7PJF",
+     "7SJ7",
+     "7SJ8",
+     "7SJ9",
+     "7SJA",
+     "7Z6S",
+     "8VRJ",
+     "8VRK",
+     "8VT7",
+     "9F3B",
+     "9F3H",
+     "9F3R",
+     "9F3S",
+     "9SMX",
+     "9WD7",
+     "9WD9",
+     "9WDA",
+     "9WDB"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q13509"
+   },
+   {
+    "id": "Q13885",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin beta-2A chain",
+    "symbol": "TUBB2A",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q13885",
+     "hgnc": [
+      "HGNC:12412"
+     ],
+     "uniprot_id": "TBB2A_HUMAN",
+     "gene_symbol": "TUBB2A",
+     "ensembl_gene": [
+      "ENSG00000137267"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": null,
+        "code": "ECO:0000250",
+        "source": null
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "7NVN",
+     "8V3O",
+     "8V3P"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q13885"
+   },
+   {
+    "id": "Q3ZCM7",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin beta-8 chain",
+    "symbol": "TUBB8",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q3ZCM7",
+     "hgnc": [
+      "HGNC:20773"
+     ],
+     "uniprot_id": "TBB8_HUMAN",
+     "gene_symbol": "TUBB8",
+     "ensembl_gene": [
+      "ENSG00000261456"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "26789871",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Cytoplasm, cytoskeleton, spindle",
+      "go": [
+       "GO:0005819"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "26789871",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q3ZCM7"
+   },
+   {
+    "id": "Q6PEY2",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin alpha-3E chain",
+    "symbol": "TUBA3E",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q6PEY2",
+     "hgnc": [
+      "HGNC:20765"
+     ],
+     "uniprot_id": "TBA3E_HUMAN",
+     "gene_symbol": "TUBA3E",
+     "ensembl_gene": [
+      "ENSG00000152086"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": null,
+        "code": "ECO:0000250",
+        "source": null
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q6PEY2"
+   },
+   {
+    "id": "Q71U36",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin alpha-1A chain",
+    "symbol": "TUBA1A",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q71U36",
+     "hgnc": [
+      "HGNC:20766"
+     ],
+     "uniprot_id": "TBA1A_HUMAN",
+     "gene_symbol": "TUBA1A",
+     "ensembl_gene": [
+      "ENSG00000167552"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P68370",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": "Cytoplasm, cytoskeleton, flagellum axoneme",
+      "go": [],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P68369",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "22AJ",
+     "22AK",
+     "5JCO",
+     "6J8F",
+     "6WSL",
+     "7C1M",
+     "7UN1",
+     "7UNG",
+     "8J07",
+     "8SH7",
+     "9OX7",
+     "9WD7",
+     "9WD9",
+     "9WDA",
+     "9WDB"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q71U36"
+   },
+   {
+    "id": "Q9BQE3",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin alpha-1C chain",
+    "symbol": "TUBA1C",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9BQE3",
+     "hgnc": [
+      "HGNC:20768"
+     ],
+     "uniprot_id": "TBA1C_HUMAN",
+     "gene_symbol": "TUBA1C",
+     "ensembl_gene": [
+      "ENSG00000167553"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9BQE3"
+   },
+   {
+    "id": "Q9BUF5",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin beta-6 chain",
+    "symbol": "TUBB6",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9BUF5",
+     "hgnc": [
+      "HGNC:20776"
+     ],
+     "uniprot_id": "TBB6_HUMAN",
+     "gene_symbol": "TUBB6",
+     "ensembl_gene": [
+      "ENSG00000176014"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": null,
+        "code": "ECO:0000250",
+        "source": null
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9BUF5"
+   },
+   {
+    "id": "Q9BVA1",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin beta-2B chain",
+    "symbol": "TUBB2B",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9BVA1",
+     "hgnc": [
+      "HGNC:30829"
+     ],
+     "uniprot_id": "TBB2B_HUMAN",
+     "gene_symbol": "TUBB2B",
+     "ensembl_gene": [
+      "ENSG00000137285"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "23001566",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "28013290",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "6E7C",
+     "7ZCW",
+     "9OX7"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9BVA1"
+   },
+   {
+    "id": "Q9H4B7",
+    "kind": "target",
+    "zh": null,
+    "en": "Tubulin beta-1 chain",
+    "symbol": "TUBB1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q9H4B7",
+     "hgnc": [
+      "HGNC:16257"
+     ],
+     "uniprot_id": "TBB1_HUMAN",
+     "gene_symbol": "TUBB1",
+     "ensembl_gene": [
+      "ENSG00000101162"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "18849486",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q9H4B7"
+   }
+  ],
+  "edges": [
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|P04350|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "P04350",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|P07437|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "P07437",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|P0DPH7|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "P0DPH7",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|P68363|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "P68363",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|P68366|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "P68366",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|P68371|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "P68371",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|Q13509|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "Q13509",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|Q13885|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "Q13885",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|Q3ZCM7|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "Q3ZCM7",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|Q6PEY2|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "Q6PEY2",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|Q71U36|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "Q71U36",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|Q9BQE3|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "Q9BQE3",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|Q9BUF5|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "Q9BUF5",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|Q9BVA1|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "Q9BVA1",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "IAKHMKGGTNLKSZ-INIZCTEOSA-N|Q9H4B7|INHIBITOR",
+    "s": "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "t": "Q9H4B7",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1106",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1106",
+      "share_alike": true,
+      "target_id": "CHEMBL2095182",
+      "target_name": "Tubulin",
+      "target_type": "PROTEIN COMPLEX GROUP",
+      "target_members": 15,
+      "molecule_record_id": "CHEMBL107",
+      "description": "Tubulin inhibitor",
+      "comment": "Inhibits microtubule assembly",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15720245",
+      "url": "http://europepmc.org/abstract/MED/15720245",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "regulatory",
+      "id": "setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5ecaa34e-1bed-49a5-b97c-a8f8c0d885a7",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   }
+  ],
+  "gaps": [
+   {
+    "reason": "source_not_integrated",
+    "class": "metabolism"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "toxicology"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "transport"
+   }
+  ]
+ }
+}

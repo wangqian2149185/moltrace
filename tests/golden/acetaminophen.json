@@ -1,0 +1,733 @@
+{
+ "resolution": {
+  "query": "对乙酰氨基酚",
+  "status": "resolved",
+  "input_type": "name",
+  "compound": {
+   "inchikey": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+   "inchikey_source": "chembl",
+   "name_en": "ACETAMINOPHEN",
+   "source_db": "chembl",
+   "source_record_id": "CHEMBL112",
+   "pubchem_cids": [
+    "1983"
+   ],
+   "parent_inchikey": "RZVAJINKPMORJF-UHFFFAOYSA-N"
+  },
+  "data_inchikey": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+  "basis": [
+   "wikidata 名称: 对乙酰氨基酚"
+  ],
+  "components": [],
+  "candidates": [],
+  "candidates_truncated": false,
+  "needs_confirmation": false,
+  "notes": [],
+  "failure": null,
+  "message": null,
+  "hint": null
+ },
+ "has_slice": true,
+ "gaps": [],
+ "slice": {
+  "schema_version": 1,
+  "licenses": {
+   "chembl": {
+    "license": "CC BY-SA 3.0",
+    "share_alike": true
+   },
+   "uniprot": {
+    "license": "CC BY 4.0",
+    "share_alike": false
+   },
+   "wikidata": {
+    "license": "CC0",
+    "share_alike": false
+   }
+  },
+  "molecule": {
+   "zh_names": [
+    "N-(4-羟苯基)乙酰胺",
+    "乙醯胺酚",
+    "对乙酰氨基酚",
+    "對乙酰氨基酚",
+    "扑热息痛"
+   ],
+   "en": "ACETAMINOPHEN",
+   "ids": {
+    "inchikey": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+    "chembl": "CHEMBL112",
+    "pubchem_cid": [
+     "1983"
+    ]
+   },
+   "inchikey_source": "chembl"
+  },
+  "organs": [
+   {
+    "ub": "UBERON:0000945",
+    "cls": [
+     "pd"
+    ]
+   },
+   {
+    "ub": "UBERON:0002113",
+    "cls": [
+     "pd"
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+    "kind": "compound",
+    "en": "ACETAMINOPHEN",
+    "ids": {
+     "inchikey": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+     "chembl": "CHEMBL112",
+     "pubchem_cid": [
+      "1983"
+     ]
+    },
+    "tier": "A",
+    "source_db": "chembl",
+    "source_record_id": "CHEMBL112"
+   },
+   {
+    "id": "O00519",
+    "kind": "target",
+    "zh": null,
+    "en": "Fatty-acid amide hydrolase 1",
+    "symbol": "FAAH",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O00519",
+     "hgnc": [
+      "HGNC:3553"
+     ],
+     "uniprot_id": "FAAH1_HUMAN",
+     "gene_symbol": "FAAH",
+     "ensembl_gene": [
+      "ENSG00000117480"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endomembrane system",
+      "go": [
+       "GO:0012505"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "17015445",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Cytoplasm, cytoskeleton",
+      "go": [
+       "GO:0005856"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "17015445",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": "Seems to be attached to intracellular membranes and a portion of the cytoskeletal network",
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O00519"
+   },
+   {
+    "id": "P23219",
+    "kind": "target",
+    "zh": null,
+    "en": "Prostaglandin G/H synthase 1",
+    "symbol": "PTGS1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P23219",
+     "hgnc": [
+      "HGNC:9604"
+     ],
+     "uniprot_id": "PGH1_HUMAN",
+     "gene_symbol": "PTGS1",
+     "ensembl_gene": [
+      "ENSG00000095303"
+     ]
+    },
+    "organs": [
+     {
+      "ub": "UBERON:0000945",
+      "pmids": [
+       "11076873"
+      ],
+      "tier": "C",
+      "source_db": "manual_curation",
+      "source_record_id": "P23219/UBERON:0000945"
+     },
+     {
+      "ub": "UBERON:0002113",
+      "pmids": [
+       "9140046"
+      ],
+      "tier": "C",
+      "source_db": "manual_curation",
+      "source_record_id": "P23219/UBERON:0002113"
+     }
+    ],
+    "locations": [
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     },
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "6Y3C"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P23219"
+   },
+   {
+    "id": "P35354",
+    "kind": "target",
+    "zh": null,
+    "en": "Prostaglandin G/H synthase 2",
+    "symbol": "PTGS2",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P35354",
+     "hgnc": [
+      "HGNC:9605"
+     ],
+     "uniprot_id": "PGH2_HUMAN",
+     "gene_symbol": "PTGS2",
+     "ensembl_gene": [
+      "ENSG00000073756"
+     ]
+    },
+    "organs": [
+     {
+      "ub": "UBERON:0000945",
+      "pmids": [
+       "11076873"
+      ],
+      "tier": "C",
+      "source_db": "manual_curation",
+      "source_record_id": "P35354/UBERON:0000945"
+     },
+     {
+      "ub": "UBERON:0002113",
+      "pmids": [
+       "9140046"
+      ],
+      "tier": "C",
+      "source_db": "manual_curation",
+      "source_record_id": "P35354/UBERON:0002113"
+     }
+    ],
+    "locations": [
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "9545330",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "9545330",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Nucleus inner membrane",
+      "go": [
+       "GO:0005637"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "9545330",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Nucleus outer membrane",
+      "go": [
+       "GO:0005640"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "9545330",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": "Detected on the lumenal side of the endoplasmic reticulum and nuclear envelope",
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "9545330",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "5F19",
+     "5F1A",
+     "5IKQ",
+     "5IKR",
+     "5IKT",
+     "5IKV",
+     "5KIR"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P35354"
+   },
+   {
+    "id": "Q8NER1",
+    "kind": "target",
+    "zh": null,
+    "en": "Transient receptor potential cation channel subfamily V member 1",
+    "symbol": "TRPV1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "Q8NER1",
+     "hgnc": [
+      "HGNC:12716"
+     ],
+     "uniprot_id": "TRPV1_HUMAN",
+     "gene_symbol": "TRPV1",
+     "ensembl_gene": [
+      "ENSG00000196689"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Postsynaptic cell membrane",
+      "go": [
+       "GO:0045211"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "O35433",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": "Cell projection, dendritic spine membrane",
+      "go": [
+       "GO:0032591"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "O35433",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": "Cell membrane",
+      "go": [
+       "GO:0005886"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "11050376",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "11243859",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "12077606",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "37117175",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": "Mostly, but not exclusively expressed in postsynaptic dendritic spines",
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "O35433",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "11CJ",
+     "11CK",
+     "11CL",
+     "11CN",
+     "11CO",
+     "6L93",
+     "8GF8",
+     "8GF9",
+     "8GFA",
+     "8JQR",
+     "8X94",
+     "8YCP",
+     "9P6B"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q8NER1"
+   }
+  ],
+  "edges": [
+   {
+    "id": "RZVAJINKPMORJF-UHFFFAOYSA-N|O00519|INHIBITOR",
+    "s": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+    "t": "O00519",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "2226",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "2226",
+      "share_alike": true,
+      "target_id": "CHEMBL2243",
+      "target_name": "Fatty-acid amide hydrolase 1",
+      "target_type": "SINGLE PROTEIN",
+      "target_members": 1,
+      "molecule_record_id": "CHEMBL112",
+      "description": "Anandamide amidohydrolase inhibitor",
+      "comment": "FAAH converts acetaminophen into the active metabolite AM404, but this conversion also competes with degradation of anandamide increasing its concentration and effects",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15987694",
+      "url": "http://europepmc.org/abstract/MED/15987694",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "RZVAJINKPMORJF-UHFFFAOYSA-N|P23219|INHIBITOR",
+    "s": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+    "t": "P23219",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1172",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1172",
+      "share_alike": true,
+      "target_id": "CHEMBL2094253",
+      "target_name": "Cyclooxygenase",
+      "target_type": "PROTEIN FAMILY",
+      "target_members": 2,
+      "molecule_record_id": "CHEMBL112",
+      "description": "Cyclooxygenase inhibitor",
+      "comment": null,
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "12660052",
+      "url": "http://europepmc.org/abstract/MED/12660052",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "15662292",
+      "url": "http://europepmc.org/abstract/MED/15662292",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "15987694",
+      "url": "http://europepmc.org/abstract/MED/15987694",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "17884974",
+      "url": "http://europepmc.org/abstract/MED/17884974",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "20862299",
+      "url": "http://europepmc.org/abstract/MED/20862299",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "RZVAJINKPMORJF-UHFFFAOYSA-N|P35354|INHIBITOR",
+    "s": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+    "t": "P35354",
+    "cls": "pd",
+    "label": "INHIBITOR",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "1172",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "1172",
+      "share_alike": true,
+      "target_id": "CHEMBL2094253",
+      "target_name": "Cyclooxygenase",
+      "target_type": "PROTEIN FAMILY",
+      "target_members": 2,
+      "molecule_record_id": "CHEMBL112",
+      "description": "Cyclooxygenase inhibitor",
+      "comment": null,
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "12660052",
+      "url": "http://europepmc.org/abstract/MED/12660052",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "15662292",
+      "url": "http://europepmc.org/abstract/MED/15662292",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "15987694",
+      "url": "http://europepmc.org/abstract/MED/15987694",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "17884974",
+      "url": "http://europepmc.org/abstract/MED/17884974",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "20862299",
+      "url": "http://europepmc.org/abstract/MED/20862299",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "RZVAJINKPMORJF-UHFFFAOYSA-N|Q8NER1|OPENER",
+    "s": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+    "t": "Q8NER1",
+    "cls": "pd",
+    "label": "OPENER",
+    "tier": "A",
+    "conflict": false,
+    "source_db": "chembl",
+    "source_record_id": "2227",
+    "share_alike": true,
+    "sources": [
+     {
+      "source_db": "chembl",
+      "source_record_id": "2227",
+      "share_alike": true,
+      "target_id": "CHEMBL4794",
+      "target_name": "Transient receptor potential cation channel subfamily V member 1",
+      "target_type": "SINGLE PROTEIN",
+      "target_members": 1,
+      "molecule_record_id": "CHEMBL112",
+      "description": "Vanilloid receptor opener",
+      "comment": "Active metabolite, AM404, activates vanilloid receptor (TRPV1)",
+      "variant": null,
+      "direct_interaction": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15987694",
+      "url": "http://europepmc.org/abstract/MED/15987694",
+      "from_db": "chembl"
+     },
+     {
+      "kind": "pmid",
+      "id": "20862299",
+      "url": "http://europepmc.org/abstract/MED/20862299",
+      "from_db": "chembl"
+     }
+    ],
+    "has_literature": true
+   }
+  ],
+  "gaps": [
+   {
+    "reason": "source_not_integrated",
+    "class": "metabolism"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "toxicology"
+   },
+   {
+    "reason": "source_not_integrated",
+    "class": "transport"
+   }
+  ]
+ }
+}

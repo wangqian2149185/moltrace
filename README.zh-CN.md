@@ -28,6 +28,7 @@
 | `ARCHITECTURE.md` | 架构、三层渲染、里程碑、开放问题 |
 | `M1_TASKS.md` | M1 阶段 step-by-step 任务清单与验收标准 |
 | `DECISIONS.md` | 决策日志。涉及数据源、ID 规范、证据分级的改动必须记录 |
+| `docs/COVERAGE.md` | 当前快照的覆盖率报告 |
 | `db/schema.sql` | 规范化图 schema |
 | `prototype/` | M0 原型（单分子，对乙酰氨基酚），用于验证视觉范式 |
 

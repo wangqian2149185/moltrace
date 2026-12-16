@@ -61,10 +61,22 @@ async function lookup(q){
       + (r.candidates_truncated ? '<p>候选过多，只列出前一部分，请输入更确切的名称或 CAS 号。</p>' : ''));
     document.querySelectorAll('.cand').forEach(b => b.onclick = () => lookup(b.dataset.key));
   } else if(r.needs_confirmation){
-    message('请确认分子', `<p><b>${esc(r.compound.name_en || r.compound.source_record_id)}</b> · ${esc(r.compound.source_record_id)} · ${esc(r.compound.inchikey)}</p>
+    message('请确认分子', `<p><b>${esc(r.compound.name_en || '（来源库未给出名称）')}</b> · ${esc(r.compound.source_record_id)} · ${esc(r.compound.inchikey)}<br>依据：${r.basis.map(esc).join('；')}</p>
       ${r.notes.map(n=>`<p>${esc(n)}</p>`).join('')}<button class="cand" id="confirm"><b>是这个分子，继续</b></button>`);
-    $('confirm').onclick = () => show(mine);
-  } else await show(mine);
+    $('confirm').onclick = () => chooseComponent(mine);
+  } else await chooseComponent(mine);
+}
+/* 一条记录含多个不同结构时，由用户点选，不替用户判断主次，也不合并数据 */
+async function chooseComponent(mine){
+  const r = query.resolution;
+  if(!r.components.length) return show(mine);
+  message('该记录含多个组分', `<p><b>${esc(r.compound.name_en || r.compound.source_record_id)}</b>（${esc(r.compound.source_record_id)}）在来源库中由以下结构组成，数据分别记录，请选择要查看的组分：</p>`
+    + r.components.map(c => c.compound
+      ? `<button class="cand" data-key="${esc(c.inchikey)}"><b>${esc(c.compound.name_en || c.compound.source_record_id)}</b><span>${esc(c.compound.source_record_id)} · ${esc(c.inchikey)}</span></button>`
+      : `<div class="nodata"><b>本快照未收录该组分</b><br>${esc(c.inchikey)}</div>`).join('')
+    + '<button class="cand" id="whole"><b>查看这条记录本身</b><span>只含来源库直接记在该记录上的数据</span></button>');
+  document.querySelectorAll('.cand[data-key]').forEach(b => b.onclick = () => lookup(b.dataset.key));
+  $('whole').onclick = () => show(mine);
 }
 async function show(mine){
   const r = query.resolution;
@@ -121,6 +133,7 @@ function renderAnat(){
 
 /* ---------------- 筛选 ---------------- */
 function renderFilters(){
+  if(!slice){ $('filters').innerHTML = '<span class="hint">当前没有通路图</span>'; return; }
   const missing = new Set((slice?.gaps||[]).filter(g => g.reason==='source_not_integrated').map(g => CLASS_ZH[g.class]));
   $('filters').innerHTML = Object.keys(CLS).map(k => missing.has(CLS[k].zh)
       ? `<span class="chip na"><span class="dot" style="background:var(--off)"></span>${CLS[k].zh} · 尚未接入</span>`
@@ -132,7 +145,7 @@ function renderFilters(){
     if(d.clear) state.organ = null;
     else if(d.show) state.show[d.show] = !state.show[d.show];
     else state.tier[d.tier] = !state.tier[d.tier];
-    if(slice) renderAll(); else renderFilters();
+    renderAll();
   });
 }
 

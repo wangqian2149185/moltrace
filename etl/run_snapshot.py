@@ -1,7 +1,7 @@
 """MolTrace snapshot 编排：fetch → normalize → merge → precompute。
 
 已实现：fetch（T1）；normalize 的分子解析（T2）、ChEMBL 机制（T3）与 UniProt 蛋白（T4）；
-precompute 的器官图（T5）与分子切片（T6）。merge 仍为空实现。
+precompute 的器官图（T5）与分子切片（T6），随后比对黄金集（T8）。merge 仍为空实现。
 --dry-run 跑空流程，不下载，仅写一条 snapshot 记录。
 
 约定：
@@ -29,6 +29,7 @@ from etl.normalize.compounds import load_compounds  # noqa: E402
 from etl.normalize.mechanisms import load_mechanisms  # noqa: E402
 from etl.normalize.protein_organs import load_protein_organs  # noqa: E402
 from etl.normalize.proteins import load_proteins  # noqa: E402
+from precompute.golden import compare  # noqa: E402
 from precompute.organs import write_organs  # noqa: E402
 from precompute.slices import write_slices  # noqa: E402
 
@@ -48,6 +49,7 @@ class RunContext:
     # None = 未获取。fetch 阶段填入 {"version":..., "sha256":..., "fetched_at":...}
     source_versions: dict[str, dict | None] = field(default_factory=dict)
     log: list[str] = field(default_factory=list)
+    golden_changes: dict[str, str] = field(default_factory=dict)
 
 
 def stage_fetch(ctx: RunContext) -> None:
@@ -97,6 +99,7 @@ def stage_precompute(ctx: RunContext) -> None:
         conn.isolation_level = psycopg.IsolationLevel.REPEATABLE_READ
         conn.read_only = True
         count = write_slices(conn, ctx.snapshot_id, ctx.slices_dir)
+        ctx.golden_changes = compare(conn, ctx.snapshot_id, ctx.slices_dir.parent)
     ctx.log.append(f"precompute: {count} slices")
 
 
@@ -172,6 +175,14 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"snapshot '{ctx.snapshot_id}': {'inserted' if inserted else 'already exists (unchanged)'}"
     )
+    if ctx.golden_changes:
+        print(
+            f"黄金集有变化：{'、'.join(ctx.golden_changes)}。"
+            f"用 python -m precompute.golden --snapshot-id {ctx.snapshot_id} 查看，"
+            "人工确认后加 --accept 更新存档",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 
