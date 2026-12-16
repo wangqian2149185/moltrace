@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MolTrace 原型 · 对乙酰氨基酚</title>
+<title>MolTrace · 分子足迹</title>
 <style>
   :root{
     --ink:#1a1d21; --ink-2:#4a5158; --ink-3:#848d96;
@@ -86,8 +86,8 @@
   }
   .chip .dot{width:8px;height:8px;border-radius:50%}
   .chip.off{opacity:.4}
-  .l2-canvas{flex:1; min-height:0; overflow:hidden; background:var(--paper); padding:6px 10px}
-  .l2-canvas svg{display:block; width:100%; height:100%}
+  .l2-canvas{flex:1; min-height:0; overflow:auto; background:var(--paper); padding:6px 10px}
+  .l2-canvas svg{display:block; width:100%}
 
   .compartment{fill:#fff; stroke:var(--line); stroke-width:1}
   .compartment.sub{fill:#ffffff; fill-opacity:.66; stroke:#ddd9d2; stroke-dasharray:3 3}
@@ -100,8 +100,17 @@
   .node.dim{opacity:.26}
   .nlabel{font-size:12.5px; font-weight:600; pointer-events:none; fill:var(--ink)}
   .nsub{font-size:10px; pointer-events:none; fill:var(--ink-3)}
-  .edge{fill:none; stroke-linecap:round}
-  .edge.dim{opacity:.18}
+  .edge{fill:none; stroke-linecap:round; cursor:pointer; pointer-events:stroke}
+  .group{cursor:pointer} .glabel{font-size:10.5px; fill:var(--pd); font-weight:600}
+  .chip.na{cursor:default; color:var(--ink-3); border-style:dashed}
+  .msg{max-width:620px; padding:48px 36px; line-height:1.7; color:var(--ink-2)}
+  .msg h2{font-size:19px; margin:0 0 8px; color:var(--ink)}
+  .tip{background:var(--pd-bg); border-radius:7px; padding:9px 12px; color:var(--ink)}
+  .cand{display:block; width:100%; text-align:left; margin:8px 0; padding:9px 12px; border:1px solid var(--line); border-radius:7px; background:var(--card); font:inherit; cursor:pointer}
+  .cand:hover{border-color:var(--ink)} .cand span{display:block; font-size:11.5px; color:var(--ink-3)}
+  .statement{flex-basis:100%; color:var(--ink-2)}
+  .edge.dim, .elabel.dim{opacity:.18}
+  .note{padding:3px 5px 6px}
   .elabel{font-size:10px; fill:var(--ink-2); pointer-events:none}
   .ev-badge{font-size:9px; font-weight:700; pointer-events:none}
 
@@ -126,6 +135,7 @@
   .ref .rt{color:var(--ink-3); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em}
   .tier{display:inline-block; padding:2px 7px; border-radius:4px; font-size:11px; font-weight:650}
   .tier.A{background:#d7eede; color:#145c2c}
+  .tier.B{background:#e3ecf9; color:#1d4277}
   .tier.C{background:#fdf0d5; color:#7a5406}
   .tier.D{background:var(--off-bg); color:#6b6a66}
   .nodata{
@@ -144,15 +154,16 @@
     main{flex-direction:column; overflow:auto}
     .l1,.l3{width:100%; flex:0 0 auto; border:none; border-bottom:1px solid var(--line)}
     .anat svg{max-height:34vh}
+    .brand{white-space:normal} .searchbox{margin-left:0; width:100%} .searchbox input{flex:1; min-width:0; width:auto} .searchbox button{white-space:nowrap}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand">MolTrace · 分子足迹<span>原型 v0.1 · 仅数据库记录，无预测</span></div>
+    <div class="brand">MolTrace · 分子足迹<span>快照 <b id="snapshot">—</b> · 仅数据库记录，无预测</span></div>
     <div class="searchbox">
-      <input id="q" placeholder="名称 / SMILES / CAS / CHEMBL ID" value="对乙酰氨基酚" spellcheck="false">
+      <input id="q" placeholder="名称 / CAS 号 / SMILES / ChEMBL ID" value="对乙酰氨基酚" spellcheck="false">
       <button id="go">查询</button>
     </div>
   </header>
@@ -176,421 +187,12 @@
   </main>
 
   <footer>
-    <div class="legend-tiers">
-      <span>证据等级</span>
-      <span class="tier A">A 数据库策展</span>
-      <span class="tier C">C 仅文献（待接入）</span>
-      <span class="tier D">D 无数据</span>
-    </div>
-    <div style="margin-left:auto">解剖图 © EMBL-EBI Expression Atlas anatomogram (CC BY 4.0) · 机制数据 ChEMBL (CC BY-SA 3.0) · 蛋白数据 UniProt</div>
+    <div class="statement">本工具仅展示公共数据库中已策展的记录，不做任何预测或推断。内容不构成医疗建议，不得用于临床决策。</div>
+    <div class="legend-tiers"><span>证据等级</span><span class="tier A">A 数据库策展</span><span class="tier B">B 确定性遍历</span><span class="tier C">C 人工整理 / 仅文献</span><span class="tier D">D 无数据</span></div>
+    <div style="margin-left:auto">解剖图 © EMBL-EBI Expression Atlas anatomogram (CC BY 4.0) · 机制 ChEMBL (CC BY-SA 3.0) · 蛋白 UniProt (CC BY 4.0) · 中文名 Wikidata (CC0)</div>
   </footer>
 </div>
 
-<script>
-let ORGANS = null;  // assets/organs.json：L1 器官图与 L2 水印共用
-
-/* ============================================================
-   数据模型 —— 每条记录都带 source + tier + refs
-   本原型中的 ChEMBL 机制记录与 UniProt 蛋白记录为实时接口取回的真实值
-   ============================================================ */
-const DB = {
-  aliases:['对乙酰氨基酚','乙酰氨基酚','扑热息痛','acetaminophen','paracetamol','apap','103-90-2','chembl112','1983',
-           'cc(=o)nc1ccc(o)cc1','n-(4-hydroxyphenyl)acetamide'],
-  molecule:{
-    zh:'对乙酰氨基酚', en:'Acetaminophen (Paracetamol)',
-    ids:{'PubChem CID':'1983','ChEMBL':'CHEMBL112','CAS':'103-90-2','分子式':'C8H9NO2',
-         'InChIKey':'RZVAJINKPMORJF-UHFFFAOYSA-N'},
-    idNote:'原型内为固定值；生产环境由 PubChem PUG-REST + UniChem 解析 name/CAS/SMILES → CID → ChEMBL/ChEBI'
-  },
-  organs:[
-    {ub:'UBERON_0002107', zh:'肝脏',  cls:'met', role:'I 相/II 相代谢主场；NAPQI 生成与解毒'},
-    {ub:'UBERON_0002113', zh:'肾',    cls:'met', role:'硫酸化/葡萄糖醛酸结合物排泄'},
-    {ub:'UBERON_0000955', zh:'脑',    cls:'pd',  role:'中枢镇痛/解热作用位点'},
-    {ub:'UBERON_0002108', zh:'小肠',  cls:'met', role:'口服吸收与首过结合'},
-    {ub:'UBERON_0000945', zh:'胃',    cls:'off', role:''},
-    {ub:'UBERON_0001155', zh:'结肠',  cls:'off', role:''},
-    {ub:'UBERON_0002048', zh:'肺',    cls:'off', role:''},
-    {ub:'UBERON_0000948', zh:'心脏',  cls:'off', role:''},
-    {ub:'UBERON_0001264', zh:'胰腺',  cls:'off', role:''},
-    {ub:'UBERON_0002106', zh:'脾',    cls:'off', role:''},
-    {ub:'UBERON_0001255', zh:'膀胱',  cls:'off', role:''}
-  ],
-  nodes:[
-    /* ---- 代谢 ---- */
-    {id:'apap', kind:'compound', zh:'对乙酰氨基酚', en:'APAP', cls:'met', x:60,  y:300, w:112,
-     ids:{'ChEMBL':'CHEMBL112','PubChem CID':'1983'}, organ:'UBERON_0002107', cc:'胞质 (GO:0005829)',
-     tier:'A', source:'PubChem / ChEMBL', refs:[]},
-
-    {id:'ugt1a1', kind:'enzyme', zh:'UGT1A1', en:'UDP-glucuronosyltransferase 1A1', cls:'met', x:250, y:168,
-     ids:{'UniProt':'P22309','基因':'UGT1A1'}, organ:'UBERON_0002107', cc:'内质网膜 (GO:0005789)',
-     pdb:null, pdbNote:'UniProt 未收录人源 UGT1A1 的 PDB 交叉引用 → 结构栏为「无数据」，不以同源模型替代',
-     tier:'A', source:'UniProt P22309 (接口取回)', refs:[]},
-
-    {id:'ugt1a6', kind:'enzyme', zh:'UGT1A6', en:'UDP-glucuronosyltransferase 1A6', cls:'met', x:250, y:222,
-     ids:{'UniProt':'P19224','基因':'UGT1A6'}, organ:'UBERON_0002107', cc:'内质网膜 (GO:0005789)',
-     pdb:null, pdbNote:'UniProt 未收录人源 UGT1A6 的 PDB 交叉引用',
-     tier:'A', source:'UniProt P19224 (接口取回)', refs:[]},
-
-    {id:'sult1a1', kind:'enzyme', zh:'SULT1A1', en:'Sulfotransferase 1A1', cls:'met', x:250, y:300,
-     ids:{'UniProt':'P50225','基因':'SULT1A1'}, organ:'UBERON_0002107', cc:'胞质 (GO:0005829)',
-     pdb:'1LS6', tier:'A', source:'UniProt P50225 (接口取回)', refs:[]},
-
-    {id:'cyp2e1', kind:'enzyme', zh:'CYP2E1', en:'Cytochrome P450 2E1', cls:'tox', x:250, y:400,
-     ids:{'UniProt':'P05181','基因':'CYP2E1'}, organ:'UBERON_0002107',
-     cc:'内质网膜；另经翻译后转运至线粒体（UniProt 注释：TOMM70 依赖的外膜转位，随后结合内膜）',
-     pdb:'3E4E', pdbNote:'UniProt 收录 6 条：3E4E (2.60Å)、3E6I (2.20Å)、3GPH (2.70Å)、3KOH (2.90Å)、3LC4 (3.10Å)、3T3Z (2.35Å)',
-     tier:'A', source:'UniProt P05181 (接口取回)', refs:[]},
-
-    {id:'gluc', kind:'metabolite', zh:'APAP-葡萄糖醛酸', en:'APAP-glucuronide', cls:'met', x:470, y:168, w:132,
-     organ:'UBERON_0002113', cc:'细胞外/胆汁', tier:'C', source:'文献（待接入 PharmGKB PK 通路）',
-     refs:[{t:'PubMed', id:'14625346', d:'Acetaminophen-induced hepatotoxicity. Drug Metab Dispos 2003;31(12):1499-506'}]},
-
-    {id:'sulf', kind:'metabolite', zh:'APAP-硫酸', en:'APAP-sulfate', cls:'met', x:470, y:300, w:132,
-     organ:'UBERON_0002113', cc:'细胞外/尿', tier:'C', source:'文献（待接入 PharmGKB PK 通路）',
-     refs:[{t:'PubMed', id:'14625346', d:'Acetaminophen-induced hepatotoxicity. Drug Metab Dispos 2003;31(12):1499-506'}]},
-
-    {id:'napqi', kind:'metabolite', zh:'NAPQI', en:'N-acetyl-p-benzoquinone imine', cls:'tox', x:470, y:400, w:132,
-     organ:'UBERON_0002107', cc:'内质网/胞质', hot:true,
-     tier:'C', source:'文献（待接入 AOP-Wiki / PathBank）',
-     refs:[
-       {t:'PubMed', id:'14625346', d:'Hinson 等：CYP 代谢活化生成反应性代谢物，耗竭 GSH 并与蛋白共价结合'},
-       {t:'PubMed', id:'33103516', d:'The Development and Hepatotoxicity of Acetaminophen (综述)'}
-     ]},
-
-    {id:'gstp1', kind:'enzyme', zh:'GSTP1', en:'Glutathione S-transferase P', cls:'tox', x:470, y:500,
-     ids:{'UniProt':'P09211','基因':'GSTP1'}, organ:'UBERON_0002107', cc:'胞质 (GO:0005829)',
-     pdb:'10GS', tier:'A', source:'UniProt P09211 (接口取回)', refs:[]},
-
-    {id:'gsh', kind:'metabolite', zh:'谷胱甘肽 (GSH)', en:'Glutathione', cls:'tox', x:280, y:500, w:124,
-     organ:'UBERON_0002107', cc:'胞质 / 线粒体', tier:'C', source:'文献',
-     refs:[{t:'PubMed', id:'30849782', d:'Acetaminophen Hepatotoxicity (Ramachandran & Jaeschke)'}]},
-
-    {id:'adduct', kind:'event', zh:'线粒体蛋白加合物', en:'Mitochondrial protein adducts', cls:'tox', x:700, y:400, w:150,
-     organ:'UBERON_0002107', cc:'线粒体 (GO:0005739)',
-     tier:'C', source:'文献（结构上对应 AOP-Wiki KE，尚未接入）',
-     refs:[
-       {t:'PubMed', id:'30849782', d:'反应性代谢物耗竭肝 GSH 并共价结合蛋白，为毒性起始事件'},
-       {t:'PubMed', id:'14625346', d:'共价结合与毒性高度相关；GSH 补充可阻止毒性'}
-     ]},
-
-    {id:'necrosis', kind:'outcome', zh:'小叶中心性肝坏死', en:'Centrilobular hepatic necrosis', cls:'tox', x:700, y:500, w:150,
-     organ:'UBERON_0002107', cc:'组织层级',
-     tier:'C', source:'文献（对应 AOP 的 Adverse Outcome 层级）',
-     refs:[{t:'PubMed', id:'14625346', d:'过量时引起潜在致命的小叶中心性肝坏死'}]},
-
-    /* ---- 药效学：ChEMBL 策展机制，真实 PMID ---- */
-    {id:'cox', kind:'target', zh:'环氧合酶 (PTGS1/2)', en:'Cyclooxygenase', cls:'pd', x:250, y:612, w:168,
-     ids:{'ChEMBL 靶点':'CHEMBL2094253','PTGS1':'P23219','PTGS2':'P35354'},
-     organ:'UBERON_0000955', cc:'内质网腔面 / 核膜',
-     pdb:'6Y3C', pdbNote:'PTGS1 → 6Y3C；PTGS2 → 5F19（均取自 UniProt 交叉引用首项）',
-     tier:'A', source:'ChEMBL drug_mechanism (mec_id 1172)',
-     mech:{moa:'Cyclooxygenase inhibitor', action:'INHIBITOR'},
-     refs:[
-       {t:'PubMed', id:'12660052'},{t:'PubMed', id:'15662292'},{t:'PubMed', id:'15987694'},
-       {t:'PubMed', id:'17884974'},{t:'PubMed', id:'20862299'}
-     ]},
-
-    {id:'faah', kind:'target', zh:'FAAH', en:'Fatty-acid amide hydrolase 1', cls:'pd', x:500, y:588,
-     ids:{'ChEMBL 靶点':'CHEMBL2243','UniProt':'O00519'}, organ:'UBERON_0000955', cc:'内质网膜',
-     pdb:null, pdbNote:'UniProt 未收录人源 FAAH 的 PDB 交叉引用（现有结构多为人源化大鼠酶）',
-     tier:'A', source:'ChEMBL drug_mechanism (mec_id 2226)',
-     mech:{moa:'Anandamide amidohydrolase inhibitor', action:'INHIBITOR'},
-     refs:[{t:'PubMed', id:'15987694'}]},
-
-    {id:'trpv1', kind:'target', zh:'TRPV1', en:'Transient receptor potential cation channel V1', cls:'pd', x:500, y:660,
-     ids:{'ChEMBL 靶点':'CHEMBL4794','UniProt':'Q8NER1'}, organ:'UBERON_0000955', cc:'质膜',
-     pdb:'11CJ', tier:'A', source:'ChEMBL drug_mechanism (mec_id 2227)',
-     mech:{moa:'Vanilloid receptor opener', action:'OPENER'},
-     refs:[{t:'PubMed', id:'15987694'},{t:'PubMed', id:'20862299'}]},
-
-    /* ---- 灰色：库中有通路但本分子未命中 ---- */
-    {id:'g1', kind:'ghost', zh:'脂肪酸 β-氧化', cls:'off', x:700, y:168, w:150, organ:'UBERON_0002107'},
-    {id:'g2', kind:'ghost', zh:'糖异生', cls:'off', x:700, y:222, w:150, organ:'UBERON_0002107'},
-    {id:'g3', kind:'ghost', zh:'胆汁酸合成', cls:'off', x:700, y:276, w:150, organ:'UBERON_0002107'},
-    {id:'g4', kind:'ghost', zh:'尿素循环', cls:'off', x:700, y:330, w:150, organ:'UBERON_0002107'}
-  ],
-  edges:[
-    {s:'apap', t:'ugt1a1', cls:'met', label:'葡萄糖醛酸化', tier:'A', source:'UniProt 催化注释 + 文献',
-     refs:[{t:'PubMed', id:'14625346'}]},
-    {s:'apap', t:'ugt1a6', cls:'met', label:'', tier:'A', source:'UniProt 催化注释 + 文献',
-     refs:[{t:'PubMed', id:'14625346'}]},
-    {s:'apap', t:'sult1a1', cls:'met', label:'硫酸化', tier:'A', source:'UniProt 催化注释 + 文献',
-     refs:[{t:'PubMed', id:'14625346'}]},
-    {s:'apap', t:'cyp2e1', cls:'tox', label:'氧化活化', tier:'C', source:'文献（待接入 PharmGKB PK）',
-     refs:[{t:'PubMed', id:'14625346'},{t:'PubMed', id:'33103516'}]},
-    {s:'ugt1a1', t:'gluc', cls:'met', tier:'C', source:'文献', refs:[{t:'PubMed', id:'14625346'}]},
-    {s:'ugt1a6', t:'gluc', cls:'met', tier:'C', source:'文献', refs:[{t:'PubMed', id:'14625346'}]},
-    {s:'sult1a1', t:'sulf', cls:'met', tier:'C', source:'文献', refs:[{t:'PubMed', id:'14625346'}]},
-    {s:'cyp2e1', t:'napqi', cls:'tox', tier:'C', source:'文献', refs:[{t:'PubMed', id:'14625346'}]},
-    {s:'napqi', t:'gstp1', cls:'tox', label:'GSH 结合解毒', tier:'C', source:'文献',
-     refs:[{t:'PubMed', id:'30849782'}]},
-    {s:'gsh', t:'gstp1', cls:'tox', label:'', tier:'C', source:'文献', refs:[{t:'PubMed', id:'30849782'}]},
-    {s:'napqi', t:'adduct', cls:'tox', label:'GSH 耗竭后共价结合', tier:'C', source:'文献（毒理级联）',
-     refs:[{t:'PubMed', id:'30849782'},{t:'PubMed', id:'14625346'}]},
-    {s:'adduct', t:'necrosis', cls:'tox', label:'', tier:'C', source:'文献（毒理级联）',
-     refs:[{t:'PubMed', id:'14625346'}]},
-    {s:'apap', t:'cox', cls:'pd', label:'抑制', tier:'A', source:'ChEMBL drug_mechanism',
-     refs:[{t:'PubMed', id:'12660052'},{t:'PubMed', id:'15662292'},{t:'PubMed', id:'15987694'},
-           {t:'PubMed', id:'17884974'},{t:'PubMed', id:'20862299'}]},
-    {s:'apap', t:'faah', cls:'pd', label:'抑制', tier:'A', source:'ChEMBL drug_mechanism',
-     refs:[{t:'PubMed', id:'15987694'}]},
-    {s:'apap', t:'trpv1', cls:'pd', label:'开放', tier:'A', source:'ChEMBL drug_mechanism',
-     refs:[{t:'PubMed', id:'15987694'},{t:'PubMed', id:'20862299'}]}
-  ],
-  /* 明确标注为「库中无记录」的条目 —— 不做推断 */
-  gaps:[
-    {zh:'肾小管损伤通路', note:'本原型未取回任何策展通路记录；文献层面有报道但未接入 → 显示为无数据，不生成节点'},
-    {zh:'下游信号级联（NF-κB / JNK 等）', note:'需由靶点节点沿 Reactome 反应图确定性遍历生成（tier B），本原型未接入'}
-  ]
-};
-
-const CLS = {met:{c:'var(--met)',bg:'var(--met-bg)',zh:'代谢通路'}, pd:{c:'var(--pd)',bg:'var(--pd-bg)',zh:'药效学通路'},
-             tox:{c:'var(--tox)',bg:'var(--tox-bg)',zh:'毒理通路'}, off:{c:'var(--off)',bg:'var(--off-bg)',zh:'未涉及'}};
-const KIND = {compound:'化合物',enzyme:'酶',metabolite:'代谢物',target:'靶点 / 受体',event:'关键事件',outcome:'不良结局',ghost:'库内通路（未命中）'};
-
-let state = {loaded:true, organ:null, show:{met:true,pd:true,tox:true,off:true}, pinned:null};
-
-/* ---------------- L1 ---------------- */
-function renderAnat(){
-  const o = DB.organs;
-  let p = '<svg viewBox="0 0 106.00675 195.36273" role="img" aria-label="人体器官定位图">';
-  p += `<path class="outline" d="${ORGANS['human_male_outline'].p[0].d}"/>`;
-  o.forEach(org=>{
-    const g = ORGANS[org.ub]; if(!g) return;
-    const active = state.loaded && org.cls!=='off';
-    const cls = ['organ', active?('on-'+org.cls):'off', state.organ===org.ub?'sel':''].join(' ');
-    g.p.forEach(pp=>{ p += `<path class="${cls}" data-ub="${org.ub}" d="${pp.d}"><title>${org.zh} · ${org.ub.replace('_',':')}</title></path>`; });
-  });
-  p += '</svg>';
-  document.getElementById('anat').innerHTML = p;
-  document.querySelectorAll('.organ').forEach(el=>{
-    el.onclick = ()=>{ state.organ = state.organ===el.dataset.ub ? null : el.dataset.ub; renderAll(); };
-  });
-
-  document.getElementById('olist').innerHTML = o.map(org=>{
-    const active = state.loaded && org.cls!=='off';
-    return `<div class="orow ${state.organ===org.ub?'sel':''} ${active?'':'inactive'}" data-ub="${org.ub}">
-      <span class="sw" style="background:${active?CLS[org.cls].c:'#cdc9c1'}"></span>
-      <span>${org.zh}</span><span class="ub">${org.ub.replace('UBERON_','UBERON:')}</span></div>`;
-  }).join('');
-  document.querySelectorAll('.orow').forEach(el=>{
-    el.onclick = ()=>{ state.organ = state.organ===el.dataset.ub ? null : el.dataset.ub; renderAll(); };
-  });
-}
-
-/* ---------------- filters ---------------- */
-function renderFilters(){
-  const f = ['met','pd','tox','off'].map(k=>
-    `<span class="chip ${state.show[k]?'':'off'}" data-k="${k}"><span class="dot" style="background:${CLS[k].c}"></span>${CLS[k].zh}</span>`
-  ).join('');
-  const oc = state.organ ? `<span class="chip" data-k="clear" style="border-color:var(--ink)">器官筛选：${DB.organs.find(x=>x.ub===state.organ).zh} ✕</span>` : '';
-  document.getElementById('filters').innerHTML = f + oc +
-    `<span class="hint" style="margin-left:auto">点击器官可筛选 · 悬停节点看证据</span>`;
-  document.querySelectorAll('.chip').forEach(el=>{
-    el.onclick = ()=>{ const k=el.dataset.k;
-      if(k==='clear'){ state.organ=null; } else { state.show[k]=!state.show[k]; }
-      renderAll(); };
-  });
-}
-
-/* ---------------- L2 ---------------- */
-function bboxOf(ub){ const g=ORGANS[ub]; return g && g.bbox; }
-function visible(n){
-  if(!state.show[n.cls]) return false;
-  if(state.organ && n.organ!==state.organ) return false;
-  return true;
-}
-function nodeBox(n){
-  const w = n.w || ((n.kind==='enzyme'||n.kind==='target')?152:124), h = n.kind==='ghost'?30:44;
-  return {x:n.x, y:n.y, w, h, cx:n.x+w/2, cy:n.y+h/2};
-}
-function renderCanvas(){
-  const W=900, H=740;
-  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
-  s += `<defs>
-    <marker id="ar-met" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--met)"/></marker>
-    <marker id="ar-pd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--pd)"/></marker>
-    <marker id="ar-tox" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--tox)"/></marker>
-  </defs>`;
-
-  /* 器官背景水印：复用 L1 同一份 UBERON 资源 */
-  const wmUb = state.organ || 'UBERON_0002107';
-  const bb = bboxOf(wmUb);
-  if(bb){
-    const pad=0, tw=560, th=420, sc=Math.min(tw/(bb.w||1), th/(bb.h||1));
-    const tx = 190 - bb.x*sc + (tw-bb.w*sc)/2, ty = 110 - bb.y*sc + (th-bb.h*sc)/2;
-    const org = DB.organs.find(x=>x.ub===wmUb);
-    const col = org && state.loaded && org.cls!=='off' ? CLS[org.cls].c : 'var(--off)';
-    s += `<g class="watermark" transform="translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${sc.toFixed(3)})">`;
-    ORGANS[wmUb].p.forEach(pp=> s += `<path d="${pp.d}" fill="${col}"/>`);
-    s += `</g>`;
-    s += `<text x="${W-16}" y="26" text-anchor="end" class="clabel">背景：${org?org.zh:''} · ${wmUb.replace('_',':')}</text>`;
-  }
-
-  /* 亚细胞区室带 */
-  const comps = [
-    {x:224, y:140, w:400, h:120, label:'内质网膜 · GO:0005789', sub:true},
-    {x:224, y:276, w:400, h:96,  label:'胞质 · GO:0005829', sub:true},
-    {x:224, y:366, w:400, h:92,  label:'内质网 / 线粒体外膜 · CYP2E1 双定位', sub:true},
-    {x:660, y:366, w:230, h:92,  label:'线粒体 · GO:0005739', sub:true},
-    {x:224, y:468, w:400, h:84,  label:'胞质（GSH 解毒）', sub:true},
-    {x:224, y:566, w:420, h:140, label:'中枢作用位点（脑）· ChEMBL 策展靶点', sub:true}
-  ];
-  comps.forEach(c=>{
-    s += `<rect class="compartment sub" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="10"/>`;
-    s += `<text class="clabel" x="${c.x+10}" y="${c.y+16}">${c.label}</text>`;
-  });
-
-  /* 边 */
-  DB.edges.forEach((e,i)=>{
-    const ns = DB.nodes.find(n=>n.id===e.s), nt = DB.nodes.find(n=>n.id===e.t);
-    if(!ns||!nt) return;
-    const a=nodeBox(ns), b=nodeBox(nt);
-    const dim = !(visible(ns)&&visible(nt));
-    const x1=a.x+a.w, y1=a.cy, x2=b.x, y2=b.cy;
-    const mx=(x1+x2)/2;
-    const d = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2-4} ${y2}`;
-    s += `<path class="edge ${dim?'dim':''}" data-ei="${i}" d="${d}" stroke="${CLS[e.cls].c}" stroke-width="2"
-            marker-end="url(#ar-${e.cls})" style="cursor:pointer;pointer-events:stroke" stroke-opacity=".85"/>`;
-    if(e.label) s += `<text class="elabel ${dim?'dim':''}" x="${mx}" y="${(y1+y2)/2-6}" text-anchor="middle">${e.label}</text>`;
-  });
-
-  /* 节点 */
-  DB.nodes.forEach(n=>{
-    const b=nodeBox(n), dim=!visible(n), c=CLS[n.cls];
-    const tier = n.tier || 'D';
-    s += `<g class="node ${dim?'dim':''}" data-id="${n.id}">`;
-    if(n.kind==='enzyme'||n.kind==='target'){
-      const k=10;
-      s += `<polygon points="${b.x+k},${b.y} ${b.x+b.w-k},${b.y} ${b.x+b.w},${b.cy} ${b.x+b.w-k},${b.y+b.h} ${b.x+k},${b.y+b.h} ${b.x},${b.cy}"
-              fill="${c.bg}" stroke="${c.c}" stroke-width="1.6"/>`;
-    } else if(n.kind==='metabolite'||n.kind==='compound'){
-      s += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${b.h/2}" fill="${c.bg}" stroke="${c.c}" stroke-width="${n.hot?2.4:1.6}" ${n.hot?'stroke-dasharray="6 3"':''}/>`;
-    } else if(n.kind==='ghost'){
-      s += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5" fill="#f1efea" stroke="#cfcbc3" stroke-width="1" stroke-dasharray="4 3"/>`;
-    } else {
-      s += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5" fill="${c.bg}" stroke="${c.c}" stroke-width="1.6"/>`;
-    }
-    const ty = n.en ? b.cy-2 : b.cy+4;
-    s += `<text class="nlabel" x="${b.cx}" y="${ty}" text-anchor="middle" ${n.kind==='ghost'?'fill="#9a968e" font-weight="500"':''}>${n.zh}</text>`;
-    if(n.en){ const cap=Math.max(10, Math.floor((b.w-18)/5.4));
-      s += `<text class="nsub" x="${b.cx}" y="${b.cy+12}" text-anchor="middle">${n.en.length>cap?n.en.slice(0,cap-1)+'…':n.en}</text>`; }
-    if(n.kind!=='ghost') s += `<text class="ev-badge" x="${b.x+b.w-5}" y="${b.y-4}" text-anchor="end" fill="${tier==='A'?'#145c2c':'#7a5406'}">${tier}</text>`;
-    s += `</g>`;
-  });
-
-  s += '</svg>';
-  document.getElementById('canvas').innerHTML = s;
-
-  document.querySelectorAll('.node').forEach(el=>{
-    const n = DB.nodes.find(x=>x.id===el.dataset.id);
-    el.onmouseenter = ()=>{ if(!state.pinned) showNode(n); };
-    el.onclick = ()=>{ state.pinned = state.pinned===n.id?null:n.id; showNode(n); };
-  });
-  document.querySelectorAll('.edge').forEach(el=>{
-    const e = DB.edges[+el.dataset.ei];
-    el.onmouseenter = ()=>{ if(!state.pinned) showEdge(e); };
-    el.onclick = ()=>{ state.pinned=null; showEdge(e); };
-  });
-}
-
-/* ---------------- L3 ---------------- */
-function refsHtml(refs, tier, source){
-  let h = `<div class="sec"><div class="sec-h">证据 · ${refs&&refs.length?refs.length+' 条文献':'无文献记录'}</div>`;
-  h += `<div><span class="tier ${tier||'D'}">${tier==='A'?'A 数据库策展':tier==='C'?'C 仅文献（待接入策展库）':'D 无数据'}</span></div>`;
-  if(source) h += `<div class="src">来源：${source}</div>`;
-  if(refs && refs.length){
-    h += '<div style="margin-top:8px">' + refs.map(r=>
-      `<div class="ref"><span class="rt">${r.t}</span>
-        <a href="https://pubmed.ncbi.nlm.nih.gov/${r.id}/" target="_blank" rel="noopener">PMID ${r.id}</a>
-        ${r.d?`<div style="color:var(--ink-2);margin-top:2px">${r.d}</div>`:''}</div>`).join('') + '</div>';
-  } else {
-    h += `<div class="nodata"><b>无文献记录</b><br>该条目在已接入的数据库中没有可引用的 PMID / 专利号。按规则不补全、不推断。</div>`;
-  }
-  return h + '</div>';
-}
-function showNode(n){
-  const d = document.getElementById('detail');
-  if(n.kind==='ghost'){
-    d.innerHTML = `<div class="d-kind">${KIND.ghost}</div><div class="d-name">${n.zh}</div>
-      <div class="nodata"><b>本分子未命中该通路</b><br>通路存在于库中（灰色显示），但没有任何记录把 ${DB.molecule.zh} 与其关联。
-      按规则显示为「未涉及」，而非推测性连接。</div>`;
-    return;
-  }
-  let h = `<div class="d-kind">${KIND[n.kind]||''} · ${CLS[n.cls].zh}</div>
-    <div class="d-name">${n.zh}</div>${n.en?`<div class="d-en">${n.en}</div>`:''}`;
-  if(n.mech){
-    h += `<div class="sec"><div class="sec-h">作用机制 (ChEMBL)</div>
-      <div><b>${n.mech.moa}</b></div><div class="src">action_type: ${n.mech.action}</div></div>`;
-  }
-  if(n.ids){
-    h += `<dl class="kv">` + Object.entries(n.ids).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('') + `</dl>`;
-  }
-  h += `<div class="sec"><div class="sec-h">定位</div><dl class="kv">
-      <dt>器官</dt><dd>${n.organ?(DB.organs.find(o=>o.ub===n.organ)||{}).zh+' · '+n.organ.replace('_',':'):'—'}</dd>
-      <dt>亚细胞</dt><dd>${n.cc||'—'}</dd></dl></div>`;
-  h += `<div class="sec"><div class="sec-h">结构</div>`;
-  if(n.pdb){ h += `<div><b>PDB ${n.pdb}</b> <a href="https://www.rcsb.org/structure/${n.pdb}" target="_blank" rel="noopener" style="font-size:12px;color:var(--pd)">RCSB ↗</a></div>`;
-    if(n.pdbNote) h += `<div class="src">${n.pdbNote}</div>`;
-  } else if(n.kind==='enzyme'||n.kind==='target'){
-    h += `<div class="nodata"><b>无结构数据</b><br>${n.pdbNote||'UniProt 无 PDB 交叉引用。'}</div>`;
-  } else { h += `<div class="src">非蛋白实体</div>`; }
-  h += `</div>`;
-  h += refsHtml(n.refs, n.tier, n.source);
-  d.innerHTML = h;
-}
-function showEdge(e){
-  const ns=DB.nodes.find(n=>n.id===e.s), nt=DB.nodes.find(n=>n.id===e.t);
-  document.getElementById('detail').innerHTML =
-    `<div class="d-kind">相互作用 · ${CLS[e.cls].zh}</div>
-     <div class="d-name" style="font-size:15px">${ns.zh} → ${nt.zh}</div>
-     ${e.label?`<div class="d-en">${e.label}</div>`:''}` + refsHtml(e.refs, e.tier, e.source);
-}
-
-/* ---------------- 查询 ---------------- */
-function lookup(){
-  if(!ORGANS) return;
-  const q = document.getElementById('q').value.trim().toLowerCase();
-  state.loaded = DB.aliases.includes(q);
-  state.organ=null; state.pinned=null;
-  if(!state.loaded){
-    document.getElementById('canvas').innerHTML =
-      `<div style="padding:60px 40px;max-width:620px">
-        <div style="font-size:19px;font-weight:650;margin-bottom:10px">无数据</div>
-        <div style="color:var(--ink-2);line-height:1.7">
-          查询词 <b>“${document.getElementById('q').value.trim()||'（空）'}”</b> 在已接入的数据库中没有可用于作图的策展记录。<br><br>
-          本原型只载入了 1 个分子（对乙酰氨基酚）的真实记录用于演示视觉范式。<br>
-          生产环境中此处会分三种情况：① 分子解析失败 ② 解析成功但无靶点记录 ③ 有靶点但无通路记录 —— 三者分别给出不同提示，
-          <b>任何一种都不以模型补全</b>。
-        </div>
-        <div class="nodata" style="max-width:520px">试试：对乙酰氨基酚 / acetaminophen / paracetamol / APAP / 103-90-2 / CHEMBL112</div>
-      </div>`;
-    document.getElementById('detail').innerHTML = `<div class="empty">无数据</div>`;
-    renderAnat(); renderFilters();
-    return;
-  }
-  renderAll(); showMolecule();
-}
-function showMolecule(){
-  const m=DB.molecule;
-  let h=`<div class="d-kind">查询分子</div><div class="d-name">${m.zh}</div><div class="d-en">${m.en}</div>
-    <dl class="kv">`+Object.entries(m.ids).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+`</dl>
-    <div class="src">${m.idNote}</div>`;
-  h += `<div class="sec"><div class="sec-h">命中的通路类别</div>
-    <div class="orow"><span class="sw" style="background:var(--met)"></span>代谢通路 · 3 条酶促分支</div>
-    <div class="orow"><span class="sw" style="background:var(--pd)"></span>药效学 · 3 个 ChEMBL 策展靶点</div>
-    <div class="orow"><span class="sw" style="background:var(--tox)"></span>毒理级联 · 4 步</div></div>`;
-  h += `<div class="sec"><div class="sec-h">已知缺口（显式声明）</div>` +
-    DB.gaps.map(g=>`<div class="nodata"><b>${g.zh}</b><br>${g.note}</div>`).join('') + `</div>`;
-  document.getElementById('detail').innerHTML = h;
-}
-function renderAll(){ renderAnat(); renderFilters(); renderCanvas(); }
-
-document.getElementById('go').onclick = lookup;
-document.getElementById('q').addEventListener('keydown', e=>{ if(e.key==='Enter') lookup(); });
-fetch('assets/organs.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
-  .then(o=>{ ORGANS=o; renderAll(); showMolecule(); })
-  .catch(()=>{ document.getElementById('anat').innerHTML = '<div class="nodata">器官图资源加载失败</div>'; });
-</script>
+<script src="app.js"></script>
 </body>
 </html>

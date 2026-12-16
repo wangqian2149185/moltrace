@@ -50,8 +50,8 @@ def test_committed_resource_has_every_organ_inside_the_body():
 
 
 def test_page_reads_the_shared_resource():
-    page = (ROOT / "web" / "index.html").read_text()
-    assert "fetch('assets/organs.json')" in page
+    page = (ROOT / "web" / "app.js").read_text()
+    assert "getJson('assets/organs.json')" in page
     assert "ORGANS = {" not in page
 
 

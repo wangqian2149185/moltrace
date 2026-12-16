@@ -18,8 +18,9 @@ The full set of constraints is in [CLAUDE.md](CLAUDE.md) (in Chinese).
 
 ## Status
 
-Early development (milestone M1). The web page is still a single-molecule prototype
-(acetaminophen), and the data pipeline is being built.
+Early development (milestone M1). The web page reads real snapshot data: ChEMBL
+mechanisms of action for 2,862 molecules, with UniProt protein details. Metabolic, toxicological and
+transport pathways are not integrated yet, and the page says so.
 
 ## Documentation
 
@@ -47,7 +48,8 @@ createdb moltrace && psql moltrace -v ON_ERROR_STOP=1 -f db/schema.sql
 # Check the empty pipeline (downloads nothing)
 .venv/bin/python etl/run_snapshot.py --dry-run
 
-# Local preview: http://localhost:8000/prototype/index.html
+# Local preview: http://localhost:8000/web/index.html
+# Needs a snapshot that has been loaded into Postgres, with its slices in data/slices/
 ./dev.sh
 ```
 

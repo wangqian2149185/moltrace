@@ -1,0 +1,320 @@
+'use strict';
+/* 页面不含任何写死的分子数据：查询走 /api/resolve，内容全部来自切片 JSON */
+
+const CLS = {
+  met:{c:'var(--met)',bg:'var(--met-bg)',zh:'代谢通路'},
+  pd:{c:'var(--pd)',bg:'var(--pd-bg)',zh:'药效学通路'},
+  tox:{c:'var(--tox)',bg:'var(--tox-bg)',zh:'毒理通路'},
+};
+const CLASS_ZH = {metabolism:'代谢通路', toxicology:'毒理通路', transport:'转运'};
+const TIER_ZH = {A:'A 数据库策展', B:'B 确定性遍历', C:'C 人工整理 / 仅文献', D:'D 无数据'};
+const BASIS_ZH = {
+  direct:'直接证据', by_similarity:'UniProt 依据同源蛋白注释',
+  curator_inference:'UniProt 策展人推断', unspecified:'UniProt 未标明依据',
+};
+const GAP_ZH = {
+  no_target_in_source:'来源记录没有指明靶点', no_action_type:'来源记录没有作用类型',
+  target_not_human:'靶点不属于人类', target_not_protein:'靶点不是蛋白',
+  target_without_members:'来源库未列出靶点的组成蛋白',
+  member_not_in_uniprot:'成员不在 UniProt 人类审阅条目中',
+  member_is_homologue:'来源库以同源蛋白代替，按规则不采用',
+};
+const REF_ZH = {pmid:'PubMed', pmcid:'PMC', doi:'DOI', patent:'专利', regulatory:'监管文件', db_record:'数据库记录'};
+const OUTLINE = 'human_male_outline';
+
+let ORGANS = null, SNAPSHOT = '', slice = null, query = null, layout = null, request = 0;
+let state = {organ:null, show:{met:true,pd:true,tox:true}, tier:{A:true,B:true,C:true}, pinned:null};
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
+const link = (url, text) => /^https?:\/\//.test(url||'')
+  ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+const cut = (s, n) => s.length > n ? s.slice(0, n-1)+'…' : s;
+const tierTag = t => `<span class="tier ${esc(t)}">${esc(TIER_ZH[t])}</span>`;
+const organKey = ub => ub.replace(':','_');
+const organZh = ub => ORGANS[organKey(ub)]?.label || ub;
+const nodeOf = id => slice.nodes.find(n => n.id === id);
+
+/* ---------------- 载入 ---------------- */
+async function getJson(url){
+  const r = await fetch(url);
+  if(!r.ok) throw new Error(`${r.status}`);
+  return r.json();
+}
+async function lookup(q){
+  const mine = ++request;
+  slice = null; layout = null; state.organ = null; state.pinned = null;
+  query = null;
+  message('查询中…', '');
+  let res;
+  try { res = await getJson('/api/resolve?q='+encodeURIComponent(q)); }
+  catch(e){ if(mine===request) message('查询服务不可用', '无法完成分子解析，这不代表没有数据。请确认本地服务与数据库正在运行，然后重试。'); return; }
+  if(mine !== request) return;
+  query = res;
+  const r = res.resolution;
+  if(r.status === 'failed'){
+    message('无数据 · 分子解析失败', `<p>${esc(r.message)}</p>${r.hint?`<p class="tip">${esc(r.hint)}</p>`:''}`);
+  } else if(r.status === 'ambiguous'){
+    message('请选择分子', `<p>${esc(r.message)}</p>` + r.candidates.map(c =>
+      `<button class="cand" data-key="${esc(c.compound.inchikey)}"><b>${esc(c.compound.name_en || c.compound.source_record_id)}</b>
+       <span>${esc(c.compound.source_record_id)} · ${esc(c.compound.inchikey)}</span><span>${c.basis.map(esc).join('；')}</span></button>`).join('')
+      + (r.candidates_truncated ? '<p>候选过多，只列出前一部分，请输入更确切的名称或 CAS 号。</p>' : ''));
+    document.querySelectorAll('.cand').forEach(b => b.onclick = () => lookup(b.dataset.key));
+  } else if(r.needs_confirmation){
+    message('请确认分子', `<p><b>${esc(r.compound.name_en || r.compound.source_record_id)}</b> · ${esc(r.compound.source_record_id)} · ${esc(r.compound.inchikey)}</p>
+      ${r.notes.map(n=>`<p>${esc(n)}</p>`).join('')}<button class="cand" id="confirm"><b>是这个分子，继续</b></button>`);
+    $('confirm').onclick = () => show(mine);
+  } else await show(mine);
+}
+async function show(mine){
+  const r = query.resolution;
+  if(!query.has_slice){
+    const name = `${esc(r.compound.name_en || '（来源库未给出名称）')}</b>（${esc(r.compound.source_record_id)}，依据：${r.basis.map(esc).join('；')}）<b>`;
+    message('无数据 · 没有可作图的靶点', (query.gaps.length
+      ? `<p>已识别为 <b>${name}</b>。ChEMBL 有作用机制记录，但无法画成“分子 → 人类蛋白”的关系：</p>` + query.gaps.map(gapHtml).join('')
+      : `<p>已识别为 <b>${name}</b>，但 ChEMBL 中没有它的作用机制记录。</p>`)
+      + '<p>代谢、毒理与转运通路的数据源在本快照中尚未接入。</p>');
+    return;
+  }
+  let s;
+  try { s = await getJson(`/data/slices/${encodeURIComponent(SNAPSHOT)}/${encodeURIComponent(r.data_inchikey)}.json`); }
+  catch(e){ if(mine===request) message('切片载入失败', '该分子有数据，但文件未能载入。这不代表没有数据，请重试。'); return; }
+  if(mine !== request) return;
+  slice = s; layout = arrange();
+  renderAll(); showMolecule();
+}
+function message(title, html){
+  $('canvas').innerHTML = `<div class="msg"><h2>${esc(title)}</h2>${html}</div>`;
+  $('detail').innerHTML = '<div class="empty">—</div>';
+  renderAnat(); renderFilters();
+}
+function gapHtml(g){
+  const about = [g.description, g.target_name && `靶点：${g.target_name}`, g.target_type, g.target_organism, g.member && `成员：${g.member}`];
+  return `<div class="nodata"><b>${esc(GAP_ZH[g.reason] || g.reason)}</b><br>${about.filter(Boolean).map(esc).join(' · ')}
+    <div class="src">ChEMBL 机制记录 ${esc(g.source_record_id)}</div></div>`;
+}
+
+/* ---------------- L1 ---------------- */
+function organClass(key){
+  if(!slice || !state.tier.C) return null;   // 器官数据均为 C 级
+  const o = slice.organs.find(x => organKey(x.ub) === key);
+  return o ? o.cls.find(c => state.show[c]) || null : null;
+}
+function renderAnat(){
+  const keys = Object.keys(ORGANS).filter(k => k !== OUTLINE);
+  let p = `<svg viewBox="0 0 106.00675 195.36273" role="img" aria-label="人体器官定位图"><path class="outline" d="${ORGANS[OUTLINE].p[0].d}"/>`;
+  keys.forEach(k => {
+    const c = organClass(k), cls = ['organ', c?'on-'+c:'off', state.organ===k?'sel':''].join(' ');
+    ORGANS[k].p.forEach(pp => { p += `<path class="${cls}" data-ub="${k}" d="${pp.d}"><title>${ORGANS[k].label} · ${k.replace('_',':')}</title></path>`; });
+  });
+  $('anat').innerHTML = p + '</svg>';
+  $('olist').innerHTML = `<div class="src note">${slice && !slice.organs.length ? '该分子的靶点均无器官数据。' : ''}点亮表示靶点蛋白在该器官有表达（C 级，人工整理），不表示药物已证实在此起效。</div>` + keys.map(k => {
+    const c = organClass(k);
+    return `<div class="orow ${state.organ===k?'sel':''} ${c?'':'inactive'}" data-ub="${k}">
+      <span class="sw" style="background:${c?CLS[c].c:'#cdc9c1'}"></span><span>${ORGANS[k].label}</span><span class="ub">${k.replace('_',':')}</span></div>`;
+  }).join('');
+  document.querySelectorAll('.organ,.orow').forEach(el => el.onclick = () => {
+    if(!slice) return;
+    state.organ = state.organ===el.dataset.ub ? null : el.dataset.ub; renderAll();
+  });
+}
+
+/* ---------------- 筛选 ---------------- */
+function renderFilters(){
+  const missing = new Set((slice?.gaps||[]).filter(g => g.reason==='source_not_integrated').map(g => CLASS_ZH[g.class]));
+  $('filters').innerHTML = Object.keys(CLS).map(k => missing.has(CLS[k].zh)
+      ? `<span class="chip na"><span class="dot" style="background:var(--off)"></span>${CLS[k].zh} · 尚未接入</span>`
+      : `<span class="chip ${state.show[k]?'':'off'}" data-show="${k}"><span class="dot" style="background:${CLS[k].c}"></span>${CLS[k].zh}</span>`).join('')
+    + ['A','B','C'].map(t => `<span class="chip ${state.tier[t]?'':'off'}" data-tier="${t}">证据 ${t}</span>`).join('')
+    + (state.organ ? `<span class="chip" data-clear="1" style="border-color:var(--ink)">器官筛选：${ORGANS[state.organ].label} ✕</span>` : '');
+  document.querySelectorAll('.chip:not(.na)').forEach(el => el.onclick = () => {
+    const d = el.dataset;
+    if(d.clear) state.organ = null;
+    else if(d.show) state.show[d.show] = !state.show[d.show];
+    else state.tier[d.tier] = !state.tier[d.tier];
+    if(slice) renderAll(); else renderFilters();
+  });
+}
+
+/* ---------------- L2 布局 ---------------- */
+const W=900, LEFT=252, BOX=W-LEFT-14, COLS=4, NW=142, NH=44, GAP=10;
+/* 定位取 UniProt 列出的第一条直接证据；没有则如实归入另一带 */
+const mainLocation = n => n.locations.find(l => l.name && l.basis==='direct');
+function arrange(){
+  const groups = new Map();
+  slice.nodes.filter(n => n.kind!=='compound').forEach(n => {
+    const edges = slice.edges.filter(e => e.t===n.id);
+    const sources = edges.flatMap(e => e.sources);
+    const key = [...new Set(sources.map(s => s.target_id))].sort().join('|');
+    if(!groups.has(key)) groups.set(key, {nodes:[], targets:new Map()});
+    const g = groups.get(key);
+    g.nodes.push(n);
+    sources.forEach(s => g.targets.set(s.target_id, s));
+  });
+  const bands = new Map();
+  for(const g of groups.values()){
+    g.multi = [...g.targets.values()].some(s => s.target_type!=='SINGLE PROTEIN');
+    const locs = new Set(g.nodes.map(n => { const l = mainLocation(n); return l ? l.name+(l.go.length?' · '+l.go[0]:'') : ''; }));
+    const label = locs.size>1 ? '成员定位不同' : [...locs][0] || '没有直接证据的定位';
+    if(!bands.has(label)) bands.set(label, []);
+    bands.get(label).push(g);
+  }
+  const out = {pos:{}, bands:[], groups:[], h:0};
+  let y = 16;
+  for(const [label, gs] of [...bands].sort((a,b) => a[0].localeCompare(b[0],'zh'))){
+    const top = y; y += 26;
+    let x = LEFT+12, rowH = 0;
+    const newRow = () => { if(rowH){ y += rowH+GAP; x = LEFT+12; rowH = 0; } };
+    gs.sort((a,b) => a.nodes.length-b.nodes.length).forEach(g => {
+      const cols = Math.min(COLS, g.nodes.length), rows = Math.ceil(g.nodes.length/cols);
+      const head = g.multi?20:0, w = cols*(NW+GAP)-GAP+(g.multi?12:0), labels = new Set(slice.edges.filter(e => g.nodes.some(n => n.id===e.t)).map(e => e.label)).size;
+      const h = rows*(NH+16)-16+head+(g.multi?14+labels*13:12);
+      const gx = x+(g.multi?6:0), gy = y+head+(g.multi?10:12);
+      g.nodes.forEach((n,i) => { out.pos[n.id] = {x:gx+(i%cols)*(NW+GAP), y:gy+Math.floor(i/cols)*(NH+16), w:NW, h:NH}; });
+      if(g.multi) out.groups.push({x, y, w, h, g});
+      g.box = {x, y, w, h};
+      x += w+GAP+4; rowH = Math.max(rowH, h);
+      newRow();   // 每组独占一行：并排时连线会穿过前一个靶点，看起来像靶点之间有作用
+    });
+    out.bands.push({label, y:top, h:y-top}); y += 10;
+  }
+  out.h = Math.max(y+6, 420);
+  out.list = [...groups.values()];
+  out.pos[slice.nodes[0].id] = {x:14, y:out.h/2-26, w:168, h:52};
+  return out;
+}
+const edgeOn = e => state.show[e.cls] && state.tier[e.tier];
+function nodeOn(n){
+  if(n.kind==='compound') return true;
+  if(!slice.edges.some(e => e.t===n.id && edgeOn(e))) return false;
+  return !state.organ || (state.tier.C && n.organs.some(o => organKey(o.ub)===state.organ));
+}
+
+/* ---------------- L2 ---------------- */
+function renderCanvas(){
+  const H = layout.h, a = layout.pos[slice.nodes[0].id];
+  let s = `<svg viewBox="0 0 ${W} ${H}" style="height:auto;min-height:${Math.min(H,420)}px"><defs>` + Object.keys(CLS).map(k =>
+    `<marker id="ar-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${CLS[k].c}"/></marker>`).join('') + '</defs>';
+  const wm = state.organ || (state.tier.C && slice.organs[0] && organKey(slice.organs[0].ub));
+  if(wm && ORGANS[wm]){
+    const b = ORGANS[wm].bbox, tw = 520, th = Math.min(H-60, 420), sc = Math.min(tw/b.w, th/b.h), c = organClass(wm);
+    s += `<g class="watermark" transform="translate(${LEFT+(BOX-b.w*sc)/2-b.x*sc},${(H-b.h*sc)/2-b.y*sc}) scale(${sc})">`
+      + ORGANS[wm].p.map(p => `<path d="${p.d}" fill="${c?CLS[c].c:'var(--off)'}"/>`).join('') + '</g>'
+      + `<text x="14" y="26" class="clabel">背景：${ORGANS[wm].label}</text>`;
+  }
+  layout.bands.forEach(b => { s += `<rect class="compartment sub" x="${LEFT}" y="${b.y}" width="${BOX}" height="${b.h}" rx="10"/><text class="clabel" x="${LEFT+12}" y="${b.y+17}">${esc(b.label)}</text>`; });
+  layout.groups.forEach((f,i) => {
+    const t = [...f.g.targets.values()], title = t.map(x => `${x.target_name}（${x.target_type}，${x.target_members} 个成员）`).join('；');
+    s += `<g class="group" data-gi="${i}"><rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="8" fill="var(--pd-bg)" fill-opacity=".35" stroke="var(--pd)" stroke-dasharray="4 3"/>
+      <text class="glabel" x="${f.x+8}" y="${f.y+15}">${esc(cut(title, Math.floor((f.w-14)/7)))}</text><title>${esc(title)}</title></g>`;
+  });
+  const path = (x2,y2) => { const x1=a.x+a.w, y1=a.y+a.h/2, mx=(x1+LEFT)/2; return `M ${x1} ${y1} C ${mx+20} ${y1}, ${mx-10} ${y2}, ${x2-4} ${y2}`; };
+  layout.list.forEach(g => {
+    const edges = slice.edges.filter(e => g.nodes.some(n => n.id===e.t));
+    /* 家族或复合物只画到整组：来源记录的对象本来就是整组，不是逐个成员 */
+    const whole = g.multi;
+    const drawn = whole ? [...new Map(edges.map(e => [e.label, e])).values()] : edges;
+    drawn.forEach((e,i) => {
+      const p = whole ? g.box : layout.pos[e.t], y2 = p.y+p.h/2+(whole||edges.filter(x=>x.t===e.t).length>1 ? i%3*8 : 0);
+      const on = edgeOn(e) && (whole ? g.nodes.some(nodeOn) : nodeOn(nodeOf(e.t)));
+      s += `<path class="edge ${on?'':'dim'}" ${whole ? `data-group="${layout.groups.findIndex(f => f.g===g)}"` : `data-eid="${esc(e.id)}"`} d="${path(p.x,y2)}" stroke="${CLS[e.cls].c}" stroke-width="2" marker-end="url(#ar-${e.cls})" stroke-opacity=".8"/>`;
+      if(!whole) s += `<text class="elabel ${on?'':'dim'}" x="${p.x+p.w+10}" y="${y2+3}">${esc(e.label)} · ${e.tier}</text>`;
+      else s += `<text class="elabel ${on?'':'dim'}" x="${p.x+p.w-8}" y="${p.y+p.h-6-i*13}" text-anchor="end">${esc(e.label)} · ${e.tier}</text>`;
+    });
+  });
+  slice.nodes.forEach(n => {
+    const b = layout.pos[n.id], comp = n.kind==='compound', c = comp ? {c:'var(--ink)',bg:'#fff'} : CLS[n.cls[0]], k = 10, cy = b.y+b.h/2;
+    s += `<g class="node ${nodeOn(n)?'':'dim'}" data-id="${esc(n.id)}">` + (comp
+      ? `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${b.h/2}" fill="${c.bg}" stroke="${c.c}" stroke-width="1.6"/>`
+      : `<polygon points="${b.x+k},${b.y} ${b.x+b.w-k},${b.y} ${b.x+b.w},${cy} ${b.x+b.w-k},${b.y+b.h} ${b.x+k},${b.y+b.h} ${b.x},${cy}" fill="${c.bg}" stroke="${c.c}" stroke-width="1.6"/>`);
+    const name = comp ? n.en : n.symbol || n.id, sub = comp ? n.ids.chembl : n.en, cap = Math.floor((b.w-26)/5.4);
+    s += `<text class="nlabel" x="${b.x+b.w/2}" y="${cy-2}" text-anchor="middle">${esc(cut(name, Math.floor((b.w-20)/8)))}</text>
+      <text class="nsub" x="${b.x+b.w/2}" y="${cy+12}" text-anchor="middle">${esc(cut(sub, cap))}</text>
+      <text class="ev-badge" x="${b.x+b.w-6}" y="${b.y-3}" text-anchor="end" fill="#145c2c">${esc(n.tier)}</text><title>${esc(name)} · ${esc(sub)}</title></g>`;
+  });
+  $('canvas').innerHTML = s + '</svg>';
+  const bind = (sel, id, fn) => document.querySelectorAll(sel).forEach(el => {
+    const key = sel+el.dataset[id];
+    el.onmouseenter = () => { if(!state.pinned) fn(el.dataset[id]); };
+    el.onclick = () => { state.pinned = state.pinned===key ? null : key; fn(el.dataset[id]); };
+  });
+  bind('.node', 'id', id => id===slice.nodes[0].id ? showMolecule() : showProtein(nodeOf(id)));
+  bind('.edge[data-eid]', 'eid', id => showEdge(slice.edges.find(e => e.id===id)));
+  bind('.edge[data-group]', 'group', i => showGroup(layout.groups[i].g));
+  bind('.group', 'gi', i => showGroup(layout.groups[i].g));
+}
+
+/* ---------------- L3 ---------------- */
+const sec = (h, body) => `<div class="sec"><div class="sec-h">${h}</div>${body}</div>`;
+const kv = rows => `<dl class="kv">${rows.filter(r => r[1]).map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const refUrl = r => r.kind==='pmid' ? `https://pubmed.ncbi.nlm.nih.gov/${r.id}/` : r.url;
+function refsHtml(e){
+  const lit = e.refs.filter(r => r.kind!=='db_record');
+  return sec(`证据 · ${lit.length ? lit.length+' 条' : '无文献引用'}`, tierTag(e.tier)
+    + (lit.length ? lit.map(r => `<div class="ref"><span class="rt">${REF_ZH[r.kind]}</span> ${link(refUrl(r), (r.kind==='pmid'?'PMID ':'')+r.id)}</div>`).join('')
+      : '<div class="nodata"><b>无文献引用</b><br>来源库有这条策展记录，但没有给出可采用的文献。证据为下方的来源记录编号。</div>'));
+}
+function sourceHtml(s){
+  return `<div class="ref"><b>${esc(s.description)}</b>` + kv([
+    ['记录', `ChEMBL 机制 ${esc(s.source_record_id)}`],
+    ['原始靶点', `${esc(s.target_name)} · ${esc(s.target_id)}`],
+    ['靶点类型', esc(s.target_type)+(s.target_type==='SINGLE PROTEIN'?'':`（${s.target_members} 个成员）`)],
+    ['记录所属', s.molecule_record_id!==slice.molecule.ids.chembl ? `${esc(s.molecule_record_id)}（同一母体的其他形式）` : ''],
+    ['限定突变', esc(s.variant)],
+    ['直接作用', s.direct_interaction===false ? '来源标明为非直接作用' : ''],
+    ['来源备注', esc(s.comment)],
+  ]) + (s.target_type==='SINGLE PROTEIN' ? '' : '<div class="src">来源记录的对象是整组靶点，没有对每个成员分别下结论。</div>') + '</div>';
+}
+function showEdge(e){
+  const n = nodeOf(e.t);
+  $('detail').innerHTML = `<div class="d-kind">作用关系 · ${CLS[e.cls].zh}</div><div class="d-name">${esc(slice.molecule.en)} → ${esc(n.symbol||n.id)}</div>
+    <div class="d-en">${esc(e.label)}</div>${e.conflict?'<div class="nodata"><b>来源之间结论不一致</b></div>':''}`
+    + refsHtml(e) + sec(`来源记录 · ${e.sources.length} 条`, e.sources.map(sourceHtml).join(''))
+    + (e.share_alike ? '<div class="src">ChEMBL 派生数据，CC BY-SA 3.0（ShareAlike）</div>' : '');
+}
+function showGroup(g){
+  const sources = [...g.targets.values()];
+  $('detail').innerHTML = `<div class="d-kind">靶点组</div><div class="d-name">${sources.map(s=>esc(s.target_name)).join('；')}</div>`
+    + [...new Map(slice.edges.filter(e => g.nodes.some(n => n.id===e.t)).map(e => [e.label+JSON.stringify(e.refs), e])).values()].map(e => sec(`作用 · ${esc(e.label)}`, '')+refsHtml(e)).join('')
+    + sec('来源记录', sources.map(sourceHtml).join('')) + sec(`图中成员 · ${g.nodes.length} 个`, g.nodes.map(n => esc(n.symbol||n.id)).join('、'));
+}
+function locationHtml(l){
+  const ev = l.evidence.filter(x => x.id).map(x => x.source==='PubMed' ? link(`https://pubmed.ncbi.nlm.nih.gov/${x.id}/`, 'PMID '+x.id) : esc(`${x.source} ${x.id}`));
+  const extra = [l.topology, l.orientation, l.molecule].filter(Boolean).map(esc).join(' · ');
+  return `<div class="ref">${l.name ? `<b>${esc(l.name)}</b> ${l.go.map(esc).join(' ') || '（词表未给出 GO 编号）'}` : esc(l.note)}
+    ${extra?`<div class="src">${extra}</div>`:''}<div class="src">${BASIS_ZH[l.basis]}${ev.length?'：'+ev.join('、'):''}</div></div>`;
+}
+function showProtein(n){
+  const direct = n.locations.filter(l => l.basis==='direct'), other = n.locations.filter(l => l.basis!=='direct');
+  const none = (t, d) => `<div class="nodata"><b>${t}</b><br>${d}</div>`;
+  $('detail').innerHTML = `<div class="d-kind">靶点蛋白 · ${n.cls.map(c=>CLS[c].zh).join('、')}</div><div class="d-name">${esc(n.symbol||n.id)}</div><div class="d-en">${esc(n.en)}</div>`
+    + kv([['UniProt', link('https://www.uniprot.org/uniprotkb/'+n.id, n.id)], ['HGNC', (n.ids.hgnc||[]).map(esc).join('、')]])
+    + slice.edges.filter(e => e.t===n.id).map(e => sec(`作用 · ${esc(e.label)}`, '') + refsHtml(e) + sec('来源记录', e.sources.map(sourceHtml).join(''))).join('')
+    + sec('器官', n.organs.length ? n.organs.map(o => `<div class="ref"><b>${esc(organZh(o.ub))}</b> ${esc(o.ub)} ${tierTag(o.tier)}<div class="src">人工整理，表示该蛋白在此器官有表达：${o.pmids.map(p=>link(`https://pubmed.ncbi.nlm.nih.gov/${p}/`,'PMID '+p)).join('、')}</div></div>`).join('')
+      : none('无器官数据', '尚未整理该蛋白的器官文献。'))
+    + sec('亚细胞定位 · 直接证据', direct.length ? direct.map(locationHtml).join('') : none('无直接证据的定位数据', n.locations_withheld ? `UniProt 另有 ${n.locations_withheld} 条仅由序列模型预测的记录，按规则不采用。` : 'UniProt 没有给出带直接证据的定位。'))
+    + (other.length ? sec('亚细胞定位 · 其他依据', other.map(locationHtml).join('')) : '')
+    + sec('结构', n.pdb_ids===null ? none('未查询', '本快照没有查询该蛋白的结构。') : n.pdb_ids.length
+      ? `<div class="src">UniProt 收录 ${n.pdb_ids.length} 条 PDB</div>` + n.pdb_ids.slice(0,12).map(p=>link('https://www.rcsb.org/structure/'+p, p)).join(' ') + (n.pdb_ids.length>12?' …':'')
+      : none('无结构数据', 'UniProt 没有该蛋白的 PDB 交叉引用。'));
+}
+function showMolecule(){
+  const m = slice.molecule, r = query.resolution, c = r.compound;
+  const own = slice.gaps.filter(g => g.reason!=='source_not_integrated'), missing = slice.gaps.filter(g => g.reason==='source_not_integrated');
+  $('detail').innerHTML = `<div class="d-kind">查询分子</div><div class="d-name">${esc(m.en)}</div><div class="d-en">${m.zh_names.map(esc).join('、') || '无中文名记录'}</div>`
+    + (c.inchikey!==m.ids.inchikey ? `<div class="nodata"><b>你输入的是 ${esc(c.name_en||c.source_record_id)}</b><br>以下数据记录在它的母体 ${esc(m.en)} 上。</div>` : '')
+    + kv([['ChEMBL', link('https://www.ebi.ac.uk/chembl/explore/compound/'+m.ids.chembl, m.ids.chembl)], ['PubChem', (m.ids.pubchem_cid||[]).map(esc).join('、')], ['InChIKey', esc(m.ids.inchikey)], ['识别依据', r.basis.map(esc).join('；')]])
+    + r.notes.map(n => `<div class="src">${esc(n)}</div>`).join('')
+    + sec('药效学', `${slice.edges.length} 条作用关系，${slice.nodes.length-1} 个靶点蛋白`)
+    + sec('已知缺口', `<div class="nodata"><b>${missing.map(g=>CLASS_ZH[g.class]).join('、')}：尚未接入</b><br>相应数据源不在本快照中，不代表没有记录。</div>` + own.map(gapHtml).join(''));
+}
+function renderAll(){ renderAnat(); renderFilters(); renderCanvas(); }
+
+/* ---------------- 启动 ---------------- */
+$('go').onclick = () => { if(ORGANS && SNAPSHOT) lookup($('q').value); };
+$('q').addEventListener('keydown', e => { if(e.key==='Enter' && !e.isComposing) $('go').click(); });
+Promise.all([getJson('assets/organs.json'), getJson('/api/meta')]).then(([o, meta]) => {
+  ORGANS = o; SNAPSHOT = meta.snapshot_version;
+  $('snapshot').textContent = SNAPSHOT;
+  lookup($('q').value);
+}).catch(() => { $('canvas').innerHTML = '<div class="msg"><h2>页面资源载入失败</h2><p>请用 ./dev.sh 启动本地服务后再打开，不要直接双击文件。</p></div>'; });

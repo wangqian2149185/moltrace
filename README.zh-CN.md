@@ -14,6 +14,11 @@
 
 完整约束见 [CLAUDE.md](CLAUDE.md)。
 
+## 当前状态
+
+早期开发（M1 阶段）。网页已读取真实快照：2,862 个分子的 ChEMBL 作用机制，以及 UniProt 蛋白信息。
+代谢、毒理与转运通路尚未接入，页面会如实标明。
+
 ## 文档
 
 | 文件 | 内容 |
@@ -38,7 +43,8 @@ createdb moltrace && psql moltrace -v ON_ERROR_STOP=1 -f db/schema.sql
 # 空流程自检（不下载数据）
 .venv/bin/python etl/run_snapshot.py --dry-run
 
-# 本地预览：http://localhost:8000/prototype/index.html
+# 本地预览：http://localhost:8000/web/index.html
+# 需要已灌入 Postgres 的快照，以及 data/slices/ 下的切片
 ./dev.sh
 ```
 
