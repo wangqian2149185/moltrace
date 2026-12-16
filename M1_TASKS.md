@@ -146,13 +146,13 @@ ChEMBL 的 `target_chembl_id` 可能指向**蛋白家族或复合物**，不是�
 
 ## T5 · 器官映射与解剖资源
 
-- [ ] 复用 `prototype/build_organs.py`：抽取路径 + **展平祖先 transform** + 计算包围盒
-- [ ] ⚠️ 肾、脑、肺、心的路径带 matrix/translate，不展平会错位（已踩过）
-- [ ] 产出 `web/assets/organs.json`，纳入构建流程而非手工生成
+- [x] 复用 `prototype/build_organs.py`：抽取路径 + **展平祖先 transform** + 计算包围盒
+- [x] ⚠️ 肾、脑、肺、心的路径带 matrix/translate，不展平会错位（已踩过）
+- [x] 产出 `web/assets/organs.json`，纳入构建流程而非手工生成
 - [ ] 蛋白 → 器官映射：M1 先用一张**人工维护的小表**（CYP→肝、COX→多器官…），在表里标 `source='manual_curation'`、`tier='C'`
 - [ ] ⚠️ 这张表必须显式标注为人工策展，不得混入 A 级
 
-**验收**：L1 器官高亮与 L2 水印来自同一份资源，切换器官时两者同步。
+**验收**：L1 器官高亮与 L2 水印来自同一份资源，切换器官时两者同步。（已通过；蛋白 → 器官小表待 Mason 确定内容）
 
 ---
 

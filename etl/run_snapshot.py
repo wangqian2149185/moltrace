@@ -1,7 +1,7 @@
 """MolTrace snapshot 编排：fetch → normalize → merge → precompute。
 
-已实现：fetch（T1）；normalize 的分子解析（T2）、ChEMBL 机制（T3）与 UniProt 蛋白（T4）。
-merge / precompute 仍为空实现。
+已实现：fetch（T1）；normalize 的分子解析（T2）、ChEMBL 机制（T3）与 UniProt 蛋白（T4）；
+precompute 的器官图（T5）。merge 与分子切片仍为空实现。
 --dry-run 跑空流程，不下载，仅写一条 snapshot 记录。
 
 约定：
@@ -28,6 +28,7 @@ from etl.fetch.sources import FETCHERS, fetch_source  # noqa: E402
 from etl.normalize.compounds import load_compounds  # noqa: E402
 from etl.normalize.mechanisms import load_mechanisms  # noqa: E402
 from etl.normalize.proteins import load_proteins  # noqa: E402
+from precompute.organs import write_organs  # noqa: E402
 
 # M1 需要的源（见 M1_TASKS.md T1）。新增源前必须更新 DATA_SOURCES.md 并记入 DECISIONS.md。
 M1_SOURCES: tuple[str, ...] = tuple(FETCHERS)
@@ -82,6 +83,8 @@ def stage_merge(ctx: RunContext) -> None:
 
 
 def stage_precompute(ctx: RunContext) -> None:
+    if not ctx.dry_run:
+        ctx.log.append(f"precompute: {write_organs(ctx.raw_dir)} organ outlines")
     ctx.log.append("precompute: no slices yet")
 
 

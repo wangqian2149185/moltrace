@@ -134,3 +134,8 @@
 ## 2026-12-16 · 定位到 GO 用 UniProt 官方词表
 **决策**：SL 编号到 GO-CC 的对照取自 UniProt `subcell.txt`，以提取后的小表随代码入库，表头记录版本与校验和；与快照的 UniProt 版本不符时 ETL 报错。词表没有给出 GO 的定位（如 Microsome）只保留原词，不自行匹配。条目中的 GO 交叉引用不使用，因为其中混有自动注释。
 **影响**：`etl/reference/`；UniProt 升级时须重新生成。
+
+## 2026-12-16 · 器官图由构建流程生成，坐标预先展平
+**理由**：原 `web/assets/organs.json` 没有展平 transform，也没有包围盒；网页用的是自己内嵌的另一份数据。
+**决策**：`precompute/organs.py` 从快照内的 anatomogram 生成 `web/assets/organs.json`，坐标已含全部 transform，包围盒按曲线实际范围计算。L1 与 L2 水印都读取这一份文件，因此网页须经 HTTP 打开，不能直接双击文件。`prototype/` 保持原样。
+**影响**：`precompute/organs.py`；`web/index.html`。
