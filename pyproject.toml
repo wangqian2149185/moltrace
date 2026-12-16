@@ -1,0 +1,16 @@
+[project]
+name = "moltrace"
+version = "0.1.0"
+description = "分子在人体内的通路图谱 —— 只呈现已策展的证据"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
