@@ -27,6 +27,7 @@ from etl.fetch.common import source_version  # noqa: E402
 from etl.fetch.sources import FETCHERS, fetch_source  # noqa: E402
 from etl.normalize.compounds import load_compounds  # noqa: E402
 from etl.normalize.mechanisms import load_mechanisms  # noqa: E402
+from etl.normalize.protein_organs import load_protein_organs  # noqa: E402
 from etl.normalize.proteins import load_proteins  # noqa: E402
 from precompute.organs import write_organs  # noqa: E402
 
@@ -70,6 +71,7 @@ def stage_normalize(ctx: RunContext) -> None:
     loaders = (
         ("compounds", load_compounds),
         ("proteins", load_proteins),
+        ("protein_organs", load_protein_organs),
         ("mechanisms", load_mechanisms),  # 依赖前两步
     )
     for name, load in loaders:

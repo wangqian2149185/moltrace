@@ -149,10 +149,10 @@ ChEMBL 的 `target_chembl_id` 可能指向**蛋白家族或复合物**，不是�
 - [x] 复用 `prototype/build_organs.py`：抽取路径 + **展平祖先 transform** + 计算包围盒
 - [x] ⚠️ 肾、脑、肺、心的路径带 matrix/translate，不展平会错位（已踩过）
 - [x] 产出 `web/assets/organs.json`，纳入构建流程而非手工生成
-- [ ] 蛋白 → 器官映射：M1 先用一张**人工维护的小表**（CYP→肝、COX→多器官…），在表里标 `source='manual_curation'`、`tier='C'`
-- [ ] ⚠️ 这张表必须显式标注为人工策展，不得混入 A 级
+- [x] 蛋白 → 器官映射：M1 先用一张**人工维护的小表**（CYP→肝、COX→多器官…），在表里标 `source='manual_curation'`、`tier='C'`
+- [x] ⚠️ 这张表必须显式标注为人工策展，不得混入 A 级
 
-**验收**：L1 器官高亮与 L2 水印来自同一份资源，切换器官时两者同步。（已通过；蛋白 → 器官小表待 Mason 确定内容）
+**验收**：L1 器官高亮与 L2 水印来自同一份资源，切换器官时两者同步。（已通过；小表目前只有 CYP2E1、PTGS1、PTGS2，其余蛋白显示「无器官数据」）
 
 ---
 
@@ -160,6 +160,7 @@ ChEMBL 的 `target_chembl_id` 可能指向**蛋白家族或复合物**，不是�
 
 - [ ] 为每个有至少一条 A 级边的 compound 生成 `data/slices/<snapshot_id>/<inchikey>.json`
 - [ ] 切片 schema 与前端数据模型一一对应（直接复用原型里的 `DB` 结构）
+- [ ] 蛋白节点的器官为列表（可多个），器官筛选按"包含"判断；作用关系不按器官拆分（见 DECISIONS.md）
 - [ ] 包含 `snapshot_version` 与 `gaps[]`（显式声明的缺口）
 - [ ] 无 A 级边的分子不生成切片 → 前端走「无数据」路径
 

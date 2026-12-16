@@ -139,3 +139,17 @@
 **理由**：原 `web/assets/organs.json` 没有展平 transform，也没有包围盒；网页用的是自己内嵌的另一份数据。
 **决策**：`precompute/organs.py` 从快照内的 anatomogram 生成 `web/assets/organs.json`，坐标已含全部 transform，包围盒按曲线实际范围计算。L1 与 L2 水印都读取这一份文件，因此网页须经 HTTP 打开，不能直接双击文件。`prototype/` 保持原样。
 **影响**：`precompute/organs.py`；`web/index.html`。
+
+## 2026-12-16 · 蛋白所在器官：人工小表，C 级
+**理由**：UniProt 没有 CYP2E1 与两个 COX 的组织注释。Mason 选定由文献整理，并逐行确认后启用。
+**决策**：内容在 `curation/protein_organs.tsv`，每行须有 PMID 与确认日期。存入独立的 `protein_organ` 表，数据库限定为 `manual_curation`、C 级。目前只有 CYP2E1（肝）、PTGS1 与 PTGS2（肾、胃）；其余蛋白显示"无器官数据"，不推断。
+**影响**：`protein_organ`；T6、T7。
+
+## 2026-12-16 · 一个蛋白在多个器官：同一条通路，不按器官拆分
+**理由**：ChEMBL 机制记录没有说明作用发生在哪个器官。按器官拆成多条，等于增加来源没有下的结论（R1）。
+**决策**：
+- 药效学与药代动力学各自范围内，同一分子、同一蛋白、同一作用只有一条边和一个节点。器官是蛋白的属性，可以有多个，同时点亮。
+- 点亮只表示该蛋白在此器官有表达，不表示药物已证实在此器官起效，UI 须写明。
+- 药效学与药代动力学之间始终分开（`edge.class`）。
+- 来源明确记录为某器官特有的通路（如日后的 PharmGKB、Reactome）须按来源分开。现有 `edge` 唯一约束不含 `class` 与 `organ_uberon`，接入这些源之前须先修改。
+**影响**：T6 切片结构；T7 筛选；接入新通路源前的 schema 修改。
