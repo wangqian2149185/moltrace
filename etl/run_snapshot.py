@@ -31,6 +31,7 @@ from etl.normalize.mechanisms import load_mechanisms  # noqa: E402
 from etl.normalize.pathways import load_pathways  # noqa: E402
 from etl.normalize.protein_organs import load_protein_organs  # noqa: E402
 from etl.normalize.proteins import load_proteins  # noqa: E402
+from etl.normalize.reactome import load_reactome  # noqa: E402
 from precompute.golden import compare  # noqa: E402
 from precompute.organs import write_organs  # noqa: E402
 from precompute.slices import write_slices  # noqa: E402
@@ -79,6 +80,7 @@ def stage_normalize(ctx: RunContext) -> None:
         ("protein_organs", load_protein_organs),
         ("mechanisms", load_mechanisms),  # 依赖前两步
         ("pathways", load_pathways),  # 依赖 compounds 与 proteins
+        ("reactome", load_reactome),  # 同上
     )
     for name, load in loaders:
         with psycopg.connect(ctx.dsn) as conn:

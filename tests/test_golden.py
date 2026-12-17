@@ -11,6 +11,7 @@ from etl.normalize.mechanisms import load_mechanisms
 from etl.normalize.pathways import load_pathways
 from etl.normalize.protein_organs import load_protein_organs
 from etl.normalize.proteins import load_proteins
+from etl.normalize.reactome import load_reactome
 from precompute.golden import GOLDEN, GOLDEN_DIR, accept, compare, coverage, report
 from precompute.slices import write_slices
 
@@ -34,6 +35,7 @@ def db(tmp_path_factory):
             load_protein_organs,
             load_mechanisms,
             load_pathways,
+            load_reactome,
         ):
             load(conn, SID, RAW)
         write_slices(conn, SID, out / SID)

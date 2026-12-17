@@ -19,8 +19,9 @@ The full set of constraints is in [CLAUDE.md](CLAUDE.md) (in Chinese).
 ## Status
 
 Early development (milestone M1). The web page reads real snapshot data: ChEMBL
-mechanisms of action for 2,880 molecules with UniProt protein details, plus 542 curated metabolic and
-transport steps from PharmGKB. Toxicological pathways are not integrated yet, and the page says so.
+mechanisms of action for 2,880 molecules with UniProt protein details, plus 3,058 curated metabolic and
+transport steps from PharmGKB and Reactome. Toxicological pathways are not integrated yet, and the page
+says so.
 
 ## Documentation
 

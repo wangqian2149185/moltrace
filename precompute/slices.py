@@ -31,6 +31,11 @@ LICENSES = {
     "chembl": {"license": "CC BY-SA 3.0", "share_alike": True},
     "uniprot": {"license": "CC BY 4.0", "share_alike": False},
     "wikidata": {"license": "CC0", "share_alike": False},
+    "reactome": {
+        "license": "CC0",
+        "share_alike": False,
+        "cite": "https://reactome.org/cite",
+    },
     "pharmgkb": {
         "license": "CC BY-SA 4.0",
         "share_alike": True,

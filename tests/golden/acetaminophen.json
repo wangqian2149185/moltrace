@@ -42,6 +42,11 @@
     "no_sale": true,
     "cite": "https://www.clinpgx.org/page/citingClinpgx"
    },
+   "reactome": {
+    "license": "CC0",
+    "share_alike": false,
+    "cite": "https://reactome.org/cite"
+   },
    "uniprot": {
     "license": "CC BY 4.0",
     "share_alike": false
@@ -582,6 +587,136 @@
     "source_record_id": "P08684"
    },
    {
+    "id": "P10632",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 2C8",
+    "symbol": "CYP2C8",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P10632",
+     "hgnc": [
+      "HGNC:2622"
+     ],
+     "uniprot_id": "CP2C8_HUMAN",
+     "gene_symbol": "CYP2C8",
+     "ensembl_gene": [
+      "ENSG00000138115"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "1PQ2",
+     "2NNH",
+     "2NNI",
+     "2NNJ",
+     "2VN0"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P10632"
+   },
+   {
+    "id": "P10635",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 2D6",
+    "symbol": "CYP2D6",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P10635",
+     "hgnc": [
+      "HGNC:2625"
+     ],
+     "uniprot_id": "CP2D6_HUMAN",
+     "gene_symbol": "CYP2D6",
+     "ensembl_gene": [
+      "ENSG00000100197",
+      "ENSG00000275211"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "21576599",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "2F9Q",
+     "3QM4",
+     "3TBG",
+     "3TDA",
+     "4WNT",
+     "4WNU",
+     "4WNV",
+     "4WNW",
+     "4XRY",
+     "4XRZ",
+     "5TFT",
+     "5TFU",
+     "6CSB",
+     "6CSD"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P10635"
+   },
+   {
     "id": "P11509",
     "kind": "target",
     "zh": null,
@@ -643,6 +778,195 @@
     "tier": "A",
     "source_db": "uniprot",
     "source_record_id": "P11509"
+   },
+   {
+    "id": "P11712",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 2C9",
+    "symbol": "CYP2C9",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P11712",
+     "hgnc": [
+      "HGNC:2623"
+     ],
+     "uniprot_id": "CP2C9_HUMAN",
+     "gene_symbol": "CYP2C9",
+     "ensembl_gene": [
+      "ENSG00000138109"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "21576599",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "1OG2",
+     "1OG5",
+     "1R9O",
+     "4NZ2",
+     "5A5I",
+     "5A5J",
+     "5K7K",
+     "5W0C",
+     "5X23",
+     "5X24",
+     "5XXI",
+     "6VLT",
+     "7RL2",
+     "8VX0",
+     "8VZ7"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P11712"
+   },
+   {
+    "id": "P20813",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 2B6",
+    "symbol": "CYP2B6",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P20813",
+     "hgnc": [
+      "HGNC:2615"
+     ],
+     "uniprot_id": "CP2B6_HUMAN",
+     "gene_symbol": "CYP2B6",
+     "ensembl_gene": [
+      "ENSG00000197408"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "3IBD",
+     "3QOA",
+     "3QU8",
+     "3UA5",
+     "4I91",
+     "4RQL",
+     "4RRT",
+     "4ZV8",
+     "5UAP",
+     "5UDA",
+     "5UEC",
+     "5UFG",
+     "5WBG"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P20813"
+   },
+   {
+    "id": "P20853",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 2A7",
+    "symbol": "CYP2A7",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P20853",
+     "hgnc": [
+      "HGNC:2611"
+     ],
+     "uniprot_id": "CP2A7_HUMAN",
+     "gene_symbol": "CYP2A7",
+     "ensembl_gene": [
+      "ENSG00000198077"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P20853"
    },
    {
     "id": "P22309",
@@ -785,6 +1109,122 @@
     "tier": "A",
     "source_db": "uniprot",
     "source_record_id": "P23219"
+   },
+   {
+    "id": "P24903",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 2F1",
+    "symbol": "CYP2F1",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P24903",
+     "hgnc": [
+      "HGNC:2632"
+     ],
+     "uniprot_id": "CP2F1_HUMAN",
+     "gene_symbol": "CYP2F1",
+     "ensembl_gene": [
+      "ENSG00000197446"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "10383923",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "10383923",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P24903"
+   },
+   {
+    "id": "P33261",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 2C19",
+    "symbol": "CYP2C19",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P33261",
+     "hgnc": [
+      "HGNC:2621"
+     ],
+     "uniprot_id": "CP2CJ_HUMAN",
+     "gene_symbol": "CYP2C19",
+     "ensembl_gene": [
+      "ENSG00000165841"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "4GQS"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P33261"
    },
    {
     "id": "P35354",
@@ -1091,6 +1531,66 @@
     "source_record_id": "P54855"
    },
    {
+    "id": "Q16696",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 2A13",
+    "symbol": "CYP2A13",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "Q16696",
+     "hgnc": [
+      "HGNC:2608"
+     ],
+     "uniprot_id": "CP2AD_HUMAN",
+     "gene_symbol": "CYP2A13",
+     "ensembl_gene": [
+      "ENSG00000197838"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "2P85",
+     "2PG5",
+     "2PG6",
+     "2PG7",
+     "3T3S",
+     "4EJG",
+     "4EJH",
+     "4EJI"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q16696"
+   },
+   {
     "id": "Q8NER1",
     "kind": "target",
     "zh": null,
@@ -1219,6 +1719,69 @@
     "source_record_id": "Q8NER1"
    },
    {
+    "id": "Q96SQ9",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 2S1",
+    "symbol": "CYP2S1",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "Q96SQ9",
+     "hgnc": [
+      "HGNC:15654"
+     ],
+     "uniprot_id": "CP2S1_HUMAN",
+     "gene_symbol": "CYP2S1",
+     "ensembl_gene": [
+      "ENSG00000167600"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "11181079",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "11181079",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q96SQ9"
+   },
+   {
     "id": "IGTYILLPRJOVFY-UHFFFAOYSA-N",
     "kind": "metabolite",
     "en": "acetaminophen sulfate",
@@ -1264,6 +1827,42 @@
     "tier": "A",
     "source_db": "chembl",
     "source_record_id": "CHEMBL1647",
+    "zh_names": []
+   },
+   {
+    "id": "XLYOFNOQVPJJNP-UHFFFAOYSA-N",
+    "kind": "metabolite",
+    "en": "WATER",
+    "ids": {
+     "inchikey": "XLYOFNOQVPJJNP-UHFFFAOYSA-N",
+     "chembl": "CHEMBL1098659"
+    },
+    "cls": [
+     "met"
+    ],
+    "tier": "A",
+    "source_db": "chembl",
+    "source_record_id": "CHEMBL1098659",
+    "zh_names": [
+     "一氧化二氢",
+     "氢氧化氢",
+     "水"
+    ]
+   },
+   {
+    "id": "MYMOFIZGZYHOMD-UHFFFAOYSA-N",
+    "kind": "metabolite",
+    "en": "OXYGEN",
+    "ids": {
+     "inchikey": "MYMOFIZGZYHOMD-UHFFFAOYSA-N",
+     "chembl": "CHEMBL1234886"
+    },
+    "cls": [
+     "met"
+    ],
+    "tier": "A",
+    "source_db": "chembl",
+    "source_record_id": "CHEMBL1234886",
     "zh_names": []
    }
   ],
@@ -1790,6 +2389,156 @@
       "id": "21235620",
       "url": "https://pubmed.ncbi.nlm.nih.gov/21235620/",
       "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "R-HSA-76397",
+    "kind": "conversion",
+    "cls": "met",
+    "pathway": {
+     "id": "R-HSA-211999",
+     "name": "CYP2E1 reactions"
+    },
+    "organ": null,
+    "organ_basis": null,
+    "cell_type": null,
+    "cell_type_cl": null,
+    "tier": "A",
+    "source_db": "reactome",
+    "source_record_id": "R-HSA-76397",
+    "share_alike": false,
+    "no_sale": false,
+    "description": "Acetaminophen oxidised to N-acetylbenzoquinoneimine (NAPQI)",
+    "parts": [
+     {
+      "role": "enzyme",
+      "id": "P05181",
+      "kind": "protein",
+      "en": "Cytochrome P450 2E1",
+      "symbol": "CYP2E1",
+      "source_name": "Cytochrome P450 (CYP2E1 based) · CYP2E1"
+     },
+     {
+      "role": "enzyme",
+      "id": "P10632",
+      "kind": "protein",
+      "en": "Cytochrome P450 2C8",
+      "symbol": "CYP2C8",
+      "source_name": "Cytochrome P450 (CYP2E1 based) · CYP2C8"
+     },
+     {
+      "role": "enzyme",
+      "id": "P10635",
+      "kind": "protein",
+      "en": "Cytochrome P450 2D6",
+      "symbol": "CYP2D6",
+      "source_name": "Cytochrome P450 (CYP2E1 based) · CYP2D6"
+     },
+     {
+      "role": "enzyme",
+      "id": "P11509",
+      "kind": "protein",
+      "en": "Cytochrome P450 2A6",
+      "symbol": "CYP2A6",
+      "source_name": "Cytochrome P450 (CYP2E1 based) · IIA3"
+     },
+     {
+      "role": "enzyme",
+      "id": "P11712",
+      "kind": "protein",
+      "en": "Cytochrome P450 2C9",
+      "symbol": "CYP2C9",
+      "source_name": "Cytochrome P450 (CYP2E1 based) · CYP2C9"
+     },
+     {
+      "role": "enzyme",
+      "id": "P20813",
+      "kind": "protein",
+      "en": "Cytochrome P450 2B6",
+      "symbol": "CYP2B6",
+      "source_name": "Cytochrome P450 (CYP2E1 based) · CYP2B6"
+     },
+     {
+      "role": "enzyme",
+      "id": "P20853",
+      "kind": "protein",
+      "en": "Cytochrome P450 2A7",
+      "symbol": "CYP2A7",
+      "source_name": "Cytochrome P450 (CYP2E1 based) · CYP2A7"
+     },
+     {
+      "role": "enzyme",
+      "id": "P24903",
+      "kind": "protein",
+      "en": "Cytochrome P450 2F1",
+      "symbol": "CYP2F1",
+      "source_name": "Cytochrome P450 (CYP2E1 based) · CYP2F1"
+     },
+     {
+      "role": "enzyme",
+      "id": "P33261",
+      "kind": "protein",
+      "en": "Cytochrome P450 2C19",
+      "symbol": "CYP2C19",
+      "source_name": "Cytochrome P450 (CYP2E1 based) · CYP2C19"
+     },
+     {
+      "role": "enzyme",
+      "id": "Q16696",
+      "kind": "protein",
+      "en": "Cytochrome P450 2A13",
+      "symbol": "CYP2A13",
+      "source_name": "Cytochrome P450 (CYP2E1 based) · CYP2A13"
+     },
+     {
+      "role": "enzyme",
+      "id": "Q96SQ9",
+      "kind": "protein",
+      "en": "Cytochrome P450 2S1",
+      "symbol": "CYP2S1",
+      "source_name": "Cytochrome P450 (CYP2E1 based) · CYP2S1"
+     },
+     {
+      "role": "product",
+      "id": "URNSECGXFRDEDC-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "NABQI",
+      "symbol": null,
+      "source_name": "NABQI"
+     },
+     {
+      "role": "product",
+      "id": "XLYOFNOQVPJJNP-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "WATER",
+      "symbol": null,
+      "source_name": "H2O"
+     },
+     {
+      "role": "substrate",
+      "id": "MYMOFIZGZYHOMD-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "OXYGEN",
+      "symbol": null,
+      "source_name": "O2"
+     },
+     {
+      "role": "substrate",
+      "id": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "ACETAMINOPHEN",
+      "symbol": null,
+      "source_name": "paracetamol"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "10741631",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10741631/",
+      "from_db": "reactome"
      }
     ],
     "has_literature": true

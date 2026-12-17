@@ -93,7 +93,20 @@
 - 注意：>95% 的通路不在其他库中，覆盖面大但需要与 Reactome 做去重
 
 ### Reactome — 通路骨架，A 级
-- ContentService：`https://reactome.org/ContentService/`（**robots-disallowed，ETL 走官方下载页/FTP**）
+核实于 2026-12-17：许可页写明**数据与派生文件为 CC0**，图示为 CC BY 4.0，代码 Apache 2.0。
+
+- 接入：`https://reactome.org/download/current/biopax.zip`（BioPAX Level 3，165 MB，含 15 个物种）。
+  只解压其中的 `Homo_sapiens.owl`（压缩后 25 MB），原包随即删除，校验和留在 manifest 里。
+  另取三个小表：`ReactomePathways.txt`、`ReactomePathwaysRelation.txt`、`ReactionPMIDS.txt`
+- 版本号取自 `ContentService/data/database/version`（只返回一个数字，不是抓网页）。本次为 **98**
+- 人类部分实测：16,179 个反应、2,889 条通路、183,131 条交叉引用
+- ⚠️ **BioPAX 里混有 KEGG 的 COMPOUND 编号**（481 处）。按 R5 一律丢弃，不入库也不用作映射；
+  代码里只认 UniProt、ChEBI、GENE ONTOLOGY、Reactome、Pubmed 五种
+- ⚠️ BioPAX **没有**"计算推断"的标记字段，无法据此筛选；部分反应的策展备注写着依据其他物种的实验，
+  这段原文照录在反应的说明里
+- 小分子只有 ChEBI 编号，需经 UniChem `src1src7`（ChEMBL ↔ ChEBI，372 KB）再落到本库的 InChIKey
+- 酶常记成复合物或"蛋白集合"（EntitySet），按与 ChEMBL 蛋白家族相同的规则展开到成员
+- ContentService 的数据端点对自动抓取 robots-disallowed，ETL 只走上面的下载地址
 - 关键字段：`compartment`（亚细胞区室）、`literatureReference`（文献）—— 直接满足两项核心需求
 - 层级：TopLevelPathway → Pathway → Reaction → PhysicalEntity，天然适合做"全局灰底 + 局部高亮"的分层缩放
 - 许可：注释 CC0，代码 CC BY 4.0

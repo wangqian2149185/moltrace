@@ -11,6 +11,7 @@ import gzip
 import io
 import json
 import re
+import shutil
 import tarfile
 import time
 import zipfile
@@ -20,6 +21,7 @@ import httpx
 
 from etl.fetch.common import (
     TIMEOUT,
+    USER_AGENT,
     FetchError,
     discard,
     download,
@@ -38,7 +40,9 @@ ANATOMOGRAM_VERSION = "2.4.0"
 CHEMBL_BASE = (
     f"https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_{CHEMBL_RELEASE}"
 )
-UNICHEM_CHEMBL_PUBCHEM = "https://ftp.ebi.ac.uk/pub/databases/chembl/UniChem/data/wholeSourceMapping/src_id1/src1src22.txt.gz"
+UNICHEM_BASE = "https://ftp.ebi.ac.uk/pub/databases/chembl/UniChem/data/wholeSourceMapping/src_id1"
+UNICHEM_CHEMBL_PUBCHEM = f"{UNICHEM_BASE}/src1src22.txt.gz"
+UNICHEM_CHEMBL_CHEBI = f"{UNICHEM_BASE}/src1src7.txt.gz"  # Reactome 的小分子用 ChEBI
 PUBCHEM_SYNONYM = "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-Synonym-filtered.gz"
 
 # 原始包提取后即删除，之后再补表就得重新下载，所以连同 M2 会用到的小表一并保留
@@ -150,8 +154,11 @@ def fetch_chembl(d: Path, root: Path) -> dict:
 
 
 def fetch_unichem(d: Path, root: Path) -> dict:
-    info = download(UNICHEM_CHEMBL_PUBCHEM, d / "src1src22.txt.gz")
-    return write_manifest(d, info["last_modified"], [info])
+    infos = [
+        download(UNICHEM_CHEMBL_PUBCHEM, d / "src1src22.txt.gz"),
+        download(UNICHEM_CHEMBL_CHEBI, d / "src1src7.txt.gz"),
+    ]
+    return write_manifest(d, infos[0]["last_modified"], infos)
 
 
 def read_unichem_cids(path: Path) -> set[bytes]:
@@ -374,6 +381,47 @@ def fetch_pharmgkb(d: Path, root: Path) -> dict:
     return write_manifest(d, versions.pop(), infos)
 
 
+# Reactome。数据 CC0（许可页 2026-12-17 核实）。只用主库，绝不碰 FI Network（含授权 KEGG 注释）
+REACTOME_BASE = "https://reactome.org/download/current"
+REACTOME_TSVS = (
+    "ReactomePathways.txt",  # 通路 ID、名称、物种
+    "ReactomePathwaysRelation.txt",  # 通路层级
+    "ReactionPMIDS.txt",  # 反应 stId → PMID，用于与 BioPAX 的文献互校
+)
+REACTOME_SPECIES = "Homo_sapiens.owl"
+
+
+def fetch_reactome(d: Path, root: Path) -> dict:
+    """BioPAX Level 3 全量包里只留人类那一份，其余物种不解压。"""
+    infos = [download(f"{REACTOME_BASE}/{name}", d / name) for name in REACTOME_TSVS]
+    archive = d / "biopax.zip"
+    infos.append(download(f"{REACTOME_BASE}/biopax.zip", archive))
+    with zipfile.ZipFile(archive) as z:
+        names = [n for n in z.namelist() if Path(n).name == REACTOME_SPECIES]
+        if len(names) != 1:
+            raise FetchError(f"biopax.zip: expected one '{REACTOME_SPECIES}', found {names}")
+        raw, gz, _text = open_gz_out(d / "homo_sapiens.owl.gz")
+        try:
+            with z.open(names[0]) as src:
+                shutil.copyfileobj(src, gz, 1 << 20)
+        finally:
+            gz.close()
+            raw.close()
+    discard(archive)
+    return write_manifest(d, _reactome_release(), infos)
+
+
+def _reactome_release() -> str:
+    """版本号取自内容服务的 version 端点：它只返回一个数字，不是在抓网页。"""
+    r = httpx.get(
+        "https://reactome.org/ContentService/data/database/version",
+        timeout=TIMEOUT,
+        headers={"User-Agent": USER_AGENT},
+    )
+    r.raise_for_status()
+    return r.text.strip()
+
+
 FETCHERS = {
     "unichem": fetch_unichem,
     "pubchem": fetch_pubchem,
@@ -384,6 +432,7 @@ FETCHERS = {
     "chembl": fetch_chembl,
     "wikidata": fetch_wikidata,
     "pharmgkb": fetch_pharmgkb,
+    "reactome": fetch_reactome,
 }
 
 

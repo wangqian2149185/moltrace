@@ -79,7 +79,7 @@
 **验收**：任意已批准小分子药物输入后，L1+L3 可用，L2 至少显示靶点层
 
 ### M2 · 通路接入（4–8 周）
-- [ ] Reactome 全量导入（通路层级 + compartment + literatureReference）
+- [x] Reactome 导入（人类 BioPAX：区室、文献、通路层级），见 DECISIONS.md 2026-12-17
 - [ ] PathBank 导入（器官/细胞器注释，ShareAlike 独立层）（暂缓，见 M2_TASKS.md）
 - [x] PharmGKB PK/PD 通路导入（ShareAlike 独立分区，见 DECISIONS.md 2026-12-17）
 - [ ] 跨源去重与冲突标记

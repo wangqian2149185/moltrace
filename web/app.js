@@ -158,50 +158,63 @@ function renderFilters(){
 const W=900, LEFT=252, BOX=W-LEFT-14, COLS=4, NW=142, NH=44, GAP=10;
 /* 定位取 UniProt 列出的第一条直接证据；没有则如实归入另一带 */
 const mainLocation = n => n.locations.find(l => l.name && l.basis==='direct');
-/* 代谢泳道：按"底物 → 产物"分层，酶标在箭头上。转运的两端相同，画成节点上的回环 */
+/* 代谢泳道：底物 → 反应 → 产物。反应单独画一个小节点，
+   这样多底物多产物的一步不会被看成"每个底物各自变成每个产物"（来源库没这么说） */
 function metLane(top){
   const steps = slice.reactions.filter(r => r.parts.some(p => p.kind==='compound'));
-  const out = {pos:{}, arrows:[], loops:[], h:0, label:'', top};
+  const out = {pos:{}, rx:{}, arrows:[], h:0, label:'', top};
   if(!steps.length) return out;
-  const place = new Map([[slice.nodes[0].id, 0]]);
-  let grew = true;
-  while(grew){
-    grew = false;
+  const main = slice.nodes[0].id;
+  const subs = r => r.parts.filter(p => p.role==='substrate' && p.kind==='compound');
+  const prods = r => r.parts.filter(p => p.role==='product' && p.kind==='compound');
+  const layer = new Map([[main, 0]]);
+  for(let pass=0; pass<6; pass++){
     steps.forEach(r => {
-      const from = r.parts.filter(p => p.role==='substrate' && p.kind==='compound');
-      const to = r.parts.filter(p => p.role==='product' && p.kind==='compound');
-      from.forEach(a => to.forEach(b => {
-        if(a.id===b.id || !place.has(a.id) || place.has(b.id)) return;
-        place.set(b.id, place.get(a.id)+1); grew = true;
-      }));
+      const known = subs(r).filter(p => layer.has(p.id)).map(p => layer.get(p.id));
+      if(!known.length) return;
+      const at = Math.max(...known)+1;
+      if(layer.get('rx:'+r.id) !== at) layer.set('rx:'+r.id, at);
+      prods(r).forEach(p => { if(!layer.has(p.id) || layer.get(p.id) < at+1) layer.set(p.id, at+1); });
     });
   }
-  steps.forEach(r => r.parts.forEach(p => { if(p.kind==='compound' && !place.has(p.id)) place.set(p.id, 1); }));
+  steps.forEach(r => {
+    if(!layer.has('rx:'+r.id)) layer.set('rx:'+r.id, 1);
+    const at = layer.get('rx:'+r.id);
+    // 还没落位的：底物排在这一步左边，产物排在右边
+    subs(r).forEach(p => { if(!layer.has(p.id)) layer.set(p.id, at-0.5); });
+    prods(r).forEach(p => { if(!layer.has(p.id)) layer.set(p.id, at+1); });
+  });
   const cols = new Map();
-  [...place].sort((a,b) => a[1]-b[1] || a[0].localeCompare(b[0])).forEach(([id, col]) => {
+  [...layer].sort((a,b) => a[1]-b[1] || a[0].localeCompare(b[0])).forEach(([id, col]) => {
+    if(id===main) return;
     if(!cols.has(col)) cols.set(col, []);
     cols.get(col).push(id);
   });
-  const main = slice.nodes[0].id;   // 查询分子画在最左侧，不占泳道的列
-  cols.forEach((ids, col) => cols.set(col, ids.filter(id => id!==main)));
+  const ordered = [...cols.keys()].sort((a,b) => a-b);
   const rows = Math.max(1, ...[...cols.values()].map(c => c.length));
-  const MW = NW+36, CW = MW+74;
-  cols.forEach((ids, col) => ids.forEach((id, i) => {
-    out.pos[id] = {x:LEFT+16+Math.max(0,col-1)*CW, y:top+30+i*(NH+22)+(rows-ids.length)*(NH+22)/2, w:MW, h:NH};
-  }));
+  const MW = NW+24, RW = 116, GAPX = 56;
+  let x = LEFT+16;
+  ordered.forEach(col => {
+    const ids = cols.get(col), isRx = ids.every(i => i.startsWith('rx:'));
+    const w = isRx ? RW : MW, h = isRx ? 30 : NH;
+    ids.forEach((id, i) => {
+      const y = top+30+i*(NH+22)+(rows-ids.length)*(NH+22)/2;
+      const box = {x, y:y+(NH-h)/2, w, h};
+      if(id.startsWith('rx:')) out.rx[id.slice(3)] = box; else out.pos[id] = box;
+    });
+    x += w+GAPX;
+  });
   steps.forEach(r => {
-    const enz = r.parts.filter(p => p.role==='enzyme' || p.role==='transporter');
-    const from = r.parts.filter(p => p.role==='substrate' && p.kind==='compound');
-    const to = r.parts.filter(p => p.role==='product' && p.kind==='compound');
-    from.forEach(a => to.forEach(b => {
-      if(a.id===b.id) out.loops.push({r, id:a.id, enz});
-      else out.arrows.push({r, a:a.id, b:b.id, enz});
-    }));
+    const box = out.rx[r.id];
+    subs(r).forEach(p => out.arrows.push({r, from:p.id, to:'rx:'+r.id}));
+    prods(r).forEach(p => out.arrows.push({r, from:'rx:'+r.id, to:p.id}));
+    if(!subs(r).length && !prods(r).length && box) out.arrows.push({r, from:main, to:'rx:'+r.id});
   });
   const organs = [...new Set(steps.map(r => r.organ).filter(Boolean))];
   const cells = [...new Set(steps.map(r => r.cell_type).filter(c => c && c!=='null'))];
+  const cc = [...new Set(steps.flatMap(r => r.cc_term ? [r.cc_term] : []))];
   out.label = (organs.map(organZh).join('、') || '来源库未给出器官')
-    + (cells.length ? ` · ${cells.join('、')}` : '');
+    + (cells.length ? ` · ${cells.join('、')}` : '') + (cc.length ? ` · ${cc.join('、')}` : '');
   out.h = 30 + rows*(NH+22) + 8;
   return out;
 }
@@ -274,24 +287,30 @@ function renderCanvas(){
   const met = layout.met;
   if(met.h){
     const on = state.show.met && state.tier.A;
+    const boxOf = id => id.startsWith('rx:') ? met.rx[id.slice(3)] : (layout.pos[id] || null);
+    const enzName = p => p.symbol || p.en || p.id;
+    const enzLabel = r => {
+      const e = r.parts.filter(p => p.role==='enzyme' || p.role==='transporter');
+      if(!e.length) return '来源库未给出酶';
+      const names = [...new Set(e.map(enzName))];
+      return names.slice(0,2).join('、') + (names.length>2 ? ` 等 ${names.length} 个` : '');
+    };
     s += `<rect class="compartment sub ${on?'':'dim'}" x="${LEFT}" y="${met.top}" width="${BOX}" height="${met.h}" rx="10"/>`
       + `<text class="clabel" x="${LEFT+12}" y="${met.top+17}">代谢与转运 · ${esc(met.label)}</text>`;
-    const enzName = p => p.symbol || p.en || p.id;
-    const enzLabel = e => e.length ? (e.slice(0,3).map(enzName).join('、') + (e.length>3?` 等 ${e.length} 个`:'')) : '来源库未给出酶';
-    met.arrows.forEach((x,i) => {
-      const a2 = layout.pos[x.a], b2 = layout.pos[x.b];
+    met.arrows.forEach(x => {
+      const a2 = boxOf(x.from), b2 = boxOf(x.to);
       if(!a2 || !b2) return;
-      const x1 = a2.x+a2.w, y1 = a2.y+a2.h/2, y2 = b2.y+b2.h/2;
-      const mx = Math.max((x1+b2.x)/2, LEFT+16);   // 标签不要落到泳道外面
-      s += `<path class="edge ${on?'':'dim'}" data-rx="${esc(x.r.id)}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${b2.x-4} ${y2}" stroke="${CLS.met.c}" stroke-width="2" marker-end="url(#ar-met)" stroke-opacity=".85"/>`
-        + `<text class="elabel ${on?'':'dim'}" x="${mx}" y="${(y1+y2)/2-6}" text-anchor="middle">${esc(enzLabel(x.enz))} · ${x.r.tier}</text>`;
+      const x1 = a2.x+a2.w, y1 = a2.y+a2.h/2, y2 = b2.y+b2.h/2, mx = Math.max((x1+b2.x)/2, LEFT+16);
+      s += `<path class="edge ${on?'':'dim'}" data-rx="${esc(x.r.id)}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${b2.x-4} ${y2}" stroke="${CLS[x.r.cls].c}" stroke-width="2" marker-end="url(#ar-${x.r.cls})" stroke-opacity=".85"/>`;
     });
-    met.loops.forEach(x => {
-      const p = layout.pos[x.id];
-      if(!p) return;
-      const cx = p.x+p.w/2;
-      s += `<path class="edge ${on?'':'dim'}" data-rx="${esc(x.r.id)}" d="M ${cx-18} ${p.y} C ${cx-26} ${p.y-24}, ${cx+26} ${p.y-24}, ${cx+18} ${p.y}" stroke="${CLS.met.c}" stroke-width="2" marker-end="url(#ar-met)" stroke-opacity=".85"/>`
-        + `<text class="elabel ${on?'':'dim'}" x="${cx}" y="${p.y-26}" text-anchor="middle">${esc(KIND_ZH.transport)}：${esc(enzLabel(x.enz))}</text>`;
+    Object.entries(met.rx).forEach(([id, b]) => {
+      const r = slice.reactions.find(x => x.id===id);
+      const cap = Math.floor((b.w-14)/6.2);
+      s += `<g class="node rxnode ${on?'':'dim'}" data-rxid="${esc(id)}">`
+        + `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="6" fill="#fff" stroke="${CLS[r.cls].c}" stroke-dasharray="4 3"/>`
+        + `<text class="nsub" x="${b.x+b.w/2}" y="${b.y+12}" text-anchor="middle" fill="${CLS[r.cls].c}">${esc(KIND_ZH[r.kind]||r.kind)} · ${r.tier}</text>`
+        + `<text class="nsub" x="${b.x+b.w/2}" y="${b.y+24}" text-anchor="middle">${esc(cut(enzLabel(r), cap))}</text>`
+        + `<title>${esc(r.description || r.pathway.name || '')}</title></g>`;
     });
   }
   layout.bands.forEach(b => { s += `<rect class="compartment sub" x="${LEFT}" y="${b.y}" width="${BOX}" height="${b.h}" rx="10"/><text class="clabel" x="${LEFT+12}" y="${b.y+17}">${esc(b.label)}</text>`; });
@@ -340,6 +359,7 @@ function renderCanvas(){
   bind('.edge[data-eid]', 'eid', id => showEdge(slice.edges.find(e => e.id===id)));
   bind('.edge[data-group]', 'group', i => showGroup(layout.groups[i].g));
   bind('.edge[data-rx]', 'rx', id => showReaction(slice.reactions.find(r => r.id===id)));
+  bind('.rxnode', 'rxid', id => showReaction(slice.reactions.find(r => r.id===id)));
   bind('.group', 'gi', i => showGroup(layout.groups[i].g));
 }
 

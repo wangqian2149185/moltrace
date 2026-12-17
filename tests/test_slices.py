@@ -11,6 +11,7 @@ from etl.normalize.mechanisms import REF_KINDS, load_mechanisms
 from etl.normalize.pathways import load_pathways
 from etl.normalize.protein_organs import load_protein_organs
 from etl.normalize.proteins import load_proteins
+from etl.normalize.reactome import load_reactome
 from precompute.slices import write_slices
 
 DSN = os.environ.get("MOLTRACE_TEST_DSN")
@@ -35,6 +36,7 @@ def conn():
             load_protein_organs,
             load_mechanisms,
             load_pathways,
+            load_reactome,
         ):
             load(c, SID, RAW)
         yield c
