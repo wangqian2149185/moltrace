@@ -58554,3 +58554,222 @@ relationship: dc-contributor https://orcid.org/0000-0001-6677-8489
 relationship: overlaps UBERON:0000949 ! endocrine system
 relationship: overlaps UBERON:0001016 ! nervous system
 property_value: dcterms-date "2023-08-29T10:49:45Z" xsd:dateTime
+
+[Term]
+id: UBERON:0000451
+name: prefrontal cortex
+def: "The anterior part of the frontal lobes of the brain, lying in front of the motor and premotor areas.nnThis brain region has been implicated in planning complex cognitive behaviors, personality expression, decision making and moderating correct social behavior. The basic activity of this brain region is considered to be orchestration of thoughts and actions in accordance with internal goals.nnThe most typical psychological term for functions carried out by the pre-frontal cortex area is executive function. Executive function relates to abilities to differentiate among conflicting thoughts, determine good and bad, better and best, same and different, future consequences of current activities, working toward a defined goal, prediction of outcomes, expectation based on actions, and social 'control' (the ability to suppress urges that, if not suppressed, could lead to socially-unacceptable outcomes).nnMany authors have indicated an integral link between a person's personality and the functions of the prefrontal cortex. - definition adapted from Wikipedia." [NLXANAT:090801]
+subset: efo_slim
+subset: human_subset
+subset: mouse_subset
+synonym: "frontal association cortex" RELATED PENDING_REVIEW [MA:0000906]
+synonym: "prefrontal association complex" RELATED [BTO:0002807]
+synonym: "prefrontal association cortex" EXACT [FMA:224850]
+xref: BAMS:FrA
+xref: BTO:0002807
+xref: DHBA:10172
+xref: EFO:0001384
+xref: EMAPA:35356
+xref: FMA:224850
+xref: GAID:676
+xref: MA:0000906
+xref: MESH:D017397
+xref: neuronames:1072
+xref: NLXANAT:090801
+xref: Wikipedia:Prefrontal_cortex
+is_a: UBERON:0002616 ! regional part of brain
+relationship: part_of UBERON:0000956 ! cerebral cortex
+relationship: part_of UBERON:0001870 ! frontal cortex
+property_value: depiction "http://upload.wikimedia.org/wikipedia/commons/5/59/Gray726-Brodman-prefrontal.svg" xsd:anyURI
+property_value: editor_note "TODO - check MA" xsd:string
+
+[Term]
+id: UBERON:0001870
+name: frontal cortex
+def: "Anterior portion of the neocortex, lying anterior to the central sulcus in humans. It is bounded by the parietal cortex posteriorly and the temporal cortex laterally[NIFSTD,modified]." [NLXANAT:20090601]
+subset: efo_slim
+subset: human_reference_atlas
+subset: human_subset
+subset: mouse_subset
+subset: pheno_slim
+subset: uberon_slim
+synonym: "cortex of frontal lobe" EXACT [FMA:242199]
+synonym: "frontal lobe cortex" EXACT [FMA:242199]
+synonym: "frontal neocortex" RELATED [DHBA:10161]
+synonym: "gray matter of frontal lobe" EXACT [FMA:242199]
+synonym: "grey matter of frontal lobe" EXACT []
+xref: BTO:0000484
+xref: DHBA:10161
+xref: DMBA:16002
+xref: EMAPA:35357
+xref: FMA:242199
+xref: GAID:674
+xref: MA:0000905
+xref: MESH:D005625 {sssom:mapping_justification="https://w3id.org/semapv/vocab/LexicalMatching"}
+xref: NLXANAT:20090601
+xref: Wikipedia:Frontal_lobe
+is_a: UBERON:0016529 ! cortex of cerebral lobe
+intersection_of: UBERON:0016529 ! cortex of cerebral lobe
+intersection_of: part_of UBERON:0016525 ! frontal lobe
+relationship: part_of UBERON:0016525 ! frontal lobe
+property_value: depiction "http://upload.wikimedia.org/wikipedia/commons/b/b4/Gray729.png" xsd:anyURI
+property_value: external_definition "Anterior portion of the frontal cortex, lying anterior to the central sulcus. It is bounded by the parietal cortex posteriorly and the temporal cortex laterally." xsd:string {source="NLXANAT:20090601"}
+
+[Term]
+id: UBERON:0001950
+name: neocortex
+def: "An area of cerebral cortex defined on the basis of cytoarchitecture that have six layers. Starting from the cortical surface the layers are: molecular layer (I), external granular layer (II), external pyramidal layer (III), internal granular layer (IV), internal pyramidal layer (V), and multiform layer (VI). Neocortex is most prominent in the frontal lobe, the parietal lobe, the temporal lobe and the occipital lobe, less so in the cingulate gyrus, the parahippocampal gyrus and the insula. It is composed of two subdivisions: true isocortex and proisocortex (Carpenter-83)(NN)." [BIRNLEX:2547, OldNeuroNames:754]
+subset: human_subset
+subset: mouse_subset
+subset: pheno_slim
+subset: uberon_slim
+synonym: "cerebral neocortex" EXACT []
+synonym: "homogenetic cortex" EXACT DEPRECATED [ISBN:0471888893]
+synonym: "homotypical cortex" EXACT [BIRNLEX:2547]
+synonym: "iso-cortex" RELATED [BAMS:iso-cortex]
+synonym: "isocortex" NARROW [BRAINSPAN:BRAINSPAN]
+synonym: "isocortex (sensu lato)" EXACT [FMA:62429]
+synonym: "neocortex (isocortex)" EXACT [DHBA:10160]
+synonym: "neopallial cortex" EXACT []
+synonym: "neopallium" EXACT []
+synonym: "nonolfactory cortex" RELATED [BTO:0000920]
+synonym: "nucleus hypoglossalis" RELATED OMO:0003011 [NeuroNames:757]
+xref: BAMS:ISO
+xref: BAMS:Iso-cortex
+xref: BAMS:NCX
+xref: BIRNLEX:2547
+xref: BTO:0000920
+xref: DHBA:10160
+xref: EHDAA2:0004662
+xref: EMAPA:32842
+xref: EMAPA:35589
+xref: FMA:62429
+xref: GAID:677
+xref: MA:0002754
+xref: MBA:315
+xref: MESH:D019579
+xref: neuronames:757 {source="BIRNLEX:2547"}
+xref: PBA:294021746
+xref: UMLS:C0175173 {source="BIRNLEX:2547"}
+xref: Wikipedia:Neocortex
+is_a: UBERON:0002616 ! regional part of brain
+relationship: contributes_to_morphology_of UBERON:0000956 ! cerebral cortex
+relationship: in_taxon NCBITaxon:7742 {source="Wikipedia"} ! Vertebrata <vertebrates>
+relationship: mutually_spatially_disjoint_with UBERON:0002264 {source="ABA"} ! olfactory bulb
+relationship: part_of UBERON:0000956 ! cerebral cortex
+property_value: depiction "http://upload.wikimedia.org/wikipedia/commons/7/77/Neocortex.jpg" xsd:anyURI
+property_value: homology_notes "The 6-layer neocortex is well conserved in all extant mammals, but not present in birds or reptils" xsd:string {source="PMID:23027930"}
+
+[Term]
+id: UBERON:0001969
+name: blood plasma
+def: "The liquid component of blood, in which erythrocytes are suspended." [http://orcid.org/0000-0002-6601-2165]
+subset: efo_slim
+subset: human_subset
+subset: mouse_subset
+subset: pheno_slim
+subset: uberon_slim
+synonym: "blood plasm" EXACT []
+synonym: "plasma" BROAD [MA:0002501]
+synonym: "portion of blood plasma" EXACT []
+synonym: "portion of plasma" BROAD [FMA:62970]
+xref: BTO:0000131
+xref: CALOHA:TS-0800
+xref: EFO:0001905
+xref: EMAPA:35690
+xref: FMA:62970
+xref: GAID:1178
+xref: MA:0002501
+xref: MAT:0000052
+xref: MESH:D010949
+xref: MIAA:0000052
+xref: NCIT:C13356
+xref: UMLS:C0032105 {source="ncithesaurus:Plasma"}
+xref: Wikipedia:Blood_plasma
+is_a: UBERON:0000179 ! haemolymphatic fluid
+intersection_of: UBERON:0000463 ! organism substance
+intersection_of: has_part GO:0005577 ! fibrinogen complex
+intersection_of: has_quality PATO:0001548 ! quality of a liquid
+intersection_of: part_of UBERON:0000178 ! blood
+intersection_of: surrounds CL:0000232 ! erythrocyte
+relationship: has_part GO:0005577 ! fibrinogen complex
+relationship: has_quality PATO:0001548 ! quality of a liquid
+relationship: part_of UBERON:0000178 ! blood
+relationship: surrounds CL:0000232 ! erythrocyte
+
+[Term]
+id: UBERON:0001977
+name: blood serum
+def: "The portion of blood plasma that excludes clotting factors." [http://orcid.org/0000-0002-6601-2165, Wikipedia:Serum_(blood)]
+subset: human_subset
+subset: mouse_subset
+subset: pheno_slim
+subset: uberon_slim
+synonym: "serum" EXACT []
+xref: BTO:0000133
+xref: BTO:0001239
+xref: CALOHA:TS-0923
+xref: EHDAA2:0004728
+xref: EMAPA:35770
+xref: FMA:63083
+xref: MA:0002502
+xref: MESH:D044967 {sssom:mapping_justification="https://w3id.org/semapv/vocab/ManualMappingCuration", pav:authoredBy="https://orcid.org/0000-0001-9439-5346"}
+xref: NCIT:C13325
+xref: UMLS:C0229671 {source="ncithesaurus:Serum"}
+xref: Wikipedia:Serum_(blood)
+is_a: UBERON:0000179 ! haemolymphatic fluid
+relationship: has_quality PATO:0001548 ! quality of a liquid
+relationship: part_of UBERON:0001969 ! blood plasma
+
+[Term]
+id: UBERON:0016525
+name: frontal lobe
+def: "Frontal lobe is the anterior-most of five lobes of the cerebral hemisphere. It is bounded by the central sulcus on its posterior border and by the longitudinal cerebral fissure on its medial border." [FMA:61824]
+subset: efo_slim
+subset: human_reference_atlas
+subset: human_subset
+subset: mouse_subset
+synonym: "frontal cortex" NARROW [FMA:61824]
+synonym: "frontal region" BROAD [FMA:61824]
+synonym: "lobi frontales" EXACT OMO:0003011 [NeuroNames:56]
+synonym: "lobus frontalis" EXACT OMO:0003011 [Wikipedia:Frontal_lobe]
+synonym: "regio frontalis" BROAD OMO:0003011 [FMA:61824, FMA:TA]
+xref: BAMS:Frontal_lobe
+xref: BIRNLEX:928
+xref: BM:Tel-Cx-FR
+xref: CALOHA:TS-0389
+xref: DHBA:12113
+xref: EFO:0000913
+xref: EV:0100167
+xref: FMA:61824
+xref: HBA:4009
+xref: MAT:0000505
+xref: MESH:D005625
+xref: NCIT:C12352
+xref: neuronames:56 {source="BIRNLEX:928"}
+xref: SCTID:180920004
+xref: UMLS:C0016733 {source="BIRNLEX:928", source="ncithesaurus:Frontal_Lobe"}
+xref: UMLS:C1268977 {source="BIRNLEX:928"}
+is_a: UBERON:0016526 {source="FMA"} ! lobe of cerebral hemisphere
+relationship: adjacent_to UBERON:0001871 ! temporal lobe
+relationship: adjacent_to UBERON:0001872 ! parietal lobe
+relationship: contributes_to_morphology_of UBERON:0001893 ! telencephalon
+property_value: editor_note "Many species don't have lobes but they do have frontal cortex. Lobe isn't a really well defined term though" xsd:string {source="MM"}
+
+[Term]
+id: UBERON:0016529
+name: cortex of cerebral lobe
+def: "Grey matter neocortex region of a lobe of the cerebral hemisphere." [http://orcid.org/0000-0002-6601-2165]
+subset: human_subset
+subset: mouse_subset
+synonym: "cortex of cerebral hemisphere lobe" EXACT [FMA:242197]
+synonym: "cortex of lobe of cerebral hemisphere" EXACT [FMA:242197]
+synonym: "gray matter of lobe of cerebral hemisphere" RELATED [FMA:242197]
+synonym: "neocortical part of cerebral hemisphere" RELATED []
+xref: FMA:242197
+is_a: UBERON:0005401 ! cerebral hemisphere gray matter
+intersection_of: UBERON:0005401 ! cerebral hemisphere gray matter
+intersection_of: part_of UBERON:0001950 ! neocortex
+intersection_of: part_of UBERON:0016526 ! lobe of cerebral hemisphere
+relationship: part_of UBERON:0001950 ! neocortex
+relationship: part_of UBERON:0016526 ! lobe of cerebral hemisphere

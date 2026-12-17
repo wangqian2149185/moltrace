@@ -324,3 +324,14 @@
 - KER 自身的 `weight-of-evidence` 2,088/2,381 是空的，有值的也是自由 HTML 正文（「Overall weight of evidence: Moderate」之类），不是可取值字段。原样存进 `note`，不解析、不折算成 A/B/C/D。
 **证据呈现**（项目负责人 2026-12-17 同意）：AOP-Wiki 八成条目抽不出 PMID/DOI，按 R3 以「数据库策展记录 ID」入库并直链原页，能抽到文献的额外附上；界面上「文献支持」与「策展记录」分开显示，不让人以为每条级联背后都有论文。
 **影响**：`db/migrations/0008_tox_cascade.sql`、`db/schema.sql`、`tests/test_schema_guards.py`。
+
+## 2026-12-17 · AOP-Wiki 的四条取舍
+**决策**（M3 · P3/P4，代码在 `etl/normalize/aopwiki.py`）：
+
+1. **成员以 KER 两端为准**。来源库每条 AOP 自己的 `key-events` 列表并不完整：599 条里有 108 条的 KER 指向了没列进成员的事件，共 172 处。AOP 260 漏掉的正是它标题里写着的「蛋白加合物形成」。KER 是这条 AOP 自己列出来的，它的上下游就是这条级联的事件，按成员收进来。这是读来源，不是推断。
+2. **物种只认本体编号**。NCBI 9606 与来源库受控毒理物种表的 WCS_9606 算数；只有维基用户自由文本写着「human, mouse, rat」之类的不算，单独记 `species_free_text_only`（15 条）。跨物种外推是 R1 禁止的预测。
+3. **器官存两列**。`organ_uberon` 是来源库原样给的编号，`display_organ` 是沿 UBERON/CL 本体向上得到的解剖图器官。来源库给的粒度常比解剖图细（前额皮质、血浆、呼吸道），347 个带器官的事件里只有 122 个本身就是解剖图上的器官。两列分开，免得把上溯结果写回去冒充来源库给的值。
+4. **事件涉及的蛋白只收能直接对接的**。`biological-object` 的 497 条里 176 条来自 PRO，其中只有 23 条形如 `PR:<UniProt 登录号>` 可直接对接，另外 153 条是 PRO 内部编号，要靠 PRO 本体才能映射，而本快照没有收这个源。对不上的记 `object_not_in_snapshot`，不按名称猜。
+
+**入库口径**：许可允许 + 有人类本体编号 + 至少一个应激源的化学物在本快照里，三条全中才入库。599 条里入库 93 条、丢弃 506 条，每条丢弃只记一个决定性原因，代码里以断言写死「入库 + 丢弃 = 来源总数」。
+**影响**：`etl/normalize/aopwiki.py`、`etl/normalize/organs.py`（新增 `organ_above`）、`db/migrations/0009_tox_display_organ.sql`、`etl/run_snapshot.py`、`tests/test_aopwiki.py`。

@@ -60,3 +60,26 @@ def organ_of_cell_type(raw: Path, cell_type: str) -> tuple[str | None, str | Non
             return term, start, first
         queue += list(parents.get(term, ()))
     return None, start, first
+
+
+def organ_above(raw: Path, term_id: str) -> str | None:
+    """从一个 CL 或 UBERON 编号沿本体向上找到展示用的器官，找不到返回 None。
+
+    与 organ_of_cell_type 的区别只在入口：那边从名称查编号，这边来源库已经给了编号。
+    方向同样只向上，绝不向下（DECISIONS.md 2026-12-17）。
+    """
+    if not term_id:
+        return None
+    _by_name, parents = _ontology(raw / "uberon" / "uberon.obo")
+    if term_id not in parents:
+        return None
+    organs, seen, queue = _organs(), set(), [term_id]
+    while queue and len(seen) < MAX_STEPS:
+        term = queue.pop(0)
+        if term in seen:
+            continue
+        seen.add(term)
+        if term in organs:
+            return term
+        queue += list(parents.get(term, ()))
+    return None

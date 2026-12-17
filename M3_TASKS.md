@@ -45,20 +45,26 @@
 
 ## P3 · 标识符与物种映射
 
-- [ ] stressor 的化学物一律按自带 InChIKey 映射，不按名称匹配（来源中存在 stressor 名下混入不相关化学物的情况）
-- [ ] KE 的 organ-term 映射到 UBERON，cell-term 映射到 CL 再按既有规则上溯器官，biological-object 映射到人类 UniProt
-- [ ] 物种：只收明确适用于人类的 AOP；其余按「非人类来源」记入缺口表，不展示、不跨物种外推（R1）
-- [ ] 映射不到的条目不作图，记入缺口表并写明原因
+- [x] stressor 的化学物一律按自带 InChIKey 映射，不按名称匹配
+- [x] KE 的 organ-term 保留来源库原样，另存沿本体上溯得到的展示器官（`display_organ`，见迁移 0009）；
+      cell-term 用 CL 编号上溯。biological-object 只有 `PR:<UniProt 登录号>` 那 23 条能直接对接，
+      其余 153 条是 PRO 内部编号，要靠 PRO 本体（本快照没收这个源），记入 `object_not_in_snapshot`
+- [x] 物种：只认指向人的本体编号（NCBI 9606 / WCS_9606）。只有自由文本写着 human 的单独记
+      `species_free_text_only`，不当作人类适用（15 条）
+- [x] 映射不到的条目不作图，记入缺口表并写明原因
 
-**验收**：每个丢弃的条目都有原因，入图与缺口两者之和等于来源总数。
+**验收**（已通过）：599 条 AOP 逐条有去向，入库 93 + 丢弃 506 = 599，代码里以断言写死。
 
 ## P4 · 导入 AOP-Wiki
 
-- [ ] 只导入许可为 BY-SA 或 Open for adoption 的 AOP；All rights reserved 一律不导入，并记录条数
-- [ ] 分子 → MIE 这条入口边单独标注，只在化学物 InChIKey 精确命中时建立
-- [ ] 级联内部的 KE → KE 边按策展记录给 A 级；来源没有写明的器官不补
+- [x] 只导入许可为 BY-SA 或 Open for adoption 的 AOP；All rights reserved 的 30 条不导入并记录
+- [x] 分子 → AOP 的入口单列一张 `tox_aop_stressor`，只在 InChIKey 精确命中时建立，
+      并在注释里写明它表示「来源库把该化学物列为此 AOP 的潜在应激源」，不是「该分子导致该结局」
+- [x] 级联内部的 KE → KE 边按策展记录给 A 级；来源没有写明的器官不补
 
-**验收**：至少一个黄金集分子有完整的 MIE → KE → AO 级联，并与原始 XML 逐条一致；同一快照重跑结果一致。
+**验收**（已通过）：对乙酰氨基酚的 AOP 260（CYP2E1 活化 → 蛋白加合物 → 神经退行）7 个事件、
+8 条关系与原始 XML 逐条一致；同一快照重跑，8 张表 9,046 行输出逐行一致。
+入库：93 条 AOP、389 个事件、449 条关系、541 条归属、253 条应激源、5,680 条证据、815 条缺口。
 
 ## P5 · 前端毒理泳道
 
