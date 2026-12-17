@@ -32,6 +32,7 @@ The documents below are in Chinese.
 | `DATA_SOURCES.md` | Data sources, license terms, access methods and known pitfalls |
 | `ARCHITECTURE.md` | Architecture, the three rendering layers, milestones and open questions |
 | `M1_TASKS.md` | Step-by-step M1 tasks with acceptance criteria |
+| `M2_TASKS.md` | Step-by-step M2 tasks: pathway integration |
 | `DECISIONS.md` | Decision log. Changes to sources, identifiers or evidence tiers must be recorded here |
 | `docs/COVERAGE.md` | Coverage report for the current snapshot |
 | `db/schema.sql` | Schema of the normalized graph |

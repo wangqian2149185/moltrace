@@ -27,6 +27,7 @@
 | `DATA_SOURCES.md` | 数据源清单、许可条款、接入方式与已知陷阱 |
 | `ARCHITECTURE.md` | 架构、三层渲染、里程碑、开放问题 |
 | `M1_TASKS.md` | M1 阶段 step-by-step 任务清单与验收标准 |
+| `M2_TASKS.md` | M2 阶段任务清单：通路接入 |
 | `DECISIONS.md` | 决策日志。涉及数据源、ID 规范、证据分级的改动必须记录 |
 | `docs/COVERAGE.md` | 当前快照的覆盖率报告 |
 | `db/schema.sql` | 规范化图 schema |

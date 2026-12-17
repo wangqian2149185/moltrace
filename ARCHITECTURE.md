@@ -80,7 +80,7 @@
 
 ### M2 · 通路接入（4–8 周）
 - [ ] Reactome 全量导入（通路层级 + compartment + literatureReference）
-- [ ] PathBank 导入（器官/细胞器注释，ShareAlike 独立层）
+- [ ] PathBank 导入（器官/细胞器注释，ShareAlike 独立层）（暂缓，见 M2_TASKS.md）
 - [ ] PharmGKB PK/PD 通路导入（ShareAlike 独立层）
 - [ ] 跨源去重与冲突标记
 - [ ] 全局灰底分层缩放
