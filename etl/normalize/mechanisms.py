@@ -194,7 +194,7 @@ def _write(conn, snapshot_id, compounds, edges, gaps, stats) -> None:
                 """INSERT INTO edge (snapshot_id, source_entity, target_entity, interaction,
                                      class, tier)
                    VALUES (%s, %s, %s, %s, 'pharmacodynamics', 'A')
-                   ON CONFLICT (snapshot_id, source_entity, target_entity, interaction)
+                   ON CONFLICT (snapshot_id, source_entity, target_entity, interaction, class)
                    DO UPDATE SET tier = 'A' RETURNING id""",
                 (snapshot_id, ids["compound", key], ids["protein", accession], action),
             ).fetchone()[0]
