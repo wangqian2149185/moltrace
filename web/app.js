@@ -26,7 +26,7 @@ const GAP_ZH = {
 const REF_ZH = {pmid:'PubMed', pmcid:'PMC', doi:'DOI', patent:'专利', regulatory:'监管文件', db_record:'数据库记录'};
 const OUTLINE = 'human_male_outline';
 
-let ORGANS = null, SNAPSHOT = '', slice = null, query = null, layout = null, request = 0;
+let ORGANS = null, TOPS = [], SNAPSHOT = '', slice = null, query = null, layout = null, request = 0;
 let state = {organ:null, show:{met:true,pd:true,tox:true}, tier:{A:true,B:true,C:true}, pinned:null};
 
 const $ = id => document.getElementById(id);
@@ -427,9 +427,14 @@ function showReaction(x){
     + refsHtml(x)
     + ['substrate','product','enzyme','transporter'].map(role => by(role).length ? sec(ROLE_ZH[role], by(role).map(part).join('')) : '').join('')
     + sec('器官', organ)
-    + sec('来源', `<div class="ref">${esc(x.pathway.name)}<div class="src">${esc(x.source_db)} 通路 ${link('https://www.clinpgx.org/pathway/'+x.pathway.id, x.pathway.id)} · 记录 ${esc(x.source_record_id)}</div></div>`)
+    + sec('来源', `<div class="ref">${esc(x.pathway.name)}
+        ${x.pathway.path.length ? `<div class="path">${x.pathway.path.map(esc).join(' › ')}</div>` : ''}
+        <div class="src">${esc(x.source_db)} 通路 ${link(pathwayUrl(x), x.pathway.id)} · 记录 ${esc(x.source_record_id)}</div></div>`)
     + `<div class="src">${esc(x.source_db)} 派生数据，${esc(slice.licenses[x.source_db]?.license||'')}${x.no_sale?'，且不得出售':''}</div>`;
 }
+const pathwayUrl = x => x.source_db==='reactome'
+  ? 'https://reactome.org/content/detail/'+x.pathway.id
+  : 'https://www.clinpgx.org/pathway/'+x.pathway.id;
 function showGroup(g){
   const sources = [...g.targets.values()];
   $('detail').innerHTML = `<div class="d-kind">靶点组</div><div class="d-name">${sources.map(s=>esc(s.target_name)).join('；')}</div>`
@@ -477,6 +482,11 @@ function showMolecule(){
     + sec('代谢与转运', slice.reactions.length
         ? `${slice.reactions.length} 步反应，来自 ${[...new Set(slice.reactions.map(r=>r.pathway.name))].length} 条策展通路`
         : '<div class="nodata"><b>无记录</b><br>已接入的通路库中没有这个分子的代谢或转运记录。</div>')
+    + (TOPS.length ? sec('通路归属（来源库的分类）',
+        `<div class="tops">${TOPS.map(t => `<span class="top ${slice.top_pathways.includes(t.name)?'hit':''}" title="${esc(t.name)}：本快照有 ${t.reactions} 步反应">${esc(t.name)}</span>`).join('')}</div>`
+        + `<div class="src">点亮的是这个分子出现过的顶层通路，共 ${slice.top_pathways.length} 个。
+            灰色表示本快照在那条通路里有反应，但没有这个分子。
+            本快照只收了有小分子参与的反应，所以这里不是 Reactome 的全部通路。</div>`) : '')
     + sec('已知缺口', (missing.length ? `<div class="nodata"><b>${missing.map(g=>CLASS_ZH[g.class]).join('、')}：尚未接入</b><br>相应数据源不在本快照中，不代表没有记录。</div>` : '')
         + (slice.no_record||[]).map(k => `<div class="nodata"><b>${esc(CLS[k].zh)}：无记录</b><br>已接入的来源里没有这个分子的记录。</div>`).join('')
         + own.map(gapHtml).join(''));
@@ -489,8 +499,11 @@ $('q').addEventListener('keydown', e => { if(e.key==='Enter' && !e.isComposing) 
 (async () => {
   // 离线版把数据放在同目录的 data.json 里；线上版走本地服务
   if(window.STATIC_URL) window.STATIC_DATA = await (await fetch(window.STATIC_URL)).json();
-  const [o, meta] = await Promise.all([getJson('assets/organs.json'), getJson('/api/meta')]);
-  ORGANS = o; SNAPSHOT = meta.snapshot_version;
+  const [o, meta, tops] = await Promise.all([
+    getJson('assets/organs.json'), getJson('/api/meta'),
+    getJson('assets/pathways.json').catch(() => []),
+  ]);
+  ORGANS = o; TOPS = tops; SNAPSHOT = meta.snapshot_version;
   $('snapshot').textContent = SNAPSHOT;
   lookup($('q').value);
 })().catch(() => { $('canvas').innerHTML = '<div class="msg"><h2>页面资源载入失败</h2><p>请用 ./dev.sh 启动本地服务后再打开，不要直接双击文件。</p></div>'; });

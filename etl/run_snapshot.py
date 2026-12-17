@@ -34,6 +34,7 @@ from etl.normalize.proteins import load_proteins  # noqa: E402
 from etl.normalize.reactome import load_reactome  # noqa: E402
 from precompute.golden import compare  # noqa: E402
 from precompute.organs import write_organs  # noqa: E402
+from precompute.pathways import write_pathways  # noqa: E402
 from precompute.slices import write_slices  # noqa: E402
 
 # M1 需要的源（见 M1_TASKS.md T1）。新增源前必须更新 DATA_SOURCES.md 并记入 DECISIONS.md。
@@ -103,6 +104,7 @@ def stage_precompute(ctx: RunContext) -> None:
         # 多条查询须看到同一时刻的数据
         conn.isolation_level = psycopg.IsolationLevel.REPEATABLE_READ
         conn.read_only = True
+        ctx.log.append(f"precompute: {write_pathways(conn, ctx.snapshot_id)} top-level pathways")
         count = write_slices(conn, ctx.snapshot_id, ctx.slices_dir)
         ctx.golden_changes = compare(conn, ctx.snapshot_id, ctx.slices_dir.parent)
     ctx.log.append(f"precompute: {count} slices")

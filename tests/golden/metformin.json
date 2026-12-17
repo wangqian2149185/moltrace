@@ -80,6 +80,7 @@
     ]
    }
   ],
+  "top_pathways": [],
   "nodes": [
    {
     "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
@@ -6080,7 +6081,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA165948259",
-     "name": "Metformin Pathway Pharmacokinetics"
+     "name": "Metformin Pathway Pharmacokinetics",
+     "path": []
     },
     "organ": null,
     "organ_basis": null,
@@ -6162,7 +6164,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA165948259",
-     "name": "Metformin Pathway Pharmacokinetics"
+     "name": "Metformin Pathway Pharmacokinetics",
+     "path": []
     },
     "organ": "UBERON:0002107",
     "organ_basis": "cell_type_ontology",
@@ -6224,7 +6227,8 @@
     "cls": "pd",
     "pathway": {
      "id": "PA165948566",
-     "name": "Metformin Pathway Pharmacodynamics"
+     "name": "Metformin Pathway Pharmacodynamics",
+     "path": []
     },
     "organ": "UBERON:0002107",
     "organ_basis": "cell_type_ontology",
@@ -6284,7 +6288,8 @@
     "cls": "pd",
     "pathway": {
      "id": "PA165948566",
-     "name": "Metformin Pathway Pharmacodynamics"
+     "name": "Metformin Pathway Pharmacodynamics",
+     "path": []
     },
     "organ": null,
     "organ_basis": null,

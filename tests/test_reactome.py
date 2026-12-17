@@ -87,3 +87,17 @@ def test_compartment_only_when_all_participants_share_one(built):
     reactions, _, _ = built
     for r in reactions:
         assert len(r["cc_go"]) <= 1
+
+
+def test_pathway_path_is_the_sources_own_hierarchy(built):
+    from etl.normalize.reactome import parse, pathway_of, pathway_path
+
+    reactions, _, _ = built
+    step = next(r for r in reactions if r["source_record_id"] == "R-HSA-76397")
+    assert step["pathway_path"][0] == "Metabolism"
+    assert step["pathway_path"][-1] == "CYP2E1 reactions"
+    assert len(step["pathway_path"]) == len(set(step["pathway_path"]))
+    data = parse(RAW / "reactome" / "homo_sapiens.owl.gz")
+    parents = pathway_of(data)
+    for rid in data["reaction"]:
+        assert len(pathway_path(data, parents, rid)) <= 13

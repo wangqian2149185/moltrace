@@ -139,7 +139,7 @@ def _load(conn, sid: str) -> dict:
             r["id"]: r
             for r in cur.execute(
                 """SELECT r.id, r.source_db, r.source_record_id, r.pathway_id, r.pathway_name,
-                          r.kind, r.class::text AS class, r.organ_uberon AS organ,
+                          r.kind, r.class::text AS class, r.organ_uberon AS organ, r.pathway_path,
                           r.organ_basis, r.cell_type_cl, r.cell_type_raw, r.tier::text AS tier,
                           r.share_alike, r.no_sale, r.description
                    FROM reaction r WHERE r.snapshot_id = %s
@@ -207,7 +207,12 @@ def _reaction(rid: int, data: dict) -> dict:
         "id": r["source_record_id"],
         "kind": r["kind"],
         "cls": CLASS_KEY[r["class"]],
-        "pathway": {"id": r["pathway_id"], "name": r["pathway_name"]},
+        "pathway": {
+            "id": r["pathway_id"],
+            "name": r["pathway_name"],
+            # 来源库自己的层级，顶层在前；来源库没有层级时为空
+            "path": r["pathway_path"],
+        },
         "organ": r["organ"],
         "organ_basis": r["organ_basis"],
         "cell_type": r["cell_type_raw"],
@@ -368,6 +373,10 @@ def build_slice(sid: str, inchikey: str, edges: list[dict], data: dict) -> dict:
             "inchikey_source": c["inchikey_source"],
         },
         "organs": [{"ub": ub, "cls": sorted(found)} for ub, found in sorted(organs.items())],
+        # 这个分子碰到的顶层通路，按来源库的层级
+        "top_pathways": sorted(
+            {x["pathway"]["path"][0] for x in reactions if x["pathway"]["path"]}
+        ),
         "nodes": nodes,
         "edges": out_edges,
         "reactions": reactions,

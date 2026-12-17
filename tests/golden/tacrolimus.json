@@ -74,6 +74,7 @@
     ]
    }
   ],
+  "top_pathways": [],
   "nodes": [
    {
     "id": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
@@ -406,7 +407,8 @@
     "cls": "pd",
     "pathway": {
      "id": "PA165985892",
-     "name": "Tacrolimus Cyclosporine Pathway Pharmacodynamics"
+     "name": "Tacrolimus Cyclosporine Pathway Pharmacodynamics",
+     "path": []
     },
     "organ": null,
     "organ_basis": null,
@@ -460,7 +462,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA165986114",
-     "name": "Tacrolimus Cyclosporine Pathway Pharmacokinetics"
+     "name": "Tacrolimus Cyclosporine Pathway Pharmacokinetics",
+     "path": []
     },
     "organ": null,
     "organ_basis": null,
@@ -514,7 +517,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA165986114",
-     "name": "Tacrolimus Cyclosporine Pathway Pharmacokinetics"
+     "name": "Tacrolimus Cyclosporine Pathway Pharmacokinetics",
+     "path": []
     },
     "organ": null,
     "organ_basis": null,
@@ -568,7 +572,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA165986114",
-     "name": "Tacrolimus Cyclosporine Pathway Pharmacokinetics"
+     "name": "Tacrolimus Cyclosporine Pathway Pharmacokinetics",
+     "path": []
     },
     "organ": "UBERON:0002107",
     "organ_basis": "cell_type_ontology",

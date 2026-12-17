@@ -1,0 +1,170 @@
+[
+ {
+  "name": "Metabolism",
+  "participants": 256,
+  "reactions": 1116,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Disease",
+  "participants": 76,
+  "reactions": 262,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Metabolism of proteins",
+  "participants": 78,
+  "reactions": 217,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Transport of small molecules",
+  "participants": 33,
+  "reactions": 136,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Signaling Pathways",
+  "participants": 55,
+  "reactions": 119,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Immune System",
+  "participants": 29,
+  "reactions": 94,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Chromatin organization",
+  "participants": 10,
+  "reactions": 63,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Drug ADME",
+  "participants": 17,
+  "reactions": 61,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Metabolism of RNA",
+  "participants": 26,
+  "reactions": 60,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Cellular responses to stimuli",
+  "participants": 33,
+  "reactions": 56,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Neuronal System",
+  "participants": 24,
+  "reactions": 53,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Gene expression (Transcription)",
+  "participants": 23,
+  "reactions": 52,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Sensory Perception",
+  "participants": 21,
+  "reactions": 45,
+  "source_db": "reactome"
+ },
+ {
+  "name": "DNA Repair",
+  "participants": 28,
+  "reactions": 41,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Cell Cycle",
+  "participants": 29,
+  "reactions": 29,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Digestion and absorption",
+  "participants": 16,
+  "reactions": 24,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Developmental Biology",
+  "participants": 10,
+  "reactions": 18,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Circadian clock",
+  "participants": 2,
+  "reactions": 14,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Protein localization",
+  "participants": 7,
+  "reactions": 12,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Vesicle-mediated transport",
+  "participants": 1,
+  "reactions": 9,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Extracellular matrix organization",
+  "participants": 5,
+  "reactions": 8,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Muscle contraction",
+  "participants": 5,
+  "reactions": 6,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Cell-Cell communication",
+  "participants": 6,
+  "reactions": 5,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Hemostasis",
+  "participants": 7,
+  "reactions": 5,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Organelle biogenesis and maintenance",
+  "participants": 3,
+  "reactions": 4,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Programmed Cell Death",
+  "participants": 5,
+  "reactions": 3,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Reproduction",
+  "participants": 4,
+  "reactions": 3,
+  "source_db": "reactome"
+ },
+ {
+  "name": "Autophagy",
+  "participants": 1,
+  "reactions": 1,
+  "source_db": "reactome"
+ }
+]

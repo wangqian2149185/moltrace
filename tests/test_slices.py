@@ -134,3 +134,14 @@ def test_edges_are_in_a_unique_order(slices):
         keys = [(e["t"], e["label"], e["cls"]) for e in edges]
         assert len(set(keys)) == len(keys)
         assert keys == sorted(keys), path.name
+
+
+def test_a_slice_lists_only_the_top_pathways_it_really_touches(slices):
+    got = json.loads((slices / f"{APAP}.json").read_text())
+    assert got["top_pathways"] == ["Metabolism"]
+    for r in got["reactions"]:
+        path = r["pathway"]["path"]
+        if path:
+            assert path[0] in got["top_pathways"]
+        else:
+            assert r["source_db"] != "reactome"  # Reactome 一定有层级

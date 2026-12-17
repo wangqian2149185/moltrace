@@ -66,6 +66,7 @@
    "inchikey_source": "chembl"
   },
   "organs": [],
+  "top_pathways": [],
   "nodes": [
    {
     "id": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
@@ -257,7 +258,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA154424674",
-     "name": "Clopidogrel Pathway Pharmacokinetics"
+     "name": "Clopidogrel Pathway Pharmacokinetics",
+     "path": []
     },
     "organ": null,
     "organ_basis": null,
@@ -311,7 +313,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA154424674",
-     "name": "Clopidogrel Pathway Pharmacokinetics"
+     "name": "Clopidogrel Pathway Pharmacokinetics",
+     "path": []
     },
     "organ": null,
     "organ_basis": null,
@@ -359,7 +362,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA154424674",
-     "name": "Clopidogrel Pathway Pharmacokinetics"
+     "name": "Clopidogrel Pathway Pharmacokinetics",
+     "path": []
     },
     "organ": null,
     "organ_basis": null,

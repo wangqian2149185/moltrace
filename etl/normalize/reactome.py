@@ -187,6 +187,27 @@ def top_level(data: dict, parents: dict[str, list[str]], node: str) -> list[str]
     return sorted(tops)
 
 
+def pathway_path(data: dict, parents: dict[str, list[str]], node: str) -> list[str]:
+    """从最顶层到直接所属的一条通路链（名称）。有多条上级时取第一条，顺序由 ID 决定。
+
+    这是来源库自己的层级，原样取用，不归并也不改写。
+    """
+    chain, seen = [], set()
+    at = node
+    while True:
+        up = sorted(parents.get(at, []))
+        if not up or up[0] in seen:
+            break
+        at = up[0]
+        seen.add(at)
+        name = data["pathway"].get(at, {}).get("name")
+        if name:
+            chain.append(name)
+        if len(chain) > 12:
+            break
+    return list(reversed(chain))
+
+
 # Reactome 自己的顶层通路就是它的分类，直接采用，不另行判断
 TOP_CLASS = {"Metabolism": "metabolism", "Transport of small molecules": "transport"}
 GAPS = {
@@ -277,6 +298,7 @@ def build(raw: Path, chembl_to_key: dict[str, str]) -> tuple[list[dict], list[di
                 if parents.get(rid)
                 else stid,
                 "pathway_name": names[0] if names else (tops[0] if tops else r["name"]),
+                "pathway_path": pathway_path(data, parents, rid),
                 "kind": r["kind"],
                 "class": klass,
                 "cc_go": [go] if go else [],
@@ -379,8 +401,10 @@ def load_reactome(conn, snapshot_id: str, raw: Path) -> dict[str, int]:
                 continue
             rid = cur.execute(
                 """INSERT INTO reaction (snapshot_id, source_db, source_record_id, pathway_id,
-                     pathway_name, kind, class, cc_go, tier, share_alike, no_sale, description)
-                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s, 'A', false, false, %s) RETURNING id""",
+                     pathway_name, kind, class, cc_go, pathway_path, tier, share_alike, no_sale,
+                     description)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, 'A', false, false, %s)
+                   RETURNING id""",
                 (
                     snapshot_id,
                     SOURCE,
@@ -390,6 +414,7 @@ def load_reactome(conn, snapshot_id: str, raw: Path) -> dict[str, int]:
                     r["kind"],
                     r["class"],
                     r["cc_go"],
+                    r["pathway_path"],
                     r["description"],
                 ),
             ).fetchone()[0]

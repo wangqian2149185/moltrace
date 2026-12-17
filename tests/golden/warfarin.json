@@ -64,6 +64,7 @@
    "inchikey_source": "chembl"
   },
   "organs": [],
+  "top_pathways": [],
   "nodes": [
    {
     "id": "PJVWKTKQMONHTI-UHFFFAOYSA-N",

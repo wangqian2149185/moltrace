@@ -94,6 +94,9 @@
     ]
    }
   ],
+  "top_pathways": [
+   "Metabolism"
+  ],
   "nodes": [
    {
     "id": "RZVAJINKPMORJF-UHFFFAOYSA-N",
@@ -2077,7 +2080,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA165986279",
-     "name": "Acetaminophen Pathway therapeutic doses Pharmacokinetics"
+     "name": "Acetaminophen Pathway therapeutic doses Pharmacokinetics",
+     "path": []
     },
     "organ": "UBERON:0002107",
     "organ_basis": "cell_type_ontology",
@@ -2141,7 +2145,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA165986279",
-     "name": "Acetaminophen Pathway therapeutic doses Pharmacokinetics"
+     "name": "Acetaminophen Pathway therapeutic doses Pharmacokinetics",
+     "path": []
     },
     "organ": "UBERON:0002107",
     "organ_basis": "cell_type_ontology",
@@ -2235,7 +2240,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA165986279",
-     "name": "Acetaminophen Pathway therapeutic doses Pharmacokinetics"
+     "name": "Acetaminophen Pathway therapeutic doses Pharmacokinetics",
+     "path": []
     },
     "organ": "UBERON:0002107",
     "organ_basis": "cell_type_ontology",
@@ -2343,7 +2349,8 @@
     "cls": "met",
     "pathway": {
      "id": "PA166164906",
-     "name": "Dasatinib Pathway Pharmacokinetics"
+     "name": "Dasatinib Pathway Pharmacokinetics",
+     "path": []
     },
     "organ": "UBERON:0002107",
     "organ_basis": "cell_type_ontology",
@@ -2415,7 +2422,15 @@
     "cls": "met",
     "pathway": {
      "id": "R-HSA-211999",
-     "name": "CYP2E1 reactions"
+     "name": "CYP2E1 reactions",
+     "path": [
+      "Metabolism",
+      "Biological oxidations",
+      "Phase I - Functionalization of compounds",
+      "Cytochrome P450 - arranged by substrate type",
+      "Xenobiotics",
+      "CYP2E1 reactions"
+     ]
     },
     "organ": null,
     "organ_basis": null,
