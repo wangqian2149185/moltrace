@@ -235,6 +235,54 @@ function metLane(top){
   out.h = 30 + rows*(NH+22) + 8;
   return out;
 }
+/* 毒理泳道：按来源库给的生物组织层级分列，箭头是来源库策展的事件关系。
+   层级只是标注，顺序由关系决定；相邻与非相邻、证据强度都按来源原值标出 */
+const LEVELS = ['Molecular','Cellular','Tissue','Organ','Individual','Population'];
+const LEVEL_ZH = {Molecular:'分子', Cellular:'细胞', Tissue:'组织', Organ:'器官', Individual:'个体', Population:'群体'};
+const ROLE_TOX = {mie:'起始事件', ke:'关键事件', ao:'不良结局'};
+const ADJ_ZH = {adjacent:'相邻', 'non-adjacent':'非相邻'};
+const WOE_ZH = {High:'强', Moderate:'中', Low:'弱', 'Not Specified':'未指定'};
+function toxLane(cas, top){
+  /* 顺序由关系决定，不是由层级决定：层级只是来源库给每个事件的标注，
+     同一层级可以有好几步。深度 = 从起始事件数过来的最长步数，并列的事件同一行。 */
+  const out = {pos:{}, arrows:[], h:0, top, cas, label:''};
+  if(!cas.events.length) return out;
+  const depth = new Map(cas.events.filter(e => e.role==='mie').map(e => [e.id, 0]));
+  const rel = cas.relations.filter(r => cas.events.some(e => e.id===r.up) && cas.events.some(e => e.id===r.down));
+  for(let pass=0; pass<cas.events.length+1; pass++){
+    rel.forEach(r => {
+      if(!depth.has(r.up)) return;
+      const at = depth.get(r.up)+1;
+      if(!depth.has(r.down) || depth.get(r.down) < at) depth.set(r.down, at);
+    });
+  }
+  // 接不上起始事件的（来源库没给关系），按层级排在后面，不丢
+  const far = Math.max(0, ...depth.values())+1;
+  cas.events.forEach(e => { if(!depth.has(e.id)) depth.set(e.id, far+Math.max(0, LEVELS.indexOf(e.level))); });
+  const rows = new Map();
+  cas.events.forEach(e => {
+    const d = depth.get(e.id);
+    if(!rows.has(d)) rows.set(d, []);
+    rows.get(d).push(e);
+  });
+  const order = [...rows.keys()].sort((a,b) => a-b);
+  order.forEach(d => rows.get(d).sort((a,b) => a.id.localeCompare(b.id)));
+  const EH = 42, GAPY = 26, span = BOX-32;
+  order.forEach((d, i) => {
+    const list = rows.get(d), cell = span/list.length;
+    const w = Math.max(140, Math.min(300, cell-20));
+    list.forEach((e, j) => {
+      out.pos[e.id] = {x:LEFT+16+cell*j+(cell-w)/2, y:top+34+i*(EH+GAPY), w, h:EH};
+    });
+  });
+  rel.forEach(r => { if(out.pos[r.up] && out.pos[r.down]) out.arrows.push(r); });
+  const organs = [...new Set(cas.events.map(e => e.display_organ).filter(Boolean))];
+  const levels = [...new Set(cas.events.map(e => e.level))].sort((a,b) => LEVELS.indexOf(a)-LEVELS.indexOf(b));
+  out.label = (organs.map(organZh).join('、') || '来源库未给出可落到解剖图的器官')
+    + ` · ${levels.map(l => LEVEL_ZH[l]||l).join('、')}层级`;
+  out.h = 34 + order.length*(EH+GAPY) - GAPY + 14;
+  return out;
+}
 function arrange(){
   const groups = new Map();
   slice.nodes.filter(n => n.kind==='target' && slice.edges.some(e => e.t===n.id)).forEach(n => {
@@ -258,6 +306,7 @@ function arrange(){
   out.met = metLane(16);
   let y = 16 + (out.met.h ? out.met.h+18 : 0);
   Object.assign(out.pos, out.met.pos);
+  out.tox = (slice.cascades || []).map(cas => { const lane = toxLane(cas, y); y += lane.h+18; return lane; });
   for(const [label, gs] of [...bands].sort((a,b) => a[0].localeCompare(b[0],'zh'))){
     const top = y; y += 26;
     let x = LEFT+12, rowH = 0;
@@ -332,6 +381,26 @@ function renderCanvas(){
         + `<title>${esc(r.description || r.pathway.name || '')}</title></g>`;
     });
   }
+  (layout.tox || []).forEach((lane, li) => {
+    const cas = lane.cas, on = state.show.tox && state.tier[cas.tier];
+    s += `<rect class="compartment sub ${on?'':'dim'}" x="${LEFT}" y="${lane.top}" width="${BOX}" height="${lane.h}" rx="10"/>`
+      + `<text class="clabel" x="${LEFT+12}" y="${lane.top+17}">毒理级联 AOP ${esc(cas.id)} · ${esc(cut(cas.title, 46))} · ${esc(lane.label)}</text>`;
+    lane.arrows.forEach(r => {
+      const a2 = lane.pos[r.up], b2 = lane.pos[r.down];
+      const x1 = a2.x+a2.w/2, y1 = a2.y+a2.h, x2 = b2.x+b2.w/2, y2 = b2.y-5, my = (y1+y2)/2;
+      s += `<path class="edge ${on?'':'dim'}" data-ker="${li}:${esc(r.id)}" d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${CLS.tox.c}" stroke-width="2" marker-end="url(#ar-tox)" stroke-opacity=".85"${r.adjacency==='adjacent'?'':' stroke-dasharray="5 4"'}/>`
+        + `<text class="elabel ${on?'':'dim'}" x="${(x1+x2)/2+9}" y="${my+4}" text-anchor="start">${esc(WOE_ZH[r.evidence]||r.evidence)}${r.adjacency==='adjacent'?'':' · 非相邻'}</text>`;
+    });
+    cas.events.forEach(e => {
+      const b = lane.pos[e.id], cap = Math.floor((b.w-18)/6.4);
+      const fill = e.role==='ao' ? 'var(--tox-bg)' : '#fff';
+      s += `<g class="node toxnode ${on?'':'dim'}" data-ke="${li}:${esc(e.id)}">`
+        + `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="6" fill="${fill}" stroke="${CLS.tox.c}" stroke-width="${e.role==='mie'?2.2:1.4}"${e.role==='ke'?' stroke-dasharray="4 3"':''}/>`
+        + `<text class="nsub" x="${b.x+b.w/2}" y="${b.y+13}" text-anchor="middle" fill="${CLS.tox.c}">${esc(ROLE_TOX[e.role])} · ${esc(LEVEL_ZH[e.level]||e.level)}</text>`
+        + `<text class="nlabel" x="${b.x+b.w/2}" y="${b.y+28}" text-anchor="middle">${esc(cut(e.title, cap))}</text>`
+        + `<title>${esc(e.title)}</title></g>`;
+    });
+  });
   layout.bands.forEach(b => { s += `<rect class="compartment sub" x="${LEFT}" y="${b.y}" width="${BOX}" height="${b.h}" rx="10"/><text class="clabel" x="${LEFT+12}" y="${b.y+17}">${esc(b.label)}</text>`; });
   layout.groups.forEach((f,i) => {
     const t = [...f.g.targets.values()], title = t.map(x => `${x.target_name}（${x.target_type}，${x.target_members} 个成员）`).join('；');
@@ -379,6 +448,9 @@ function renderCanvas(){
   bind('.edge[data-group]', 'group', i => showGroup(layout.groups[i].g));
   bind('.edge[data-rx]', 'rx', id => showReaction(slice.reactions.find(r => r.id===id)));
   bind('.rxnode', 'rxid', id => showReaction(slice.reactions.find(r => r.id===id)));
+  const atLane = key => layout.tox[Number(key.split(':')[0])].cas;
+  bind('.toxnode', 'ke', key => showEvent(atLane(key), key.split(':')[1]));
+  bind('.edge[data-ker]', 'ker', key => showRelation(atLane(key), key.split(':')[1]));
   bind('.group', 'gi', i => showGroup(layout.groups[i].g));
 }
 
@@ -433,6 +505,47 @@ function showReaction(x){
         <div class="src">${esc(x.source_db)} 通路 ${link(pathwayUrl(x), x.pathway.id)} · 记录 ${esc(x.source_record_id)}</div></div>`)
     + `<div class="src">${esc(x.source_db)} 派生数据，${esc(slice.licenses[x.source_db]?.license||'')}${x.no_sale?'，且不得出售':''}</div>`;
 }
+/* 毒理证据分两块显示：文献归文献，策展记录归策展记录。
+   这个库八成条目抽不出 PMID/DOI，不分开写会让人以为每条级联背后都有论文 */
+function toxRefsHtml(x){
+  const lit = x.refs.filter(r => r.kind!=='db_record');
+  const rec = x.refs.filter(r => r.kind==='db_record');
+  return sec(`文献支持 · ${lit.length ? lit.length+' 条' : '无'}`, tierTag(x.tier)
+      + (lit.length ? lit.map(r => `<div class="ref"><span class="rt">${REF_ZH[r.kind]}</span> ${link(refUrl(r), (r.kind==='pmid'?'PMID ':'')+r.id)}</div>`).join('')
+        : '<div class="nodata"><b>没有可采用的文献</b><br>来源库的正文里可能提到过文献，但没有给出结构化的 PMID 或 DOI，本工具不把正文当作文献引用。</div>'))
+    + sec('策展记录', rec.map(r => `<div class="ref">AOP-Wiki ${link(r.url, r.id)}<div class="src">这条记录本身就是证据来源，可点开核对原文</div></div>`).join(''));
+}
+function casHead(cas){
+  return `<div class="tip">来源库把${esc(slice.molecule.en)}列为这条 AOP 的潜在应激源（按 InChIKey 精确命中），
+    意思是"这个分子被策展在这条级联的起点上"，不是"这个分子会导致这个结局"。</div>`;
+}
+function showEvent(cas, id){
+  const e = cas.events.find(x => x.id===id);
+  const organ = e.organ
+    ? `<div class="ref"><b>${esc(e.organ)}</b>${e.display_organ && e.display_organ!==e.organ ? `<div class="src">解剖图上归入${esc(organZh(e.display_organ))}（${esc(e.display_organ)}），这是沿本体向上得到的，不是来源库给的</div>` : '<div class="src">来源库直接给出</div>'}</div>`
+    : `<div class="nodata"><b>无器官数据</b><br>${e.cell_type ? `来源库只给了细胞类型「${esc(e.cell_type)}」` : '来源库没有给出器官或细胞类型'}</div>`;
+  $('detail').innerHTML = `<div class="d-kind">${esc(ROLE_TOX[e.role])} · 毒理通路</div><div class="d-name">${esc(e.title)}</div>
+    <div class="d-en">生物组织层级：${esc(LEVEL_ZH[e.level]||e.level)} · AOP-Wiki 事件 ${esc(e.id)}</div>`
+    + casHead(cas) + toxRefsHtml({refs:e.refs, tier:cas.tier})
+    + sec('定位', organ + (e.cell_type_cl ? `<div class="ref">细胞类型 <b>${esc(e.cell_type||e.cell_type_cl)}</b> ${esc(e.cell_type_cl)}</div>` : ''))
+    + sec('所属级联', `<div class="ref"><b>AOP ${esc(cas.id)}</b> ${esc(cas.title)}<div class="src">${link(cas.url, 'aopwiki.org/aops/'+cas.id)} · 许可 ${esc(cas.licence)}</div></div>`)
+    + `<div class="src">AOP-Wiki 派生数据，${esc(slice.licenses.aopwiki?.license||'')}（ShareAlike）</div>`;
+}
+function showRelation(cas, id){
+  const r = cas.relations.find(x => x.id===id);
+  const name = t => cas.events.find(e => e.id===t)?.title || t;
+  $('detail').innerHTML = `<div class="d-kind">事件关系 · 毒理通路</div>
+    <div class="d-name">${esc(name(r.up))} → ${esc(name(r.down))}</div>
+    <div class="d-en">AOP-Wiki 关系 ${esc(r.id)}</div>`
+    + kv([
+      ['相邻性', `${esc(ADJ_ZH[r.adjacency]||r.adjacency)}${r.adjacency==='adjacent'?'':'（中间还有未画出的事件）'}`],
+      ['来源库评级', `${esc(WOE_ZH[r.evidence]||r.evidence)}　<span class="src">这是 AOP-Wiki 自己的定性评级，与本工具的 A/B/C/D 不是一回事</span>`],
+    ])
+    + casHead(cas) + toxRefsHtml({refs:r.refs, tier:cas.tier})
+    + (r.note ? sec('来源库正文', `<div class="ref">${esc(cut(r.note.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(), 400))}</div>`) : '')
+    + sec('所属级联', `<div class="ref"><b>AOP ${esc(cas.id)}</b> ${esc(cas.title)}<div class="src">${link(cas.url, 'aopwiki.org/aops/'+cas.id)} · 许可 ${esc(cas.licence)}</div></div>`)
+    + `<div class="src">AOP-Wiki 派生数据，${esc(slice.licenses.aopwiki?.license||'')}（ShareAlike）</div>`;
+}
 const pathwayUrl = x => x.source_db==='reactome'
   ? 'https://reactome.org/content/detail/'+x.pathway.id
   : 'https://www.clinpgx.org/pathway/'+x.pathway.id;
@@ -483,6 +596,11 @@ function showMolecule(){
     + sec('代谢与转运', slice.reactions.length
         ? `${slice.reactions.length} 步反应，来自 ${[...new Set(slice.reactions.map(r=>r.pathway.name))].length} 条策展通路`
         : '<div class="nodata"><b>无记录</b><br>已接入的通路库中没有这个分子的代谢或转运记录。</div>')
+    + sec('毒理', (slice.cascades||[]).length
+        ? `${slice.cascades.length} 条毒理级联，${slice.cascades.reduce((n,c)=>n+c.events.length,0)} 个事件`
+          + `<div class="src">来源库把这个分子列为这些 AOP 的潜在应激源，不是"这个分子会导致这些结局"。</div>`
+          + slice.cascades.map(c => `<div class="ref"><b>AOP ${esc(c.id)}</b> ${esc(c.title)}<div class="src">${link(c.url, 'aopwiki.org/aops/'+c.id)} · 许可 ${esc(c.licence)} · 人类适用性依据：${c.human_basis==='ncbi_taxon_9606'?'物种术语为 NCBI 9606':'来源库受控毒理物种表'}</div></div>`).join('')
+        : '<div class="nodata"><b>无记录</b><br>AOP-Wiki 里没有把这个分子列为任何人类 AOP 的应激源。</div>')
     + (TOPS.length ? sec('通路归属（来源库的分类）',
         `<div class="tops">${TOPS.map(t => `<span class="top ${slice.top_pathways.includes(t.name)?'hit':''}" title="${esc(t.name)}：本快照有 ${t.reactions} 步反应">${esc(t.name)}</span>`).join('')}</div>`
         + `<div class="src">点亮的是这个分子出现过的顶层通路，共 ${slice.top_pathways.length} 个。

@@ -30,8 +30,13 @@
  "has_slice": true,
  "gaps": [],
  "slice": {
-  "schema_version": 2,
+  "schema_version": 3,
   "licenses": {
+   "aopwiki": {
+    "license": "CC BY-SA 4.0 (per AOP)",
+    "share_alike": true,
+    "cite": "https://aopwiki.org"
+   },
    "chembl": {
     "license": "CC BY-SA 3.0",
     "share_alike": true
@@ -1657,14 +1662,361 @@
    }
   ],
   "reactions": [],
+  "cascades": [
+   {
+    "id": "106",
+    "cls": "tox",
+    "title": "Chemical binding to tubulin in oocytes leading to aneuploid offspring",
+    "licence": "BY-SA",
+    "human_basis": "ncbi_taxon_9606",
+    "tier": "A",
+    "source_db": "aopwiki",
+    "source_record_id": "106",
+    "share_alike": true,
+    "url": "https://aopwiki.org/aops/106",
+    "stressors": [
+     {
+      "id": "124",
+      "name": "Colchicine",
+      "match": "inchikey"
+     }
+    ],
+    "events": [
+     {
+      "id": "718",
+      "role": "mie",
+      "level": "Molecular",
+      "title": "Binding, Tubulin",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": "CL:0000255",
+      "cell_type": "eukaryotic cell",
+      "url": "https://aopwiki.org/events/718",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "718",
+        "url": "https://aopwiki.org/events/718",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "720",
+      "role": "ke",
+      "level": "Molecular",
+      "title": "Disruption, Microtubule dynamics",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": "CL:0000255",
+      "cell_type": "eukaryotic cell",
+      "url": "https://aopwiki.org/events/720",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "720",
+        "url": "https://aopwiki.org/events/720",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "721",
+      "role": "ke",
+      "level": "Cellular",
+      "title": "Disorganization, Meiotic Spindle",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": "CL:0000255",
+      "cell_type": "eukaryotic cell",
+      "url": "https://aopwiki.org/events/721",
+      "refs": [
+       {
+        "kind": "doi",
+        "id": "10.1038/ncomm8217",
+        "url": "https://doi.org/10.1038/ncomm8217",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "db_record",
+        "id": "721",
+        "url": "https://aopwiki.org/events/721",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": true
+     },
+     {
+      "id": "723",
+      "role": "ke",
+      "level": "Cellular",
+      "title": "Altered, Chromosome number",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": "CL:0000021",
+      "cell_type": "female germ cell",
+      "url": "https://aopwiki.org/events/723",
+      "refs": [
+       {
+        "kind": "doi",
+        "id": "10.1787/9789264264649-en",
+        "url": "https://doi.org/10.1787/9789264264649-en",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1787/9789264264762-en",
+        "url": "https://doi.org/10.1787/9789264264762-en",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1787/9789264264786-en",
+        "url": "https://doi.org/10.1787/9789264264786-en",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1787/9789264264861-en",
+        "url": "https://doi.org/10.1787/9789264264861-en",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "db_record",
+        "id": "723",
+        "url": "https://aopwiki.org/events/723",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": true
+     },
+     {
+      "id": "728",
+      "role": "ao",
+      "level": "Individual",
+      "title": "Increase, Aneuploid offspring",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/728",
+      "refs": [
+       {
+        "kind": "doi",
+        "id": "10.1002/uog.17484",
+        "url": "https://doi.org/10.1002/uog.17484",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1787/5jlsvvxn1zjc-en",
+        "url": "https://doi.org/10.1787/5jlsvvxn1zjc-en",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "db_record",
+        "id": "728",
+        "url": "https://aopwiki.org/events/728",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": true
+     },
+     {
+      "id": "752",
+      "role": "ke",
+      "level": "Cellular",
+      "title": "Altered, Meiotic chromosome dynamics",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": "CL:0000255",
+      "cell_type": "eukaryotic cell",
+      "url": "https://aopwiki.org/events/752",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "752",
+        "url": "https://aopwiki.org/events/752",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     }
+    ],
+    "relations": [
+     {
+      "id": "714",
+      "up": "718",
+      "down": "720",
+      "adjacency": "adjacent",
+      "evidence": "High",
+      "note": "<p>Strong based on biological plausibility and available empirical data. There is no uncertainty.</p>\n\n<p>&nbsp;</p>",
+      "url": "https://aopwiki.org/relationships/714",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "714",
+        "url": "https://aopwiki.org/relationships/714",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "715",
+      "up": "720",
+      "down": "721",
+      "adjacency": "adjacent",
+      "evidence": "Moderate",
+      "note": "<p>Moderate.</p>",
+      "url": "https://aopwiki.org/relationships/715",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "715",
+        "url": "https://aopwiki.org/relationships/715",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "723",
+      "up": "723",
+      "down": "728",
+      "adjacency": "adjacent",
+      "evidence": "High",
+      "note": "<p>Strong.</p>",
+      "url": "https://aopwiki.org/relationships/723",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "723",
+        "url": "https://aopwiki.org/relationships/723",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "724",
+      "up": "718",
+      "down": "723",
+      "adjacency": "non-adjacent",
+      "evidence": "High",
+      "note": "<p>Strong.</p>",
+      "url": "https://aopwiki.org/relationships/724",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "724",
+        "url": "https://aopwiki.org/relationships/724",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "737",
+      "up": "721",
+      "down": "752",
+      "adjacency": "adjacent",
+      "evidence": "Moderate",
+      "note": "<p>Moderate, based on strong biological plausibility and weak emprical evidence.</p>",
+      "url": "https://aopwiki.org/relationships/737",
+      "refs": [
+       {
+        "kind": "doi",
+        "id": "10.1038/s41467-018-06510-9",
+        "url": "https://doi.org/10.1038/s41467-018-06510-9",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1080/15384101.2018.1564492",
+        "url": "https://doi.org/10.1080/15384101.2018.1564492",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "db_record",
+        "id": "737",
+        "url": "https://aopwiki.org/relationships/737",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": true
+     },
+     {
+      "id": "738",
+      "up": "752",
+      "down": "723",
+      "adjacency": "adjacent",
+      "evidence": "Low",
+      "note": "<p>Weak.</p>",
+      "url": "https://aopwiki.org/relationships/738",
+      "refs": [
+       {
+        "kind": "doi",
+        "id": "10.1038/s41467-018-06510-9",
+        "url": "https://doi.org/10.1038/s41467-018-06510-9",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "db_record",
+        "id": "738",
+        "url": "https://aopwiki.org/relationships/738",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "doi",
+      "id": "10.1787/9789264264649-en",
+      "url": "https://doi.org/10.1787/9789264264649-en",
+      "from_db": "aopwiki"
+     },
+     {
+      "kind": "doi",
+      "id": "10.1787/9789264264762-en",
+      "url": "https://doi.org/10.1787/9789264264762-en",
+      "from_db": "aopwiki"
+     },
+     {
+      "kind": "doi",
+      "id": "10.1787/9789264264786-en",
+      "url": "https://doi.org/10.1787/9789264264786-en",
+      "from_db": "aopwiki"
+     },
+     {
+      "kind": "doi",
+      "id": "10.1787/9789264264861-en",
+      "url": "https://doi.org/10.1787/9789264264861-en",
+      "from_db": "aopwiki"
+     },
+     {
+      "kind": "db_record",
+      "id": "106",
+      "url": "https://aopwiki.org/aops/106",
+      "from_db": "aopwiki"
+     }
+    ],
+    "has_literature": true
+   }
+  ],
   "no_record": [
    "met"
   ],
-  "gaps": [
-   {
-    "reason": "source_not_integrated",
-    "class": "toxicology"
-   }
-  ]
+  "gaps": []
  }
 }

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from etl.normalize.aopwiki import load_aopwiki
 from etl.normalize.compounds import load_compounds
 from etl.normalize.mechanisms import load_mechanisms
 from etl.normalize.pathways import load_pathways
@@ -36,6 +37,7 @@ def db(tmp_path_factory):
             load_mechanisms,
             load_pathways,
             load_reactome,
+            load_aopwiki,
         ):
             load(conn, SID, RAW)
         write_slices(conn, SID, out / SID)

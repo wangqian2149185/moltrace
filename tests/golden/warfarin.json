@@ -30,7 +30,7 @@
  "has_slice": true,
  "gaps": [],
  "slice": {
-  "schema_version": 2,
+  "schema_version": 3,
   "licenses": {
    "chembl": {
     "license": "CC BY-SA 3.0",
@@ -216,14 +216,11 @@
    }
   ],
   "reactions": [],
+  "cascades": [],
   "no_record": [
-   "met"
+   "met",
+   "tox"
   ],
-  "gaps": [
-   {
-    "reason": "source_not_integrated",
-    "class": "toxicology"
-   }
-  ]
+  "gaps": []
  }
 }

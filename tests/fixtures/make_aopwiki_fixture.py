@@ -14,7 +14,12 @@ from pathlib import Path
 from lxml import etree
 
 NS = "{http://www.aopkb.org/aop-xml}"
-WANTED = ("260",)  # 对乙酰氨基酚那条；另外两条按许可与物种挑
+# 黄金集里被列为应激源的分子：对乙酰氨基酚、秋水仙碱、他克莫司。另外两条按许可与物种挑
+SEEDS = {
+    "RZVAJINKPMORJF-UHFFFAOYSA-N",
+    "IAKHMKGGTNLKSZ-INIZCTEOSA-N",
+    "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+}
 OUT = Path(__file__).parent / "resolver" / "aopwiki" / "aop-wiki.xml.gz"
 
 
@@ -28,21 +33,37 @@ def main(raw: Path) -> None:
     vendor = root.find(NS + "vendor-specific")
     public = {e.get("id"): e.get("aop-wiki-id") for e in vendor}
 
+    chem = {
+        e.get("id"): (text(e, "jchem-inchi-key") or text(e, "indigo-inchi-key"))
+        for e in root.iter(NS + "chemical")
+        if e.get("id")
+    }
+    seeded = {
+        e.get("id")
+        for e in root.iter(NS + "stressor")
+        if e.get("id")
+        and any(chem.get(c.get("chemical-id")) in SEEDS for c in e.iter(NS + "chemical-initiator"))
+    }
     aops = [a for a in root.iter(NS + "aop") if a.get("id")]
-    chosen = [a for a in aops if public.get(a.get("id")) in WANTED]
-    for a in aops:
-        licence = text(a.find(NS + "status"), "wiki-license")
-        if licence == "All rights reserved" and not any(
-            text(x.find(NS + "status"), "wiki-license") == "All rights reserved" for x in chosen
-        ):
-            chosen.append(a)
-    # 一条非人物种的：物种术语里没有 9606 的
+    chosen = [
+        a
+        for a in aops
+        if {s.get("stressor-id") for s in a.iter(NS + "aop-stressor")} & seeded
+        and text(a.find(NS + "status"), "wiki-license") != "All rights reserved"
+    ]
+    # 再各挑一条反例：保留所有权利的，以及没有人类本体编号的
     human = {e.get("id") for e in root.iter(NS + "taxonomy") if text(e, "source-id") == "9606"}
-    for a in aops:
-        terms = {t.get("taxonomy-id") for t in a.iter(NS + "taxonomy")}
-        if terms and not (terms & human) and len(chosen) < 3:
-            chosen.append(a)
-            break
+    arr = next(
+        a for a in aops if text(a.find(NS + "status"), "wiki-license") == "All rights reserved"
+    )
+    nonhuman = next(
+        a
+        for a in aops
+        if a not in chosen
+        and (terms := {t.get("taxonomy-id") for t in a.iter(NS + "taxonomy")})
+        and not (terms & human)
+    )
+    chosen += [arr, nonhuman]
 
     keep = {a.get("id") for a in chosen}
     events, relations, stressors = set(), set(), set()

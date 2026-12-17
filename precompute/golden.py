@@ -90,8 +90,32 @@ def coverage(conn, sid: str) -> dict[str, float | int]:
                                 WHERE v.reaction_id = r.id AND v.kind = 'pmid')), 0)::float8
            FROM reaction r WHERE r.snapshot_id = %(s)s"""
     )
+    aops, events, relations, with_organ_ev = one(
+        """SELECT (SELECT count(*) FROM tox_aop WHERE snapshot_id = %(s)s),
+                  (SELECT count(*) FROM tox_event WHERE snapshot_id = %(s)s),
+                  (SELECT count(*) FROM tox_relation WHERE snapshot_id = %(s)s),
+                  (SELECT count(*) FROM tox_event
+                   WHERE snapshot_id = %(s)s AND display_organ IS NOT NULL)"""
+    )
+    tox_lit = one(
+        """SELECT count(*) FILTER (WHERE NOT lit), count(*) FROM (
+             SELECT r.id, EXISTS (SELECT 1 FROM tox_evidence v
+               WHERE v.object_kind = 'relation' AND v.object_id = r.id
+                 AND v.kind <> 'db_record') AS lit
+             FROM tox_relation r WHERE r.snapshot_id = %(s)s) x"""
+    )
     return {
         "molecules": one("SELECT count(*) FROM compound WHERE snapshot_id = %(s)s")[0],
+        "aops": aops,
+        "tox_events": events,
+        "tox_relations": relations,
+        "tox_events_with_organ": with_organ_ev,
+        "tox_relations_without_literature": tox_lit[0],
+        "molecules_with_a_cascade": one(
+            """SELECT count(DISTINCT s.entity_id) FROM tox_aop_stressor s
+               JOIN tox_aop a ON a.id = s.aop_id WHERE a.snapshot_id = %(s)s"""
+        )[0],
+        "tox_gaps": one("SELECT count(*) FROM tox_gap WHERE snapshot_id = %(s)s")[0],
         "reactions": reactions,
         "reaction_pathways": pathways,
         "reactions_with_organ": with_organ,
@@ -170,8 +194,18 @@ def report(sid: str, c: dict) -> str:
 | 没有直接证据的亚细胞定位 | {share("proteins_without_direct_location", "target_proteins")} |
 | 有器官数据 | {share("proteins_with_organs", "target_proteins")} |
 
-毒理通路的数据源尚未接入，不在统计之内。
+| 毒理级联 | 数量 |
+|---|---|
+| 入库的 AOP | {c["aops"]:,} |
+| 事件 | {c["tox_events"]:,} |
+| 事件关系 | {c["tox_relations"]:,} |
+| 事件能落到解剖图器官上 | {share("tox_events_with_organ", "tox_events")} |
+| 关系只有策展记录编号，无文献引用 | {share("tox_relations_without_literature", "tox_relations")} |
+| 被列为某条 AOP 应激源的分子 | {c["molecules_with_a_cascade"]:,} |
+| 来源库有、但画不出来并记下原因 | {c["tox_gaps"]:,} |
+
 机制数据来自 ChEMBL（CC BY-SA 3.0），通路数据来自 PharmGKB / ClinPGx（CC BY-SA 4.0，且不得出售），
+Reactome（CC0），毒理级联来自 AOP-Wiki（逐条 AOP 授权，只收 BY-SA 与 Open for adoption），
 蛋白数据来自 UniProt（CC BY 4.0）。
 """
 

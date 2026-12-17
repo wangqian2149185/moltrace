@@ -30,8 +30,13 @@
  "has_slice": true,
  "gaps": [],
  "slice": {
-  "schema_version": 2,
+  "schema_version": 3,
   "licenses": {
+   "aopwiki": {
+    "license": "CC BY-SA 4.0 (per AOP)",
+    "share_alike": true,
+    "cite": "https://aopwiki.org"
+   },
    "chembl": {
     "license": "CC BY-SA 3.0",
     "share_alike": true
@@ -616,12 +621,236 @@
     "opposite_direction": []
    }
   ],
-  "no_record": [],
-  "gaps": [
+  "cascades": [
    {
-    "reason": "source_not_integrated",
-    "class": "toxicology"
+    "id": "154",
+    "cls": "tox",
+    "title": "Inhibition of Calcineurin Activity Leading to Impaired T-Cell Dependent Antibody Response",
+    "licence": "BY-SA",
+    "human_basis": "ncbi_taxon_9606",
+    "tier": "A",
+    "source_db": "aopwiki",
+    "source_record_id": "154",
+    "share_alike": true,
+    "url": "https://aopwiki.org/aops/154",
+    "stressors": [
+     {
+      "id": "163",
+      "name": "Tacrolimus (also FK506)",
+      "match": "inchikey"
+     }
+    ],
+    "events": [
+     {
+      "id": "1202",
+      "role": "ke",
+      "level": "Cellular",
+      "title": "Suppression, IL-2 and IL-4 production",
+      "organ": "UBERON:0002405",
+      "organ_basis": "source",
+      "display_organ": null,
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/1202",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1202",
+        "url": "https://aopwiki.org/events/1202",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "979",
+      "role": "ke",
+      "level": "Molecular",
+      "title": "Interference, nuclear localization of NFAT",
+      "organ": "UBERON:0002405",
+      "organ_basis": "source",
+      "display_organ": null,
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/979",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "979",
+        "url": "https://aopwiki.org/events/979",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "980",
+      "role": "mie",
+      "level": "Molecular",
+      "title": "Inhibition, Calcineurin Activity",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/980",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "980",
+        "url": "https://aopwiki.org/events/980",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "981",
+      "role": "ke",
+      "level": "Cellular",
+      "title": "Reduction, NFAT/AP-1 complex formation",
+      "organ": "UBERON:0002405",
+      "organ_basis": "source",
+      "display_organ": null,
+      "cell_type_cl": "CL:0000084",
+      "cell_type": "T cell",
+      "url": "https://aopwiki.org/events/981",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "981",
+        "url": "https://aopwiki.org/events/981",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "984",
+      "role": "ao",
+      "level": "Individual",
+      "title": "Impairment, T-cell dependent antibody response",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/984",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "984",
+        "url": "https://aopwiki.org/events/984",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     }
+    ],
+    "relations": [
+     {
+      "id": "1017",
+      "up": "979",
+      "down": "981",
+      "adjacency": "adjacent",
+      "evidence": "High",
+      "note": null,
+      "url": "https://aopwiki.org/relationships/1017",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1017",
+        "url": "https://aopwiki.org/relationships/1017",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "1508",
+      "up": "980",
+      "down": "979",
+      "adjacency": "adjacent",
+      "evidence": "Moderate",
+      "note": null,
+      "url": "https://aopwiki.org/relationships/1508",
+      "refs": [
+       {
+        "kind": "pmid",
+        "id": "1373650",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1373650/",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "db_record",
+        "id": "1508",
+        "url": "https://aopwiki.org/relationships/1508",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": true
+     },
+     {
+      "id": "1509",
+      "up": "981",
+      "down": "1202",
+      "adjacency": "adjacent",
+      "evidence": "High",
+      "note": null,
+      "url": "https://aopwiki.org/relationships/1509",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1509",
+        "url": "https://aopwiki.org/relationships/1509",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "1510",
+      "up": "1202",
+      "down": "984",
+      "adjacency": "adjacent",
+      "evidence": "High",
+      "note": null,
+      "url": "https://aopwiki.org/relationships/1510",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1510",
+        "url": "https://aopwiki.org/relationships/1510",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "1373650",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1373650/",
+      "from_db": "aopwiki"
+     },
+     {
+      "kind": "doi",
+      "id": "10.1787/3c988dde-en",
+      "url": "https://doi.org/10.1787/3c988dde-en",
+      "from_db": "aopwiki"
+     },
+     {
+      "kind": "db_record",
+      "id": "154",
+      "url": "https://aopwiki.org/aops/154",
+      "from_db": "aopwiki"
+     }
+    ],
+    "has_literature": true
    }
-  ]
+  ],
+  "no_record": [],
+  "gaps": []
  }
 }

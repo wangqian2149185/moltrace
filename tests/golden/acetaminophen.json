@@ -30,8 +30,13 @@
  "has_slice": true,
  "gaps": [],
  "slice": {
-  "schema_version": 2,
+  "schema_version": 3,
   "licenses": {
+   "aopwiki": {
+    "license": "CC BY-SA 4.0 (per AOP)",
+    "share_alike": true,
+    "cite": "https://aopwiki.org"
+   },
    "chembl": {
     "license": "CC BY-SA 3.0",
     "share_alike": true
@@ -79,6 +84,12 @@
     "ub": "UBERON:0000945",
     "cls": [
      "pd"
+    ]
+   },
+   {
+    "ub": "UBERON:0000955",
+    "cls": [
+     "tox"
     ]
    },
    {
@@ -2585,12 +2596,602 @@
     "opposite_direction": []
    }
   ],
-  "no_record": [],
-  "gaps": [
+  "cascades": [
    {
-    "reason": "source_not_integrated",
-    "class": "toxicology"
+    "id": "260",
+    "cls": "tox",
+    "title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+    "licence": "BY-SA",
+    "human_basis": "ncbi_taxon_9606",
+    "tier": "A",
+    "source_db": "aopwiki",
+    "source_record_id": "260",
+    "share_alike": true,
+    "url": "https://aopwiki.org/aops/260",
+    "stressors": [
+     {
+      "id": "57",
+      "name": "Acetaminophen",
+      "match": "inchikey"
+     }
+    ],
+    "events": [
+     {
+      "id": "1392",
+      "role": "ke",
+      "level": "Molecular",
+      "title": "Increase, Oxidative Stress",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/1392",
+      "refs": [
+       {
+        "kind": "doi",
+        "id": "10.1002/em.20406",
+        "url": "https://doi.org/10.1002/em.20406",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1007/978-1-4939-7498-6_22&nbsp",
+        "url": "https://doi.org/10.1007/978-1-4939-7498-6_22&nbsp",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1007/978-1-59745-447-6_5",
+        "url": "https://doi.org/10.1007/978-1-59745-447-6_5",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1007/978-1-60761-411-1_4&nbsp",
+        "url": "https://doi.org/10.1007/978-1-60761-411-1_4&nbsp",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1007/978-1-61779-439-1_2",
+        "url": "https://doi.org/10.1007/978-1-61779-439-1_2",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1016/j.canlet.2011.12.012&nbsp",
+        "url": "https://doi.org/10.1016/j.canlet.2011.12.012&nbsp",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1016/j.mrrev.2016.08.003",
+        "url": "https://doi.org/10.1016/j.mrrev.2016.08.003",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1016/j.taap.2013.10.019",
+        "url": "https://doi.org/10.1016/j.taap.2013.10.019",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1016/j.trac.2006.07.007",
+        "url": "https://doi.org/10.1016/j.trac.2006.07.007",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1021/pr501141b",
+        "url": "https://doi.org/10.1021/pr501141b",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1038/s41416-019-0651-y",
+        "url": "https://doi.org/10.1038/s41416-019-0651-y",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1038/s41598-018-27614-8",
+        "url": "https://doi.org/10.1038/s41598-018-27614-8",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1038/s42255-020-0251-4",
+        "url": "https://doi.org/10.1038/s42255-020-0251-4",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1042/BCJ20160814&nbsp",
+        "url": "https://doi.org/10.1042/BCJ20160814&nbsp",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1080/02713680500477347",
+        "url": "https://doi.org/10.1080/02713680500477347",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1080/02713680500477347.%22%20/t%20%22_blank",
+        "url": "https://doi.org/10.1080/02713680500477347.%22%20/t%20%22_blank",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1080/09553002.2017.1339332",
+        "url": "https://doi.org/10.1080/09553002.2017.1339332",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1089/ars.2010.3222",
+        "url": "https://doi.org/10.1089/ars.2010.3222",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1089/ars.2010.3400",
+        "url": "https://doi.org/10.1089/ars.2010.3400",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1089/ars.2012.4641",
+        "url": "https://doi.org/10.1089/ars.2012.4641",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1089/jop.2000.16.285",
+        "url": "https://doi.org/10.1089/jop.2000.16.285",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1089/jop.2000.16.285.%22%20/t%20%22_blank",
+        "url": "https://doi.org/10.1089/jop.2000.16.285.%22%20/t%20%22_blank",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1093/gerona/glt057",
+        "url": "https://doi.org/10.1093/gerona/glt057",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1093/jisesa/ieab080",
+        "url": "https://doi.org/10.1093/jisesa/ieab080",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1111/aos.13526",
+        "url": "https://doi.org/10.1111/aos.13526",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1152/ajpcell.00520.2019",
+        "url": "https://doi.org/10.1152/ajpcell.00520.2019",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1152/japplphysiol.01278.2007",
+        "url": "https://doi.org/10.1152/japplphysiol.01278.2007",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1152/physrev.00031.2007",
+        "url": "https://doi.org/10.1152/physrev.00031.2007",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1152/physrev.00038.201",
+        "url": "https://doi.org/10.1152/physrev.00038.201",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1155/2020/3579143",
+        "url": "https://doi.org/10.1155/2020/3579143",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1159/000316476",
+        "url": "https://doi.org/10.1159/000316476",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1159/000316476.%22%20/t%20%22_blank",
+        "url": "https://doi.org/10.1159/000316476.%22%20/t%20%22_blank",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1161/RES.0000000000000110",
+        "url": "https://doi.org/10.1161/RES.0000000000000110",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.3390/life11111269",
+        "url": "https://doi.org/10.3390/life11111269",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.3892/ijmm.2019.4188",
+        "url": "https://doi.org/10.3892/ijmm.2019.4188",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.3969/j.issn.1673-5374.2013.21.009",
+        "url": "https://doi.org/10.3969/j.issn.1673-5374.2013.21.009",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.4103/jphi.JPHI_60_17",
+        "url": "https://doi.org/10.4103/jphi.JPHI_60_17",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.4103/jphi.JPHI_60_17.%E2%80%AF",
+        "url": "https://doi.org/10.4103/jphi.JPHI_60_17.%E2%80%AF",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.7150/ijbs.35460",
+        "url": "https://doi.org/10.7150/ijbs.35460",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "db_record",
+        "id": "1392",
+        "url": "https://aopwiki.org/events/1392",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": true
+     },
+     {
+      "id": "1508",
+      "role": "mie",
+      "level": "Molecular",
+      "title": "CYP2E1 Activation",
+      "organ": "UBERON:0000451",
+      "organ_basis": "source",
+      "display_organ": "UBERON:0000955",
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/1508",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1508",
+        "url": "https://aopwiki.org/events/1508",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "1509",
+      "role": "ke",
+      "level": "Molecular",
+      "title": "Protein Adduct Formation",
+      "organ": "UBERON:0000955",
+      "organ_basis": "source",
+      "display_organ": "UBERON:0000955",
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/1509",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1509",
+        "url": "https://aopwiki.org/events/1509",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "1511",
+      "role": "ke",
+      "level": "Molecular",
+      "title": "Lipid Peroxidation",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/1511",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1511",
+        "url": "https://aopwiki.org/events/1511",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "1512",
+      "role": "ke",
+      "level": "Molecular",
+      "title": "Unfolded Protein Response",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/1512",
+      "refs": [
+       {
+        "kind": "doi",
+        "id": "10.1007/s12192-012-0351-5",
+        "url": "https://doi.org/10.1007/s12192-012-0351-5",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "doi",
+        "id": "10.1021/tx4004038",
+        "url": "https://doi.org/10.1021/tx4004038",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "db_record",
+        "id": "1512",
+        "url": "https://aopwiki.org/events/1512",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": true
+     },
+     {
+      "id": "1513",
+      "role": "ke",
+      "level": "Cellular",
+      "title": "General Apoptosis",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/1513",
+      "refs": [
+       {
+        "kind": "doi",
+        "id": "10.1007/978-1-4939-2152-2_1",
+        "url": "https://doi.org/10.1007/978-1-4939-2152-2_1",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "db_record",
+        "id": "1513",
+        "url": "https://aopwiki.org/events/1513",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": true
+     },
+     {
+      "id": "1514",
+      "role": "ao",
+      "level": "Organ",
+      "title": "Neurodegeneration",
+      "organ": null,
+      "organ_basis": null,
+      "display_organ": null,
+      "cell_type_cl": null,
+      "cell_type": null,
+      "url": "https://aopwiki.org/events/1514",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1514",
+        "url": "https://aopwiki.org/events/1514",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     }
+    ],
+    "relations": [
+     {
+      "id": "1728",
+      "up": "1511",
+      "down": "1509",
+      "adjacency": "adjacent",
+      "evidence": "High",
+      "note": "<p><span style=\"font-family:calibri,sans-serif; font-size:11pt\">In the 80s it was already found that HNE can react with proteins and form adducts. Since HNE is a highly reactive electrophilic aldehyde it can easily react with proteins in a timeframe of seconds to minutes.</span><span style=\"font-family:calibri,sans-serif; font-size:11pt\"> Because of the high reactivity only 1-8% of the HNE formed will interact with proteins, but the number of proteins which are altered lies in the hundreds. </span><span style=\"font-family:calibri,sans-serif; font-size:11pt\">Several detection techniques are known to find HNE-adducts, but since some are at low abundance it is hard to find them all.</span><span style=\"font-family:calibri,sans-serif; font-size:11pt\"> One example is proteomic analysis performed by Andringa et al. After ethanol exposure in rats HNE modified proteins were detected in mitochondria. In a more recent study a direct link was made between lipid peroxidation and protein modifications. With the use of rapid SERS monitoring detection of lipid peroxidation as well as protein modification was performed.</span></p>",
+      "url": "https://aopwiki.org/relationships/1728",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1728",
+        "url": "https://aopwiki.org/relationships/1728",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "1729",
+      "up": "1509",
+      "down": "1512",
+      "adjacency": "adjacent",
+      "evidence": "Moderate",
+      "note": "<p><em>HNE-modified proteins are detected after lipid peroxidation, as is described in KER 4. More recent research showed that the modified proteins by HNE are also ER proteins, such as protein disulphide isomerase, glucose regulated protein 58/78 and heat shock protein 60. To confirm whether protein-HNE adducts can induce ER stress and UPR, changes in the PERK pathway were monitored. After HNE treatment in rat aortic smooth muscle cells the expression in the PERK pathway increased.<sup> </sup>Cumaoglu et al. performed a study related to diabetes, and also found that a higher concentration of HNE in cells lead to a higher expression of PERK. Moreover, other proteasomes function in the cell can be carbonylated by CYP2E1 dependent oxidant stress.</em></p>\n\n<p><em>For toxicants which can directly form protein adducts which leads to UPR is not much known, certainly not about the mechanism. Cisplatin can bind to microsomal compartments which induce ER stress and ultimately UPR. Metabolites of cyclosporin and acetaminophen can also bind to microsomal compartments with the same effect as cisplatin.</em></p>\n\n<p><em><span style=\"font-family:calibri,sans-serif; font-size:11pt\">Acetaldehyde and malondialdehyde (product lipid peroxidation) can react together and can form MAA-adducts. There is no direct link with UPR, but the MAA-adducts are very stable. MAA modified proteins are found in the lungs and skin.</span><span style=\"font-family:calibri,sans-serif; font-size:11pt\"> Further research is needed to detect whether the can interact with ER proteins. </span></em></p>",
+      "url": "https://aopwiki.org/relationships/1729",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1729",
+        "url": "https://aopwiki.org/relationships/1729",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "1731",
+      "up": "1511",
+      "down": "1513",
+      "adjacency": "adjacent",
+      "evidence": "High",
+      "note": null,
+      "url": "https://aopwiki.org/relationships/1731",
+      "refs": [
+       {
+        "kind": "doi",
+        "id": "10.1111/febs.14291",
+        "url": "https://doi.org/10.1111/febs.14291",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "db_record",
+        "id": "1731",
+        "url": "https://aopwiki.org/relationships/1731",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": true
+     },
+     {
+      "id": "1732",
+      "up": "1512",
+      "down": "1513",
+      "adjacency": "adjacent",
+      "evidence": "High",
+      "note": "<p><span style=\"font-family:calibri,sans-serif; font-size:11pt\">Several studies are performed using western blotting and inhibition assays to find out which proteins are activated in UPR and which have a role in cell death. CHOP has two different roles, which can induce cell death or has a protective function for survival. CHOP is activated by ATF4, which is first activated by a phosphorylated eIF2a. eIF2a is phosphorylated by an activated PERK. IRE1 and PERK activation leads to higher expression of caspases which induce cell death, by Nf-kB and ATF4 activation respectively. Another study showed a direct link between UPR and apoptosis. DHCR24 inhibited apoptosis by interfering with ER stress which resulted in lower levels of CHOP.</span></p>",
+      "url": "https://aopwiki.org/relationships/1732",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1732",
+        "url": "https://aopwiki.org/relationships/1732",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "1733",
+      "up": "1513",
+      "down": "1514",
+      "adjacency": "adjacent",
+      "evidence": "High",
+      "note": "<p><span style=\"font-family:calibri,sans-serif; font-size:11pt\">Apoptosis is a form of cell death, where neurodegeneration is the loss of neuron cells in the brain.&nbsp;</span></p>",
+      "url": "https://aopwiki.org/relationships/1733",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "1733",
+        "url": "https://aopwiki.org/relationships/1733",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "3309",
+      "up": "1508",
+      "down": "1392",
+      "adjacency": "adjacent",
+      "evidence": "Moderate",
+      "note": "<div>\n<p><span style=\"font-family:calibri,sans-serif; font-size:11pt\">The link between CYP2E1 activation and the formation of ROS, which ultimately leads to oxidative stress, was already made in the 90s. Hydroxyethyl free radicals where found in rat livers after the stimulation of CYP2E1, which eventually leads to liver damage.&nbsp; As already mentioned in the KE description, oxidative stress is defined as the moment when there is an imbalance between the ROS level and the defence mechanisms which leads to damage in the cell. </span><span style=\"font-family:calibri,sans-serif; font-size:11pt\">Research done by Haorah et al. showed that CYP2E1 indeed produces ROS. ROS levels where measured in two different situations, neuron cells where induced with ethanol (inducer of CYP2E1) or neuron cells where induced with ethanol in combination with an inhibitor for CYP2E1. ROS levels in the neuron cells decreased significantly with the inhibitor for CYP2E1 when compared with the situation without the inhibitor for CYP2E1.</span><span style=\"font-family:calibri,sans-serif; font-size:11pt\"> Three other studies, using different cell types, showed that CYP2E1 KO mice resulted in an increased level of TBARS (marker for lipid peroxidation which is induced by ROS).&nbsp;</span><span style=\"font-family:calibri,sans-serif; font-size:11pt\"> Also in two of the three studies a higher level of GSH was detected in CYP2E1 KO mice, indicating a lower level of ROS since GSH is used as a defence mechanism against ROS. </span><span style=\"font-family:calibri,sans-serif; font-size:11pt\">Furthermore recent research showed that CYP2E1 induction in granule neurons indeed results in ROS formation, but also that the inducement of CYP2E1 increased the expression of CYP2E1 itself.</span><span style=\"font-family:calibri,sans-serif; font-size:11pt\"> This was also shown in other studies, with the use of immunofluorescence detection techniques.</span><span style=\"font-family:calibri,sans-serif; font-size:11pt\"> Since activation of CYP2E1 also leads to a higher expression more ROS will be produced. This is also shown in the difference of CYP2E1 expression in alcoholics and non-drinkers, where the expression of CYP2E1 is far higher in alcoholic liver cells. Finally, oxidative stress is reached earlier in neuron cells because of the higher level of oxygen and the lower permeability of the blood vessels.</span></p>\n</div>",
+      "url": "https://aopwiki.org/relationships/3309",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "3309",
+        "url": "https://aopwiki.org/relationships/3309",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "3310",
+      "up": "1392",
+      "down": "1511",
+      "adjacency": "adjacent",
+      "evidence": "High",
+      "note": "<div>\n<p>Many recent reviews describes how ROS can react with PUFAs in cell membranes, also schematic representations of moleculaire reactions are known.<sup> </sup>Examples of earlier research done showed that inducement of antioxidants decreases the level of lipid peroxidation. Devasagayam et al. showed that increased concentration of caffeine, glutathione and ascorbic acid ihibited lipid peroxidation by reducing ROS formation. Measurements were performed in rat microsomes where TBARS (known as MDA equivalent) and LOOH (product of lipid peroxidation) were used as markers. Leuter et al. showed that there was a correleation between an increased concentration of ROS and lipid peroxidation. Leuter et al. performed the study in the brain of rats which where aging overtime.<sup> </sup>Finally, in a more recent study, resveratrol was used to measure the TBARS level at various concentration. Resveratrol is known to act as an antioxidant in vitro. Nos&aacute;l et al. showed that a higher concentration of resveratrol leads to a lower level of TBARS, which indirectly showes that a lower concentration of ROS leads to less lipid peroxidation</p>\n</div>",
+      "url": "https://aopwiki.org/relationships/3310",
+      "refs": [
+       {
+        "kind": "db_record",
+        "id": "3310",
+        "url": "https://aopwiki.org/relationships/3310",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": false
+     },
+     {
+      "id": "3311",
+      "up": "1392",
+      "down": "1512",
+      "adjacency": "adjacent",
+      "evidence": "Moderate",
+      "note": "<div>\n<p><span style=\"font-family:calibri,sans-serif; font-size:11pt\">Several studies are performed to link oxidative stress with the UPR. Hayashi et al. showed that ROS, and specifically superoxide, plays a role in inducing ER stress by the UPR. Overexpression of SOD1, an antioxidant, reduces the induction of ATF-4 and CHOP, which are proteins released during UPR. Measurement were performed during ischemic brain injury.</span><span style=\"font-family:calibri,sans-serif; font-size:11pt\"> Chen et al. looked at the effect of ethanol on ER stress in neuron cells. Ethanol induces ROS formation by CYP2E1 activation, when antioxidant N-acetyl-L-cysteine (NAC) or GSH scavenged the production of ROS there an elimination of the expression of ER markers. </span><span style=\"font-family:calibri,sans-serif; font-size:11pt\">Another possibility of ROS generating UPR is the interference of ROS with the folding of proteins in the ER. ROS can stimulate unfolded proteins to transform into misfolding proteins, or inactivate PDI/ERO1 which are responsible for the oxidation of unfolded proteins.</span><span style=\"font-family:calibri,sans-serif; font-size:11pt\"> Research on steatosis in the liver cells by Tsedensodnom et al. showed that after only after 2 hours of ethanol exposure a UPR response already can be measured. mRNAs levels of Bip, grp94 and dnajc3 were detected, which are known ER stress chaperones.</span><span style=\"font-family:calibri,sans-serif; font-size:11pt\"> Another pathway of inducing ER stress by UPR is that ROS can cause mitochondrial dysfunction. Cigarette smoke extract in retinal pigmented epithelial leads to accumulation of H<sub>2</sub>O<sub>2</sub> in the mitochondria, which resulted in higher expression of UPR sensors.</span></p>\n</div>",
+      "url": "https://aopwiki.org/relationships/3311",
+      "refs": [
+       {
+        "kind": "doi",
+        "id": "10.1002/9780470572702",
+        "url": "https://doi.org/10.1002/9780470572702",
+        "from_db": "aopwiki"
+       },
+       {
+        "kind": "db_record",
+        "id": "3311",
+        "url": "https://aopwiki.org/relationships/3311",
+        "from_db": "aopwiki"
+       }
+      ],
+      "has_literature": true
+     }
+    ],
+    "refs": [
+     {
+      "kind": "doi",
+      "id": "10.1002/9780470572702",
+      "url": "https://doi.org/10.1002/9780470572702",
+      "from_db": "aopwiki"
+     },
+     {
+      "kind": "db_record",
+      "id": "260",
+      "url": "https://aopwiki.org/aops/260",
+      "from_db": "aopwiki"
+     }
+    ],
+    "has_literature": true
    }
-  ]
+  ],
+  "no_record": [],
+  "gaps": []
  }
 }
