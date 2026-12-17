@@ -422,6 +422,22 @@ def _reactome_release() -> str:
     return r.text.strip()
 
 
+# AOP-Wiki。许可逐条 AOP 判断（见 DATA_SOURCES.md §4）：导入时只收 BY-SA 与 Open for adoption。
+# 用季度存档而不是每晚导出，版本固定才能复现。
+AOPWIKI_RELEASE = "2026-10-01"
+AOPWIKI_URL = f"https://aopwiki.org/downloads/aop-wiki-xml-{AOPWIKI_RELEASE}.gz"
+
+
+def fetch_aopwiki(d: Path, root: Path) -> dict:
+    """季度存档是一个 gz 的 XML，原样落盘，不解压。"""
+    info = download(AOPWIKI_URL, d / "aop-wiki.xml.gz")
+    with gzip.open(d / "aop-wiki.xml.gz", "rb") as fh:
+        head = fh.read(4096).decode("utf-8", "replace")
+    if "aop-xml" not in head:
+        raise FetchError("aop-wiki.xml.gz: not the AOP-Wiki XML export")
+    return write_manifest(d, AOPWIKI_RELEASE, [info])
+
+
 FETCHERS = {
     "unichem": fetch_unichem,
     "pubchem": fetch_pubchem,
@@ -433,6 +449,7 @@ FETCHERS = {
     "wikidata": fetch_wikidata,
     "pharmgkb": fetch_pharmgkb,
     "reactome": fetch_reactome,
+    "aopwiki": fetch_aopwiki,
 }
 
 

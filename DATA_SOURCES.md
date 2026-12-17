@@ -141,6 +141,24 @@
 - `references` 是自由 HTML 文本，不是结构化 PMID 字段，PMID/DOI 需要从文本里抽，抽取率待 P1 实测
 - `vendor-specific` 段把内部 UUID 映射到公开的 AOP-Wiki 数字编号（AOP / KE / KER / stressor 各一套）
 
+**全量实测（2026-12-17，季度存档 `aop-wiki-xml-2026-10-01.gz`，10.1 MB，sha256 `317c591d…`）**：
+
+| 项 | 数 |
+|---|---|
+| AOP | 599（BY-SA 528 / Open for adoption 41 / **All rights reserved 30**） |
+| 关键事件 KE | 1,602（Cellular 542、Molecular 449、Tissue 222、Organ 196、Individual 157、Population 36） |
+| 关键事件关系 KER | 2,381 |
+| 应激源 stressor | 757（442 个挂了化学物；6 个挂了不止一个） |
+| 化学物 | 440（416 个自带 InChIKey） |
+| 物种术语 | 357（221 个来自 NCBI；其余是自由文本或维基用户自建） |
+
+- **定位**：348 个 KE 有 `organ-term`（347 个是 UBERON），428 个有 `cell-term`（426 个是 CL）。即约两成 KE 能直接落到器官或细胞类型上，其余只有生物组织层级
+- **AOP 与应激源的归属**：`aop/aop-stressors/aop-stressor@stressor-id`，260 个 AOP 有，共 870 条
+- **物种**：严格判定（`source-id` 为 `9606` 或 `WCS_9606`）只有 3 个术语；许可合格的 569 个 AOP 中，376 个在 AOP 或其 KE 上声明了人类，其中 195 个同时有应激源，覆盖 220 个 InChIKey
+- **与现库交集**：这 220 个里 164 个在当前快照的 `compound` 表中有完全相同的 InChIKey（按骨架前 14 位匹配则为 198）
+- **文献是最大的缺口**：`references` 是自由 HTML。把 KE/KER 整个节点的文本都扫一遍，也只有 325/1,602 个 KE 与 394/2,381 个 KER 能抽出 PMID 或 DOI（PMID 远少于 DOI：KE 80 个、KER 93 个）。其余条目能拿出来的只有 AOP-Wiki 自己的策展记录编号
+- 对乙酰氨基酚命中 1 条 AOP：「CYP2E1 activation and formation of protein adducts leading to neurodegeneration」，BY-SA，声明人类，4 个 KE、8 条 KER
+
 ### 补充
 - **CTD**（Comparative Toxicogenomics Database）：化学物-基因-疾病关系，带 PMID
 - **EPA CompTox / ToxCast**：高通量筛选数据，可作为"硬性指标"证据类型

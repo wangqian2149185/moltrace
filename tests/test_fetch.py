@@ -136,3 +136,16 @@ def test_download_gives_up_without_progress(tmp_path, monkeypatch):
     with pytest.raises(common.FetchError, match="without progress"):
         common.download("http://127.0.0.1:1/f", tmp_path / "f")
     assert waits == [15, 30, 60, 120, 240, 480, 600]
+
+
+def test_aopwiki_rejects_a_file_that_is_not_the_xml_export(tmp_path, monkeypatch):
+    """季度存档换成别的内容就该报错，不能把不是 AOP-Wiki 的东西当成它落盘。"""
+
+    def fake_download(url, dest, checksum=None):
+        with gzip.open(dest, "wb") as fh:
+            fh.write(b"<html><body>not the export</body></html>")
+        return {"bytes": dest.stat().st_size, "sha256": "x"}
+
+    monkeypatch.setattr(sources, "download", fake_download)
+    with pytest.raises(common.FetchError, match="not the AOP-Wiki XML export"):
+        sources.fetch_aopwiki(tmp_path, tmp_path)

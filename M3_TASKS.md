@@ -13,21 +13,21 @@
 - [x] 许可是**逐条 AOP** 的，不是整库一个许可。取值三种：`All rights reserved` / `BY-SA` / `Open for adoption`
 - [x] 许可写在 XML 的 `aop/status/wiki-license`，可在导入时逐条判断（元素名叫 license，取值也确实是许可）
 - [x] 下载为官方批量文件：季度存档（固定）与每晚导出（滚动）
-- [ ] 列出要下载的文件、来源和大小，交项目负责人批准
-- [ ] 更新 `DATA_SOURCES.md`：许可逐条、核实日期、下载地址
+- [x] 列出要下载的文件、来源和大小，交项目负责人批准（2026-12-17 批准）
+- [x] 更新 `DATA_SOURCES.md`：许可逐条、核实日期、下载地址
 
 **验收**：许可有官方原文依据；未经批准不下载。
 
 ## P1 · AOP-Wiki 数据摸底
 
-- [ ] 下载季度存档，原样落盘并记录校验和
-- [ ] 统计：AOP / KE / KER 数量，三种许可各多少条，物种适用性的取值分布
-- [ ] 弄清四件事：
-  - 分子怎么连上级联（`stressor/chemicals/chemical-initiator` → `chemical` 带 InChIKey）
-  - stressor 与 AOP 的归属关系在全量文件里如何表达
-  - KE 的定位字段（`organ-term` / `cell-term`）填充率
-  - 文献：`references` 是自由 HTML，不是 PMID 字段，能抽出 PMID/DOI 的比例是多少
-- [ ] 用对乙酰氨基酚（AOP-Wiki 有记录）逐条核对
+- [x] 下载季度存档，原样落盘并记录校验和（10.1 MB，sha256 `317c591d…`）
+- [x] 统计：数字见 `DATA_SOURCES.md` §4
+- [x] 弄清四件事：
+  - 分子怎么连上级联：`aop-stressors` → `stressor/chemicals/chemical-initiator` → `chemical`（416/440 自带 InChIKey）
+  - stressor 与 AOP 的归属：`aop/aop-stressors/aop-stressor@stressor-id`，260 个 AOP、870 条
+  - KE 定位填充率：348 个有 UBERON 器官，428 个有 CL 细胞类型，约占两成
+  - 文献：扫遍整个节点的文本，仅 325/1,602 个 KE 与 394/2,381 个 KER 能抽出 PMID 或 DOI
+- [x] 用对乙酰氨基酚逐条核对：命中 1 条 AOP（CYP2E1 → 蛋白加合物 → 神经退行），BY-SA、人类、4 KE / 8 KER
 
 **验收**：给出字段说明与实测数字。文献抽取比例要如实报出，不得把「正文里提到文献」算作结构化文献。
 
