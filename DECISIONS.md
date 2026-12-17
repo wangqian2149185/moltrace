@@ -239,3 +239,20 @@
 - 器官字段必须同时写明来源（`source` 或 `cell_type_ontology`），细胞类型原文一并保留。
 - `edge` 的唯一约束由 (快照, 起点, 终点, 作用) 改为再加 `class`：同一对分子在药效与代谢下可以各有一条边，原约束会把它们挤成一条。
 **影响**：`db/migrations/0006_reaction.sql`，已在 moltrace 与 moltrace_test 应用。
+
+## 2026-12-17 · PharmGKB 通路的建模方式
+**决策**：
+- **一步反应**写进 `reaction`：底物、产物、酶、转运体各为参与者。**调控**（甲激活或抑制乙）不是「底物 → 产物」，写成 `edge` 的 ACTIVATOR / INHIBITOR，与 ChEMBL 的机制同表同形。
+- 本快照只接入 Biochemical Reaction、Conversion、Transport、Activation、Inhibition 五种；Leads To（指向疾病）与 Complex Assembly 等记入缺口，留给 M3。
+- **通路类别**取来源库自己的标注（文件名的 Pharmacokinetics / Pharmacodynamics）。两者都标时按反应类型分：转化与转运算代谢，调控算药效学。都没标则记为「未分类」，不猜。
+- 标为 In_Progress 的草稿通路不入库，记入缺口。
+- 参与者标识符走 PharmGKB 自己的词表（名称在同一来源内精确匹配到 PA 编号，同名多义的不选），再由 PA 编号取 UniProt 与 InChI。跨库不做模糊匹配。
+- 酶或转运体映射不到时只丢掉它自己并记下原因，这一步仍然入库；底物或产物映射不到才整步丢弃。
+- 反应的 `source_record_id` 用行内容的摘要：来源库的行没有 ID，这样重跑结果一致且与行序无关。
+**影响**：`etl/fetch/sources.py`、`etl/normalize/pathways.py`、`etl/normalize/organs.py`。
+**结果**：3,263 行中入库 542 步反应与 115 条调控边，另有 3,345 条缺口，每条都带原因。对乙酰氨基酚的葡萄糖醛酸化、硫酸化、生成 NAPQI 与谷胱甘肽结合均为 A 级，定位在肝脏。
+
+## 2026-12-17 · 切片结构升级到第 2 版
+**决策**：切片新增 `reactions`（含参与者、器官及其依据、文献、许可）与 `no_record`；反应里的代谢物也有节点，带 InChIKey。`gaps` 中的「尚未接入」只剩毒理。有 A 级作用关系**或**在某一步反应里当底物或产物的分子才生成切片，共 3,043 份。
+**界面**：「尚未接入」与「无记录」措辞分开；代谢泳道按「底物 → 产物」分层，酶标在箭头上，转运画成节点上的回环；只在反应里出现的酶不进药效学泳道。
+**影响**：`precompute/slices.py`、`precompute/golden.py`、`web/app.js`。
