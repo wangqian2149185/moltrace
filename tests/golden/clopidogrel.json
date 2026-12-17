@@ -30,11 +30,17 @@
  "has_slice": true,
  "gaps": [],
  "slice": {
-  "schema_version": 1,
+  "schema_version": 2,
   "licenses": {
    "chembl": {
     "license": "CC BY-SA 3.0",
     "share_alike": true
+   },
+   "pharmgkb": {
+    "license": "CC BY-SA 4.0",
+    "share_alike": true,
+    "no_sale": true,
+    "cite": "https://www.clinpgx.org/page/citingClinpgx"
    },
    "uniprot": {
     "license": "CC BY 4.0",
@@ -244,18 +250,181 @@
     "has_literature": true
    }
   ],
+  "reactions": [
+   {
+    "id": "PA154424674/06f010b96885",
+    "kind": "transport",
+    "cls": "met",
+    "pathway": {
+     "id": "PA154424674",
+     "name": "Clopidogrel Pathway Pharmacokinetics"
+    },
+    "organ": null,
+    "organ_basis": null,
+    "cell_type": "null",
+    "cell_type_cl": null,
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA154424674/06f010b96885",
+    "share_alike": true,
+    "no_sale": true,
+    "description": "Transport from clopidogrel to clopidogrel.",
+    "parts": [
+     {
+      "role": "product",
+      "id": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+      "kind": "compound",
+      "en": "CLOPIDOGREL",
+      "symbol": null,
+      "source_name": "clopidogrel"
+     },
+     {
+      "role": "substrate",
+      "id": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+      "kind": "compound",
+      "en": "CLOPIDOGREL",
+      "symbol": null,
+      "source_name": "clopidogrel"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "10440419",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10440419/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "10440420",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10440420/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "PA154424674/949f4c6efe67",
+    "kind": "transport",
+    "cls": "met",
+    "pathway": {
+     "id": "PA154424674",
+     "name": "Clopidogrel Pathway Pharmacokinetics"
+    },
+    "organ": null,
+    "organ_basis": null,
+    "cell_type": "enterocyte",
+    "cell_type_cl": null,
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA154424674/949f4c6efe67",
+    "share_alike": true,
+    "no_sale": true,
+    "description": "Transport from clopidogrel to clopidogrel.",
+    "parts": [
+     {
+      "role": "product",
+      "id": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+      "kind": "compound",
+      "en": "CLOPIDOGREL",
+      "symbol": null,
+      "source_name": "clopidogrel"
+     },
+     {
+      "role": "substrate",
+      "id": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+      "kind": "compound",
+      "en": "CLOPIDOGREL",
+      "symbol": null,
+      "source_name": "clopidogrel"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "1510701",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1510701/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "PA154424674/e550658ee4e0",
+    "kind": "transport",
+    "cls": "met",
+    "pathway": {
+     "id": "PA154424674",
+     "name": "Clopidogrel Pathway Pharmacokinetics"
+    },
+    "organ": null,
+    "organ_basis": null,
+    "cell_type": "enterocyte",
+    "cell_type_cl": null,
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA154424674/e550658ee4e0",
+    "share_alike": true,
+    "no_sale": true,
+    "description": "Transport from clopidogrel to clopidogrel. This interaction is catalyzed by ABCB1.",
+    "parts": [
+     {
+      "role": "product",
+      "id": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+      "kind": "compound",
+      "en": "CLOPIDOGREL",
+      "symbol": null,
+      "source_name": "clopidogrel"
+     },
+     {
+      "role": "substrate",
+      "id": "GKTWGGQPFAXNFI-HNNXBMFYSA-N",
+      "kind": "compound",
+      "en": "CLOPIDOGREL",
+      "symbol": null,
+      "source_name": "clopidogrel"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "17112805",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17112805/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "19106083",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19106083/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "20801498",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20801498/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "23056288",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23056288/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "27380588",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27380588/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   }
+  ],
+  "no_record": [],
   "gaps": [
    {
     "reason": "source_not_integrated",
-    "class": "metabolism"
-   },
-   {
-    "reason": "source_not_integrated",
     "class": "toxicology"
-   },
-   {
-    "reason": "source_not_integrated",
-    "class": "transport"
    }
   ]
  }

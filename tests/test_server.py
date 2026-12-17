@@ -7,6 +7,7 @@ import pytest
 
 from etl.normalize.compounds import load_compounds
 from etl.normalize.mechanisms import load_mechanisms
+from etl.normalize.pathways import load_pathways
 from etl.normalize.protein_organs import load_protein_organs
 from etl.normalize.proteins import load_proteins
 from precompute.slices import write_slices
@@ -48,7 +49,13 @@ def ask(tmp_path_factory):
     out = tmp_path_factory.mktemp("slices")
     with psycopg.connect(DSN) as conn:
         conn.execute("INSERT INTO snapshot (id, source_versions) VALUES (%s, '{}')", (SID,))
-        for load in (load_compounds, load_proteins, load_protein_organs, load_mechanisms):
+        for load in (
+            load_compounds,
+            load_proteins,
+            load_protein_organs,
+            load_mechanisms,
+            load_pathways,
+        ):
             load(conn, SID, RAW)
         write_slices(conn, SID, out / SID)
         yield lambda q: lookup(conn, SID, q, out)

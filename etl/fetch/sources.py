@@ -13,6 +13,7 @@ import json
 import re
 import tarfile
 import time
+import zipfile
 from pathlib import Path
 
 import httpx
@@ -344,6 +345,35 @@ def fetch_wikidata(d: Path, root: Path) -> dict:
 
 
 # 顺序有意义：pubchem 的筛选依赖 unichem
+# ClinPGx（原 PharmGKB）。许可 CC BY-SA 4.0 + 不得出售，随包附 LICENSE.txt，见 DATA_SOURCES.md
+PHARMGKB_BASE = "https://api.clinpgx.org/v1/download/file/data"
+PHARMGKB_FILES = (
+    "pathways-tsv",  # 286 条通路，每步带 PMID，但只有名称
+    "pathways-biopax",  # 129 条通路，带 GO 亚细胞定位
+    "genes",  # PA 基因 ID → UniProt / HGNC
+    "drugs",  # PA 药物 ID → InChI
+    "chemicals",  # 同上，非药物化合物
+)
+
+
+def fetch_pharmgkb(d: Path, root: Path) -> dict:
+    """下载官方批量包并原样落盘。版本取包内的构建日期，各包须一致。"""
+    infos, versions = [], set()
+    for name in PHARMGKB_FILES:
+        info = download(f"{PHARMGKB_BASE}/{name}.zip", d / f"{name}.zip")
+        infos.append(info)
+        with zipfile.ZipFile(d / f"{name}.zip") as z:
+            created = [n for n in z.namelist() if n.startswith("CREATED_")]
+            if len(created) != 1:
+                raise FetchError(f"{name}.zip: expected one CREATED_* file, found {created}")
+            versions.add(created[0].removeprefix("CREATED_").removesuffix(".txt"))
+            if "LICENSE.txt" not in z.namelist():
+                raise FetchError(f"{name}.zip: no LICENSE.txt; licence must ship with the data")
+    if len(versions) != 1:
+        raise FetchError(f"pharmgkb: packages built on different dates: {sorted(versions)}")
+    return write_manifest(d, versions.pop(), infos)
+
+
 FETCHERS = {
     "unichem": fetch_unichem,
     "pubchem": fetch_pubchem,
@@ -353,6 +383,7 @@ FETCHERS = {
     "anatomogram": fetch_anatomogram,
     "chembl": fetch_chembl,
     "wikidata": fetch_wikidata,
+    "pharmgkb": fetch_pharmgkb,
 }
 
 

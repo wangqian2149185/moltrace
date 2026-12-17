@@ -30,11 +30,17 @@
  "has_slice": true,
  "gaps": [],
  "slice": {
-  "schema_version": 1,
+  "schema_version": 2,
   "licenses": {
    "chembl": {
     "license": "CC BY-SA 3.0",
     "share_alike": true
+   },
+   "pharmgkb": {
+    "license": "CC BY-SA 4.0",
+    "share_alike": true,
+    "no_sale": true,
+    "cite": "https://www.clinpgx.org/page/citingClinpgx"
    },
    "uniprot": {
     "license": "CC BY 4.0",
@@ -60,7 +66,14 @@
    },
    "inchikey_source": "chembl"
   },
-  "organs": [],
+  "organs": [
+   {
+    "ub": "UBERON:0002107",
+    "cls": [
+     "met"
+    ]
+   }
+  ],
   "nodes": [
    {
     "id": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
@@ -76,6 +89,96 @@
     "tier": "A",
     "source_db": "chembl",
     "source_record_id": "CHEMBL269732"
+   },
+   {
+    "id": "P01137",
+    "kind": "target",
+    "zh": null,
+    "en": "Transforming growth factor beta-1 proprotein",
+    "symbol": "TGFB1",
+    "cls": [
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "P01137",
+     "hgnc": [
+      "HGNC:11766"
+     ],
+     "uniprot_id": "TGFB1_HUMAN",
+     "gene_symbol": "TGFB1",
+     "ensembl_gene": [
+      "ENSG00000105329"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Secreted, extracellular space, extracellular matrix",
+      "go": [],
+      "topology": null,
+      "orientation": null,
+      "molecule": "Latency-associated peptide",
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "17827158",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Secreted",
+      "go": [
+       "GO:0005576"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": "Transforming growth factor beta-1",
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "17827158",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "29483653",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "13FJ",
+     "1KLA",
+     "1KLC",
+     "1KLD",
+     "3KFD",
+     "4KV5",
+     "5FFO",
+     "5VQP",
+     "6GFF",
+     "6OM2",
+     "6P7J",
+     "7Y1R",
+     "7Y1T",
+     "8C7H",
+     "8REW",
+     "8UDZ",
+     "8VSC",
+     "8VSD",
+     "9FDY",
+     "9FKP",
+     "9VJJ"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P01137"
    },
    {
     "id": "P62942",
@@ -296,18 +399,215 @@
     "has_literature": true
    }
   ],
+  "reactions": [
+   {
+    "id": "PA165985892/3bb87cae91ac",
+    "kind": "conversion",
+    "cls": "pd",
+    "pathway": {
+     "id": "PA165985892",
+     "name": "Tacrolimus Cyclosporine Pathway Pharmacodynamics"
+    },
+    "organ": null,
+    "organ_basis": null,
+    "cell_type": "lymphocyte",
+    "cell_type_cl": "CL:0000542",
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA165985892/3bb87cae91ac",
+    "share_alike": true,
+    "no_sale": true,
+    "description": null,
+    "parts": [
+     {
+      "role": "product",
+      "id": "P01137",
+      "kind": "protein",
+      "en": "Transforming growth factor beta-1 proprotein",
+      "symbol": "TGFB1",
+      "source_name": "TGFB1"
+     },
+     {
+      "role": "substrate",
+      "id": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+      "kind": "compound",
+      "en": "TACROLIMUS ANHYDROUS",
+      "symbol": null,
+      "source_name": "tacrolimus"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "10071036",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10071036/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "12427154",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12427154/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "PA165986114/021580d2b822",
+    "kind": "transport",
+    "cls": "met",
+    "pathway": {
+     "id": "PA165986114",
+     "name": "Tacrolimus Cyclosporine Pathway Pharmacokinetics"
+    },
+    "organ": null,
+    "organ_basis": null,
+    "cell_type": "enterocyte",
+    "cell_type_cl": null,
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA165986114/021580d2b822",
+    "share_alike": true,
+    "no_sale": true,
+    "description": null,
+    "parts": [
+     {
+      "role": "product",
+      "id": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+      "kind": "compound",
+      "en": "TACROLIMUS ANHYDROUS",
+      "symbol": null,
+      "source_name": "tacrolimus"
+     },
+     {
+      "role": "substrate",
+      "id": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+      "kind": "compound",
+      "en": "TACROLIMUS ANHYDROUS",
+      "symbol": null,
+      "source_name": "tacrolimus"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15041303",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15041303/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "15244495",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15244495/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "PA165986114/5eb65962bc3a",
+    "kind": "transport",
+    "cls": "met",
+    "pathway": {
+     "id": "PA165986114",
+     "name": "Tacrolimus Cyclosporine Pathway Pharmacokinetics"
+    },
+    "organ": null,
+    "organ_basis": null,
+    "cell_type": "enterocyte",
+    "cell_type_cl": null,
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA165986114/5eb65962bc3a",
+    "share_alike": true,
+    "no_sale": true,
+    "description": null,
+    "parts": [
+     {
+      "role": "product",
+      "id": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+      "kind": "compound",
+      "en": "TACROLIMUS ANHYDROUS",
+      "symbol": null,
+      "source_name": "tacrolimus"
+     },
+     {
+      "role": "substrate",
+      "id": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+      "kind": "compound",
+      "en": "TACROLIMUS ANHYDROUS",
+      "symbol": null,
+      "source_name": "tacrolimus"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15919446",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15919446/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "7681059",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7681059/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "PA165986114/a8d97f492eb9",
+    "kind": "transport",
+    "cls": "met",
+    "pathway": {
+     "id": "PA165986114",
+     "name": "Tacrolimus Cyclosporine Pathway Pharmacokinetics"
+    },
+    "organ": "UBERON:0002107",
+    "organ_basis": "cell_type_ontology",
+    "cell_type": "hepatocyte",
+    "cell_type_cl": "CL:0000182",
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA165986114/a8d97f492eb9",
+    "share_alike": true,
+    "no_sale": true,
+    "description": null,
+    "parts": [
+     {
+      "role": "product",
+      "id": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+      "kind": "compound",
+      "en": "TACROLIMUS ANHYDROUS",
+      "symbol": null,
+      "source_name": "tacrolimus"
+     },
+     {
+      "role": "substrate",
+      "id": "QJJXYPPXXYFBGM-LFZNUXCKSA-N",
+      "kind": "compound",
+      "en": "TACROLIMUS ANHYDROUS",
+      "symbol": null,
+      "source_name": "tacrolimus"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "15041303",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15041303/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   }
+  ],
+  "no_record": [],
   "gaps": [
    {
     "reason": "source_not_integrated",
-    "class": "metabolism"
-   },
-   {
-    "reason": "source_not_integrated",
     "class": "toxicology"
-   },
-   {
-    "reason": "source_not_integrated",
-    "class": "transport"
    }
   ]
  }

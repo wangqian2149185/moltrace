@@ -83,8 +83,26 @@ def coverage(conn, sid: str) -> dict[str, float | int]:
         f"""SELECT count(*), count(*) FILTER (WHERE p.pdb_ids = '{{}}'),
                    count(*) FILTER (WHERE p.pdb_ids IS NULL) {used}"""
     )
+    reactions, with_organ, pathways, rx_pmids = one(
+        """SELECT count(*), count(*) FILTER (WHERE r.organ_uberon IS NOT NULL),
+                  count(DISTINCT r.pathway_id),
+                  coalesce(avg((SELECT count(*) FROM reaction_evidence v
+                                WHERE v.reaction_id = r.id AND v.kind = 'pmid')), 0)::float8
+           FROM reaction r WHERE r.snapshot_id = %(s)s"""
+    )
     return {
         "molecules": one("SELECT count(*) FROM compound WHERE snapshot_id = %(s)s")[0],
+        "reactions": reactions,
+        "reaction_pathways": pathways,
+        "reactions_with_organ": with_organ,
+        "pmids_per_reaction": rx_pmids,
+        "reaction_gaps": one("SELECT count(*) FROM reaction_gap WHERE snapshot_id = %(s)s")[0],
+        "molecules_in_reactions": one(
+            """SELECT count(DISTINCT e.primary_id) FROM reaction_participant p
+               JOIN entity e ON e.id = p.entity_id AND e.type = 'compound'
+               JOIN reaction r ON r.id = p.reaction_id AND r.source_db = p.source_db
+               WHERE r.snapshot_id = %(s)s AND p.role IN ('substrate','product')"""
+        )[0],
         "molecules_with_a_edges": one(
             "SELECT count(*) FROM coverage WHERE snapshot_id = %(s)s AND tier_a_edges > 0"
         )[0],
@@ -126,6 +144,15 @@ def report(sid: str, c: dict) -> str:
 | 收录的分子 | {c["molecules"]:,} |
 | 能产出 A 级作用关系 | {c["molecules_with_a_edges"]:,} |
 | 有机制记录但画不成关系，附原因 | {c["molecules_with_gaps_only"]:,} |
+| 出现在某一步反应里 | {c["molecules_in_reactions"]:,} |
+
+| 反应（代谢、转运） | 数量 |
+|---|---|
+| 入库的反应 | {c["reactions"]:,} |
+| 来自策展通路 | {c["reaction_pathways"]:,} 条 |
+| 带器官 | {share("reactions_with_organ", "reactions")} |
+| 平均每步的 PMID | {c["pmids_per_reaction"]:.2f} |
+| 来源库有、但画不出来并记下原因 | {c["reaction_gaps"]:,} |
 
 | A 级作用关系 | 数量 |
 |---|---|
@@ -143,8 +170,9 @@ def report(sid: str, c: dict) -> str:
 | 没有直接证据的亚细胞定位 | {share("proteins_without_direct_location", "target_proteins")} |
 | 有器官数据 | {share("proteins_with_organs", "target_proteins")} |
 
-代谢、毒理与转运的数据源尚未接入，不在统计之内。
-机制数据来自 ChEMBL（CC BY-SA 3.0），蛋白数据来自 UniProt（CC BY 4.0）。
+毒理通路的数据源尚未接入，不在统计之内。
+机制数据来自 ChEMBL（CC BY-SA 3.0），通路数据来自 PharmGKB / ClinPGx（CC BY-SA 4.0，且不得出售），
+蛋白数据来自 UniProt（CC BY 4.0）。
 """
 
 

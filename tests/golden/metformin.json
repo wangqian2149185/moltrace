@@ -32,11 +32,17 @@
  "has_slice": true,
  "gaps": [],
  "slice": {
-  "schema_version": 1,
+  "schema_version": 2,
   "licenses": {
    "chembl": {
     "license": "CC BY-SA 3.0",
     "share_alike": true
+   },
+   "pharmgkb": {
+    "license": "CC BY-SA 4.0",
+    "share_alike": true,
+    "no_sale": true,
+    "cite": "https://www.clinpgx.org/page/citingClinpgx"
    },
    "uniprot": {
     "license": "CC BY 4.0",
@@ -65,7 +71,15 @@
    },
    "inchikey_source": "chembl"
   },
-  "organs": [],
+  "organs": [
+   {
+    "ub": "UBERON:0002107",
+    "cls": [
+     "met",
+     "pd"
+    ]
+   }
+  ],
   "nodes": [
    {
     "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
@@ -1014,6 +1028,197 @@
     "tier": "A",
     "source_db": "uniprot",
     "source_record_id": "O75489"
+   },
+   {
+    "id": "O75751",
+    "kind": "target",
+    "zh": null,
+    "en": "Solute carrier family 22 member 3",
+    "symbol": "SLC22A3",
+    "cls": [
+     "met",
+     "pd"
+    ],
+    "ids": {
+     "uniprot": "O75751",
+     "hgnc": [
+      "HGNC:10967"
+     ],
+     "uniprot_id": "S22A3_HUMAN",
+     "gene_symbol": "SLC22A3",
+     "ensembl_gene": [
+      "ENSG00000146477"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cell membrane",
+      "go": [
+       "GO:0005886"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "15817714",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "20858707",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Apical cell membrane",
+      "go": [
+       "GO:0016324"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "15817714",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "16263091",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Basolateral cell membrane",
+      "go": [
+       "GO:0016323"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "15817714",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Mitochondrion membrane",
+      "go": [
+       "GO:0031966"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "O88446",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": "Endomembrane system",
+      "go": [
+       "GO:0012505"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "O88446",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": "Nucleus membrane",
+      "go": [
+       "GO:0031965"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "O88446",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": "Nucleus outer membrane",
+      "go": [
+       "GO:0005640"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "O88446",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": "Localized to the apical/brush border membrane of enterocytes (PubMed:16263091). Localized to the luminal/apical membrane of ciliated epithelial cells in bronchi (PubMed:15817714). Localized to the basolateral membrane of intermediate cells in bronchi (PubMed:15817714). Localized to the entire plasma membrane of basal cells in bronchi (PubMed:15817714)",
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "15817714",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "16263091",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "7ZH0",
+     "7ZH6",
+     "7ZHA"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O75751"
    },
    {
     "id": "O95139",
@@ -2506,6 +2711,126 @@
     "source_record_id": "Q16795"
    },
    {
+    "id": "Q86VL8",
+    "kind": "target",
+    "zh": null,
+    "en": "Multidrug and toxin extrusion protein 2",
+    "symbol": "SLC47A2",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "Q86VL8",
+     "hgnc": [
+      "HGNC:26439"
+     ],
+     "uniprot_id": "S47A2_HUMAN",
+     "gene_symbol": "SLC47A2",
+     "ensembl_gene": [
+      "ENSG00000180638"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cell membrane",
+      "go": [
+       "GO:0005886"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "19158817",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Apical cell membrane",
+      "go": [
+       "GO:0016324"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "16807400",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "21419862",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": "Detected in the renal urinary tubules",
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "21419862",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Apical cell membrane",
+      "go": [
+       "GO:0016324"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": "Isoform 6",
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "16807400",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": "Isoform 6",
+      "note": "Localized at the brush border membranes of the proximal tubules",
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "16807400",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q86VL8"
+   },
+   {
     "id": "Q86Y39",
     "kind": "target",
     "zh": null,
@@ -2607,6 +2932,102 @@
     "tier": "A",
     "source_db": "uniprot",
     "source_record_id": "Q8N183"
+   },
+   {
+    "id": "Q96FL8",
+    "kind": "target",
+    "zh": null,
+    "en": "Multidrug and toxin extrusion protein 1",
+    "symbol": "SLC47A1",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "Q96FL8",
+     "hgnc": [
+      "HGNC:25588"
+     ],
+     "uniprot_id": "S47A1_HUMAN",
+     "gene_symbol": "SLC47A1",
+     "ensembl_gene": [
+      "ENSG00000142494"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cell membrane",
+      "go": [
+       "GO:0005886"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "16641166",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "18305230",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "19158817",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Apical cell membrane",
+      "go": [
+       "GO:0016324"
+      ],
+      "topology": "Multi-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "16330770",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": "Localizes to the plasma membrane; at the brush border membranes of the proximal tubules (kidney) and at the bile caniculi (liver)",
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "16330770",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "9R10",
+     "9R1E",
+     "9R1F",
+     "9R1G"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "Q96FL8"
    },
    {
     "id": "Q9BU61",
@@ -5652,18 +6073,265 @@
     "has_literature": true
    }
   ],
+  "reactions": [
+   {
+    "id": "PA165948259/629fd85cf2f8",
+    "kind": "transport",
+    "cls": "met",
+    "pathway": {
+     "id": "PA165948259",
+     "name": "Metformin Pathway Pharmacokinetics"
+    },
+    "organ": null,
+    "organ_basis": null,
+    "cell_type": "cell",
+    "cell_type_cl": "CL:0000000",
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA165948259/629fd85cf2f8",
+    "share_alike": true,
+    "no_sale": true,
+    "description": null,
+    "parts": [
+     {
+      "role": "product",
+      "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "METFORMIN",
+      "symbol": null,
+      "source_name": "metformin"
+     },
+     {
+      "role": "substrate",
+      "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "METFORMIN",
+      "symbol": null,
+      "source_name": "metformin"
+     },
+     {
+      "role": "transporter",
+      "id": "Q86VL8",
+      "kind": "protein",
+      "en": "Multidrug and toxin extrusion protein 2",
+      "symbol": "SLC47A2",
+      "source_name": "SLC47A2"
+     },
+     {
+      "role": "transporter",
+      "id": "Q96FL8",
+      "kind": "protein",
+      "en": "Multidrug and toxin extrusion protein 1",
+      "symbol": "SLC47A1",
+      "source_name": "SLC47A1"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "17509534",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17509534/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "18674516",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18674516/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "19164462",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19164462/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "19332510",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19332510/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "PA165948259/93eab3827b67",
+    "kind": "transport",
+    "cls": "met",
+    "pathway": {
+     "id": "PA165948259",
+     "name": "Metformin Pathway Pharmacokinetics"
+    },
+    "organ": "UBERON:0002107",
+    "organ_basis": "cell_type_ontology",
+    "cell_type": "hepatocyte",
+    "cell_type_cl": "CL:0000182",
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA165948259/93eab3827b67",
+    "share_alike": true,
+    "no_sale": true,
+    "description": null,
+    "parts": [
+     {
+      "role": "product",
+      "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "METFORMIN",
+      "symbol": null,
+      "source_name": "metformin"
+     },
+     {
+      "role": "substrate",
+      "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "METFORMIN",
+      "symbol": null,
+      "source_name": "metformin"
+     },
+     {
+      "role": "transporter",
+      "id": "O75751",
+      "kind": "protein",
+      "en": "Solute carrier family 22 member 3",
+      "symbol": "SLC22A3",
+      "source_name": "SLC22A3"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "18384255",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18384255/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "21241070",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21241070/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "PA165948566/0c8a6d7b07ba",
+    "kind": "transport",
+    "cls": "pd",
+    "pathway": {
+     "id": "PA165948566",
+     "name": "Metformin Pathway Pharmacodynamics"
+    },
+    "organ": "UBERON:0002107",
+    "organ_basis": "cell_type_ontology",
+    "cell_type": "hepatocyte",
+    "cell_type_cl": "CL:0000182",
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA165948566/0c8a6d7b07ba",
+    "share_alike": true,
+    "no_sale": true,
+    "description": null,
+    "parts": [
+     {
+      "role": "product",
+      "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "METFORMIN",
+      "symbol": null,
+      "source_name": "metformin"
+     },
+     {
+      "role": "substrate",
+      "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "METFORMIN",
+      "symbol": null,
+      "source_name": "metformin"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "17476361",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17476361/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "21163246",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21163246/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "21920351",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21920351/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "PA165948566/4681e286f002",
+    "kind": "transport",
+    "cls": "pd",
+    "pathway": {
+     "id": "PA165948566",
+     "name": "Metformin Pathway Pharmacodynamics"
+    },
+    "organ": null,
+    "organ_basis": null,
+    "cell_type": "skeletal muscle cell",
+    "cell_type_cl": null,
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA165948566/4681e286f002",
+    "share_alike": true,
+    "no_sale": true,
+    "description": null,
+    "parts": [
+     {
+      "role": "product",
+      "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "METFORMIN",
+      "symbol": null,
+      "source_name": "metformin"
+     },
+     {
+      "role": "substrate",
+      "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "METFORMIN",
+      "symbol": null,
+      "source_name": "metformin"
+     },
+     {
+      "role": "transporter",
+      "id": "O75751",
+      "kind": "protein",
+      "en": "Solute carrier family 22 member 3",
+      "symbol": "SLC22A3",
+      "source_name": "SLC22A3"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "20859243",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20859243/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   }
+  ],
+  "no_record": [],
   "gaps": [
    {
     "reason": "source_not_integrated",
-    "class": "metabolism"
-   },
-   {
-    "reason": "source_not_integrated",
     "class": "toxicology"
-   },
-   {
-    "reason": "source_not_integrated",
-    "class": "transport"
    }
   ]
  }

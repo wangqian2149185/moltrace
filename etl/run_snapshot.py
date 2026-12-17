@@ -1,7 +1,8 @@
 """MolTrace snapshot 编排：fetch → normalize → merge → precompute。
 
 已实现：fetch（T1）；normalize 的分子解析（T2）、ChEMBL 机制（T3）与 UniProt 蛋白（T4）；
-precompute 的器官图（T5）与分子切片（T6），随后比对黄金集（T8）。merge 仍为空实现。
+precompute 的器官图（T5）与分子切片（T6），随后比对黄金集（T8）；
+normalize 的 PharmGKB 通路（M2 · P4）。merge 仍为空实现。
 --dry-run 跑空流程，不下载，仅写一条 snapshot 记录。
 
 约定：
@@ -27,6 +28,7 @@ from etl.fetch.common import source_version  # noqa: E402
 from etl.fetch.sources import FETCHERS, fetch_source  # noqa: E402
 from etl.normalize.compounds import load_compounds  # noqa: E402
 from etl.normalize.mechanisms import load_mechanisms  # noqa: E402
+from etl.normalize.pathways import load_pathways  # noqa: E402
 from etl.normalize.protein_organs import load_protein_organs  # noqa: E402
 from etl.normalize.proteins import load_proteins  # noqa: E402
 from precompute.golden import compare  # noqa: E402
@@ -76,6 +78,7 @@ def stage_normalize(ctx: RunContext) -> None:
         ("proteins", load_proteins),
         ("protein_organs", load_protein_organs),
         ("mechanisms", load_mechanisms),  # 依赖前两步
+        ("pathways", load_pathways),  # 依赖 compounds 与 proteins
     )
     for name, load in loaders:
         with psycopg.connect(ctx.dsn) as conn:

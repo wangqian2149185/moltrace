@@ -8,6 +8,7 @@ import pytest
 
 from etl.normalize.compounds import load_compounds
 from etl.normalize.mechanisms import REF_KINDS, load_mechanisms
+from etl.normalize.pathways import load_pathways
 from etl.normalize.protein_organs import load_protein_organs
 from etl.normalize.proteins import load_proteins
 from precompute.slices import write_slices
@@ -28,7 +29,13 @@ def conn():
         pytest.skip("MOLTRACE_TEST_DSN not set")
     with psycopg.connect(DSN) as c:
         c.execute("INSERT INTO snapshot (id, source_versions) VALUES (%s, '{}')", (SID,))
-        for load in (load_compounds, load_proteins, load_protein_organs, load_mechanisms):
+        for load in (
+            load_compounds,
+            load_proteins,
+            load_protein_organs,
+            load_mechanisms,
+            load_pathways,
+        ):
             load(c, SID, RAW)
         yield c
         c.rollback()
@@ -54,9 +61,16 @@ def test_acetaminophen_edges_and_references_match_chembl(slices):
     assert got["snapshot_version"] == SID
 
 
-def test_only_molecules_with_tier_a_edges_get_a_slice(conn, slices):
+def test_only_molecules_with_data_get_a_slice(conn, slices):
+    """有 A 级作用关系，或在某一步反应里当底物或产物。"""
     expected = conn.execute(
-        "SELECT primary_id FROM coverage WHERE snapshot_id = %s AND tier_a_edges > 0", (SID,)
+        """SELECT primary_id FROM coverage WHERE snapshot_id = %s AND tier_a_edges > 0
+           UNION
+           SELECT e.primary_id FROM reaction_participant p
+             JOIN entity e ON e.id = p.entity_id AND e.type = 'compound'
+             JOIN reaction r ON r.id = p.reaction_id AND r.source_db = p.source_db
+           WHERE r.snapshot_id = %s AND p.role IN ('substrate', 'product')""",
+        (SID, SID),
     ).fetchall()
     assert {p.stem for p in slices.iterdir()} == {r[0] for r in expected}
     assert not (slices / f"{CISPLATIN}.json").exists()

@@ -40,9 +40,13 @@ def file_hash(path: Path, algo: str = "sha256") -> str:
 
 
 def get_text(url: str) -> str:
-    r = httpx.get(url, follow_redirects=True, timeout=TIMEOUT)
+    r = httpx.get(url, follow_redirects=True, timeout=TIMEOUT, headers={"User-Agent": USER_AGENT})
     r.raise_for_status()
     return r.text
+
+
+# 按 DECISIONS.md 2026-12-16：脚本如实标明自己是程序，不冒充浏览器，不附个人或项目信息
+USER_AGENT = "offline-snapshot-etl/1.0 (sequential low-rate batch script; python-httpx)"
 
 
 def download(url: str, dest: Path, expected: tuple[str, str] | None = None) -> dict:
@@ -63,7 +67,7 @@ def download(url: str, dest: Path, expected: tuple[str, str] | None = None) -> d
     stalled, best = 0, 0
     while True:
         try:
-            headers = {"Accept-Encoding": "identity"}
+            headers = {"Accept-Encoding": "identity", "User-Agent": USER_AGENT}
             validator = meta.read_text() if meta.exists() else ""
             have = part.stat().st_size if part.exists() and validator else 0
             if have:

@@ -30,11 +30,17 @@
  "has_slice": true,
  "gaps": [],
  "slice": {
-  "schema_version": 1,
+  "schema_version": 2,
   "licenses": {
    "chembl": {
     "license": "CC BY-SA 3.0",
     "share_alike": true
+   },
+   "pharmgkb": {
+    "license": "CC BY-SA 4.0",
+    "share_alike": true,
+    "no_sale": true,
+    "cite": "https://www.clinpgx.org/page/citingClinpgx"
    },
    "uniprot": {
     "license": "CC BY 4.0",
@@ -68,6 +74,12 @@
     "ub": "UBERON:0000945",
     "cls": [
      "pd"
+    ]
+   },
+   {
+    "ub": "UBERON:0002107",
+    "cls": [
+     "met"
     ]
    },
    {
@@ -167,6 +179,540 @@
     "tier": "A",
     "source_db": "uniprot",
     "source_record_id": "O00519"
+   },
+   {
+    "id": "O60656",
+    "kind": "target",
+    "zh": null,
+    "en": "UDP-glucuronosyltransferase 1A9",
+    "symbol": "UGT1A9",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "O60656",
+     "hgnc": [
+      "HGNC:12541"
+     ],
+     "uniprot_id": "UD19_HUMAN",
+     "gene_symbol": "UGT1A9",
+     "ensembl_gene": [
+      "ENSG00000241119"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "17179145",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "O60656"
+   },
+   {
+    "id": "P05177",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 1A2",
+    "symbol": "CYP1A2",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P05177",
+     "hgnc": [
+      "HGNC:2596"
+     ],
+     "uniprot_id": "CP1A2_HUMAN",
+     "gene_symbol": "CYP1A2",
+     "ensembl_gene": [
+      "ENSG00000140505"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "21576599",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "2HI4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P05177"
+   },
+   {
+    "id": "P05181",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 2E1",
+    "symbol": "CYP2E1",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P05181",
+     "hgnc": [
+      "HGNC:2631"
+     ],
+     "uniprot_id": "CP2E1_HUMAN",
+     "gene_symbol": "CYP2E1",
+     "ensembl_gene": [
+      "ENSG00000130649"
+     ]
+    },
+    "organs": [
+     {
+      "ub": "UBERON:0002107",
+      "pmids": [
+       "29205295",
+       "10207612"
+      ],
+      "tier": "C",
+      "source_db": "manual_curation",
+      "source_record_id": "P05181/UBERON:0002107"
+     }
+    ],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P05182",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P05182",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": "Mitochondrion inner membrane",
+      "go": [
+       "GO:0005743"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P05182",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "go": null,
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": "Post-translationally targeted to mitochondria. TOMM70 is required for the translocation across the mitochondrial outer membrane. After translocation into the matrix, associates with the inner membrane as a membrane extrinsic protein",
+      "basis": "by_similarity",
+      "evidence": [
+       {
+        "id": "P05182",
+        "code": "ECO:0000250",
+        "source": "UniProtKB"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "3E4E",
+     "3E6I",
+     "3GPH",
+     "3KOH",
+     "3LC4",
+     "3T3Z"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P05181"
+   },
+   {
+    "id": "P08684",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 3A4",
+    "symbol": "CYP3A4",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P08684",
+     "hgnc": [
+      "HGNC:2637"
+     ],
+     "uniprot_id": "CP3A4_HUMAN",
+     "gene_symbol": "CYP3A4",
+     "ensembl_gene": [
+      "ENSG00000160868"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Single-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "21576599",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "1TQN",
+     "1W0E",
+     "1W0F",
+     "1W0G",
+     "2J0D",
+     "2V0M",
+     "3NXU",
+     "3TJS",
+     "3UA1",
+     "4D6Z",
+     "4D75",
+     "4D78",
+     "4D7D",
+     "4I3Q",
+     "4I4G",
+     "4I4H",
+     "4K9T",
+     "4K9U",
+     "4K9V",
+     "4K9W",
+     "4K9X",
+     "4NY4",
+     "5A1P",
+     "5A1R",
+     "5G5J",
+     "5TE8",
+     "5VC0",
+     "5VCC",
+     "5VCD",
+     "5VCE",
+     "5VCG",
+     "6BCZ",
+     "6BD5",
+     "6BD6",
+     "6BD7",
+     "6BD8",
+     "6BDH",
+     "6BDI",
+     "6BDK",
+     "6BDM",
+     "6DA2",
+     "6DA3",
+     "6DA5",
+     "6DA8",
+     "6DAA",
+     "6DAB",
+     "6DAC",
+     "6DAG",
+     "6DAJ",
+     "6DAL",
+     "6MA6",
+     "6MA7",
+     "6MA8",
+     "6OO9",
+     "6OOA",
+     "6OOB",
+     "6UNE",
+     "6UNG",
+     "6UNH",
+     "6UNI",
+     "6UNJ",
+     "6UNK",
+     "6UNL",
+     "6UNM",
+     "7KS8",
+     "7KSA",
+     "7KVH",
+     "7KVI",
+     "7KVJ",
+     "7KVK",
+     "7KVM",
+     "7KVN",
+     "7KVO",
+     "7KVP",
+     "7KVQ",
+     "7KVS",
+     "7LXL",
+     "7UAY",
+     "7UAZ",
+     "7UF9",
+     "7UFA",
+     "7UFB",
+     "7UFC",
+     "7UFD",
+     "7UFE",
+     "7UFF",
+     "8DYC",
+     "8EWD",
+     "8EWE",
+     "8EWL",
+     "8EWM",
+     "8EWN",
+     "8EWP",
+     "8EWQ",
+     "8EWR",
+     "8EWS",
+     "8EXB",
+     "8SO1",
+     "8SO2",
+     "8SPD",
+     "9BBB",
+     "9BV5",
+     "9BV6",
+     "9BV7",
+     "9BV8",
+     "9BV9",
+     "9BVA",
+     "9BVB",
+     "9BVC",
+     "9COR",
+     "9COS",
+     "9COT",
+     "9COU",
+     "9COV",
+     "9COW",
+     "9COX",
+     "9COY",
+     "9GK1",
+     "9MS1",
+     "9PLJ",
+     "9PLK",
+     "9YK4"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P08684"
+   },
+   {
+    "id": "P11509",
+    "kind": "target",
+    "zh": null,
+    "en": "Cytochrome P450 2A6",
+    "symbol": "CYP2A6",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P11509",
+     "hgnc": [
+      "HGNC:2610"
+     ],
+     "uniprot_id": "CP2A6_HUMAN",
+     "gene_symbol": "CYP2A6",
+     "ensembl_gene": [
+      "ENSG00000255974"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     },
+     {
+      "name": "Microsome membrane",
+      "go": [],
+      "topology": "Peripheral membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "unspecified",
+      "evidence": []
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "1Z10",
+     "1Z11",
+     "2FDU",
+     "2FDV",
+     "2FDW",
+     "2FDY",
+     "3EBS",
+     "3T3Q",
+     "3T3R",
+     "4EJJ",
+     "4RUI"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P11509"
+   },
+   {
+    "id": "P22309",
+    "kind": "target",
+    "zh": null,
+    "en": "UDP-glucuronosyltransferase 1A1",
+    "symbol": "UGT1A1",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P22309",
+     "hgnc": [
+      "HGNC:12530"
+     ],
+     "uniprot_id": "UD11_HUMAN",
+     "gene_symbol": "UGT1A1",
+     "ensembl_gene": [
+      "ENSG00000241635"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "17179145",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       },
+       {
+        "id": "17187418",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     },
+     {
+      "name": "Cytoplasm, perinuclear region",
+      "go": [
+       "GO:0048471"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "17187418",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P22309"
    },
    {
     "id": "P23219",
@@ -383,6 +929,168 @@
     "source_record_id": "P35354"
    },
    {
+    "id": "P49888",
+    "kind": "target",
+    "zh": null,
+    "en": "Sulfotransferase 1E1",
+    "symbol": "SULT1E1",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P49888",
+     "hgnc": [
+      "HGNC:11377"
+     ],
+     "uniprot_id": "ST1E1_HUMAN",
+     "gene_symbol": "SULT1E1",
+     "ensembl_gene": [
+      "ENSG00000109193"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm, cytosol",
+      "go": [
+       "GO:0005829"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "11006110",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "1G3M",
+     "1HY3",
+     "4JVL",
+     "4JVM",
+     "4JVN"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P49888"
+   },
+   {
+    "id": "P50225",
+    "kind": "target",
+    "zh": null,
+    "en": "Sulfotransferase 1A1",
+    "symbol": "SULT1A1",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P50225",
+     "hgnc": [
+      "HGNC:11453"
+     ],
+     "uniprot_id": "ST1A1_HUMAN",
+     "gene_symbol": "SULT1A1",
+     "ensembl_gene": [
+      "ENSG00000196502"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Cytoplasm",
+      "go": [
+       "GO:0005737"
+      ],
+      "topology": null,
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "direct",
+      "evidence": [
+       {
+        "id": "8093002",
+        "code": "ECO:0000269",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "1LS6",
+     "1Z28",
+     "2D06",
+     "3QVU",
+     "3QVV",
+     "3U3J",
+     "3U3K",
+     "3U3M",
+     "3U3O",
+     "3U3R",
+     "4GRA"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P50225"
+   },
+   {
+    "id": "P54855",
+    "kind": "target",
+    "zh": null,
+    "en": "UDP-glucuronosyltransferase 2B15",
+    "symbol": "UGT2B15",
+    "cls": [
+     "met"
+    ],
+    "ids": {
+     "uniprot": "P54855",
+     "hgnc": [
+      "HGNC:12546"
+     ],
+     "uniprot_id": "UDB15_HUMAN",
+     "gene_symbol": "UGT2B15",
+     "ensembl_gene": [
+      "ENSG00000196620"
+     ]
+    },
+    "organs": [],
+    "locations": [
+     {
+      "name": "Endoplasmic reticulum membrane",
+      "go": [
+       "GO:0005789"
+      ],
+      "topology": "Single-pass membrane protein",
+      "orientation": null,
+      "molecule": null,
+      "note": null,
+      "basis": "curator_inference",
+      "evidence": [
+       {
+        "id": "23288867",
+        "code": "ECO:0000305",
+        "source": "PubMed"
+       }
+      ]
+     }
+    ],
+    "locations_withheld": 0,
+    "pdb_ids": [
+     "6IPB",
+     "7CJX"
+    ],
+    "tier": "A",
+    "source_db": "uniprot",
+    "source_record_id": "P54855"
+   },
+   {
     "id": "Q8NER1",
     "kind": "target",
     "zh": null,
@@ -509,6 +1217,54 @@
     "tier": "A",
     "source_db": "uniprot",
     "source_record_id": "Q8NER1"
+   },
+   {
+    "id": "IGTYILLPRJOVFY-UHFFFAOYSA-N",
+    "kind": "metabolite",
+    "en": "acetaminophen sulfate",
+    "ids": {
+     "inchikey": "IGTYILLPRJOVFY-UHFFFAOYSA-N",
+     "chembl": "CHEMBL3544802"
+    },
+    "cls": [
+     "met"
+    ],
+    "tier": "A",
+    "source_db": "chembl",
+    "source_record_id": "CHEMBL3544802",
+    "zh_names": []
+   },
+   {
+    "id": "URNSECGXFRDEDC-UHFFFAOYSA-N",
+    "kind": "metabolite",
+    "en": "NAPQI",
+    "ids": {
+     "inchikey": "URNSECGXFRDEDC-UHFFFAOYSA-N",
+     "chembl": "CHEMBL33232"
+    },
+    "cls": [
+     "met"
+    ],
+    "tier": "A",
+    "source_db": "chembl",
+    "source_record_id": "CHEMBL33232",
+    "zh_names": []
+   },
+   {
+    "id": "IPROLSVTVHAQLE-BYNIDDHOSA-N",
+    "kind": "metabolite",
+    "en": "ACETAMINOPHEN GLUCURONIDE",
+    "ids": {
+     "inchikey": "IPROLSVTVHAQLE-BYNIDDHOSA-N",
+     "chembl": "CHEMBL1647"
+    },
+    "cls": [
+     "met"
+    ],
+    "tier": "A",
+    "source_db": "chembl",
+    "source_record_id": "CHEMBL1647",
+    "zh_names": []
    }
   ],
   "edges": [
@@ -715,18 +1471,335 @@
     "has_literature": true
    }
   ],
+  "reactions": [
+   {
+    "id": "PA165986279/1483380fdc08",
+    "kind": "conversion",
+    "cls": "met",
+    "pathway": {
+     "id": "PA165986279",
+     "name": "Acetaminophen Pathway therapeutic doses Pharmacokinetics"
+    },
+    "organ": "UBERON:0002107",
+    "organ_basis": "cell_type_ontology",
+    "cell_type": "hepatocyte",
+    "cell_type_cl": "CL:0000182",
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA165986279/1483380fdc08",
+    "share_alike": true,
+    "no_sale": true,
+    "description": "Biochemical reaction from acetaminophen to acetaminophen sulfate. This interaction can be catalyzed by SULT1A4, SULT2A1, SULT1A1, SULT1A3 or SULT1E1.",
+    "parts": [
+     {
+      "role": "enzyme",
+      "id": "P49888",
+      "kind": "protein",
+      "en": "Sulfotransferase 1E1",
+      "symbol": "SULT1E1",
+      "source_name": "SULT1E1"
+     },
+     {
+      "role": "enzyme",
+      "id": "P50225",
+      "kind": "protein",
+      "en": "Sulfotransferase 1A1",
+      "symbol": "SULT1A1",
+      "source_name": "SULT1A1"
+     },
+     {
+      "role": "product",
+      "id": "IGTYILLPRJOVFY-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "CHEMBL3544802",
+      "symbol": null,
+      "source_name": "acetaminophen sulfate"
+     },
+     {
+      "role": "substrate",
+      "id": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "ACETAMINOPHEN",
+      "symbol": null,
+      "source_name": "acetaminophen"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "18232020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18232020/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "PA165986279/2acba6471deb",
+    "kind": "conversion",
+    "cls": "met",
+    "pathway": {
+     "id": "PA165986279",
+     "name": "Acetaminophen Pathway therapeutic doses Pharmacokinetics"
+    },
+    "organ": "UBERON:0002107",
+    "organ_basis": "cell_type_ontology",
+    "cell_type": "hepatocyte",
+    "cell_type_cl": "CL:0000182",
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA165986279/2acba6471deb",
+    "share_alike": true,
+    "no_sale": true,
+    "description": "Biochemical reaction from acetaminophen to NAPQI. This interaction can be catalyzed by CYP2E1, CYP1A2, CYP2D6, CYP2A6 or CYP3A4.",
+    "parts": [
+     {
+      "role": "enzyme",
+      "id": "P05177",
+      "kind": "protein",
+      "en": "Cytochrome P450 1A2",
+      "symbol": "CYP1A2",
+      "source_name": "CYP1A2"
+     },
+     {
+      "role": "enzyme",
+      "id": "P05181",
+      "kind": "protein",
+      "en": "Cytochrome P450 2E1",
+      "symbol": "CYP2E1",
+      "source_name": "CYP2E1"
+     },
+     {
+      "role": "enzyme",
+      "id": "P08684",
+      "kind": "protein",
+      "en": "Cytochrome P450 3A4",
+      "symbol": "CYP3A4",
+      "source_name": "CYP3A4"
+     },
+     {
+      "role": "enzyme",
+      "id": "P11509",
+      "kind": "protein",
+      "en": "Cytochrome P450 2A6",
+      "symbol": "CYP2A6",
+      "source_name": "CYP2A6"
+     },
+     {
+      "role": "product",
+      "id": "URNSECGXFRDEDC-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "CHEMBL33232",
+      "symbol": null,
+      "source_name": "NAPQI"
+     },
+     {
+      "role": "substrate",
+      "id": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "ACETAMINOPHEN",
+      "symbol": null,
+      "source_name": "acetaminophen"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "11866476",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11866476/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "19219744",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19219744/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "PA165986279/6f74efe15c11",
+    "kind": "conversion",
+    "cls": "met",
+    "pathway": {
+     "id": "PA165986279",
+     "name": "Acetaminophen Pathway therapeutic doses Pharmacokinetics"
+    },
+    "organ": "UBERON:0002107",
+    "organ_basis": "cell_type_ontology",
+    "cell_type": "hepatocyte",
+    "cell_type_cl": "CL:0000182",
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA165986279/6f74efe15c11",
+    "share_alike": true,
+    "no_sale": true,
+    "description": "Biochemical reaction from acetaminophen to acetaminophen glucuronide. This interaction can be catalyzed by UGT1A6, UGT2B15, UGT1A1 or UGT1A9.",
+    "parts": [
+     {
+      "role": "enzyme",
+      "id": "O60656",
+      "kind": "protein",
+      "en": "UDP-glucuronosyltransferase 1A9",
+      "symbol": "UGT1A9",
+      "source_name": "UGT1A9"
+     },
+     {
+      "role": "enzyme",
+      "id": "P22309",
+      "kind": "protein",
+      "en": "UDP-glucuronosyltransferase 1A1",
+      "symbol": "UGT1A1",
+      "source_name": "UGT1A1"
+     },
+     {
+      "role": "enzyme",
+      "id": "P54855",
+      "kind": "protein",
+      "en": "UDP-glucuronosyltransferase 2B15",
+      "symbol": "UGT2B15",
+      "source_name": "UGT2B15"
+     },
+     {
+      "role": "product",
+      "id": "IPROLSVTVHAQLE-BYNIDDHOSA-N",
+      "kind": "compound",
+      "en": "ACETAMINOPHEN GLUCURONIDE",
+      "symbol": null,
+      "source_name": "acetaminophen glucuronide"
+     },
+     {
+      "role": "substrate",
+      "id": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "ACETAMINOPHEN",
+      "symbol": null,
+      "source_name": "acetaminophen"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "11215692",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11215692/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "11714888",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11714888/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "15180166",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15180166/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "17164591",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17164591/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "18232020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18232020/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "21666065",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21666065/",
+      "from_db": "pharmgkb"
+     },
+     {
+      "kind": "pmid",
+      "id": "8494539",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8494539/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   },
+   {
+    "id": "PA166164906/a13e779148fa",
+    "kind": "conversion",
+    "cls": "met",
+    "pathway": {
+     "id": "PA166164906",
+     "name": "Dasatinib Pathway Pharmacokinetics"
+    },
+    "organ": "UBERON:0002107",
+    "organ_basis": "cell_type_ontology",
+    "cell_type": "hepatocyte",
+    "cell_type_cl": "CL:0000182",
+    "tier": "A",
+    "source_db": "pharmgkb",
+    "source_record_id": "PA166164906/a13e779148fa",
+    "share_alike": true,
+    "no_sale": true,
+    "description": "Biochemical reaction from acetaminophen to acetaminophen glucuronide. This interaction can be catalyzed by UGT1A9, UGT1A1 or UGT2B15.",
+    "parts": [
+     {
+      "role": "enzyme",
+      "id": "O60656",
+      "kind": "protein",
+      "en": "UDP-glucuronosyltransferase 1A9",
+      "symbol": "UGT1A9",
+      "source_name": "UGT1A9"
+     },
+     {
+      "role": "enzyme",
+      "id": "P22309",
+      "kind": "protein",
+      "en": "UDP-glucuronosyltransferase 1A1",
+      "symbol": "UGT1A1",
+      "source_name": "UGT1A1"
+     },
+     {
+      "role": "enzyme",
+      "id": "P54855",
+      "kind": "protein",
+      "en": "UDP-glucuronosyltransferase 2B15",
+      "symbol": "UGT2B15",
+      "source_name": "UGT2B15"
+     },
+     {
+      "role": "product",
+      "id": "IPROLSVTVHAQLE-BYNIDDHOSA-N",
+      "kind": "compound",
+      "en": "ACETAMINOPHEN GLUCURONIDE",
+      "symbol": null,
+      "source_name": "acetaminophen glucuronide"
+     },
+     {
+      "role": "substrate",
+      "id": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+      "kind": "compound",
+      "en": "ACETAMINOPHEN",
+      "symbol": null,
+      "source_name": "acetaminophen"
+     }
+    ],
+    "refs": [
+     {
+      "kind": "pmid",
+      "id": "21235620",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21235620/",
+      "from_db": "pharmgkb"
+     }
+    ],
+    "has_literature": true
+   }
+  ],
+  "no_record": [],
   "gaps": [
    {
     "reason": "source_not_integrated",
-    "class": "metabolism"
-   },
-   {
-    "reason": "source_not_integrated",
     "class": "toxicology"
-   },
-   {
-    "reason": "source_not_integrated",
-    "class": "transport"
    }
   ]
  }

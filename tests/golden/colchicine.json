@@ -30,7 +30,7 @@
  "has_slice": true,
  "gaps": [],
  "slice": {
-  "schema_version": 1,
+  "schema_version": 2,
   "licenses": {
    "chembl": {
     "license": "CC BY-SA 3.0",
@@ -1655,18 +1655,14 @@
     "has_literature": true
    }
   ],
+  "reactions": [],
+  "no_record": [
+   "met"
+  ],
   "gaps": [
    {
     "reason": "source_not_integrated",
-    "class": "metabolism"
-   },
-   {
-    "reason": "source_not_integrated",
     "class": "toxicology"
-   },
-   {
-    "reason": "source_not_integrated",
-    "class": "transport"
    }
   ]
  }

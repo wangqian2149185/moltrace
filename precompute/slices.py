@@ -16,20 +16,27 @@ from pathlib import Path
 
 from psycopg.rows import dict_row
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+# 前端的四条泳道。转运与代谢同属"分子被身体怎么处理"，并为一条
 CLASS_KEY = {
     "metabolism": "met",
+    "transport": "met",
     "pharmacodynamics": "pd",
     "toxicology": "tox",
-    "transport": "transport",
     "other": "other",
 }
 # 本快照没有接入这些内容的来源。是"未接入"，不是"查过但没有记录"（R2）
-NOT_INTEGRATED = ("metabolism", "toxicology", "transport")
+NOT_INTEGRATED = ("toxicology",)
 LICENSES = {
     "chembl": {"license": "CC BY-SA 3.0", "share_alike": True},
     "uniprot": {"license": "CC BY 4.0", "share_alike": False},
     "wikidata": {"license": "CC0", "share_alike": False},
+    "pharmgkb": {
+        "license": "CC BY-SA 4.0",
+        "share_alike": True,
+        "no_sale": True,
+        "cite": "https://www.clinpgx.org/page/citingClinpgx",
+    },
 }
 
 
@@ -70,8 +77,11 @@ def _load(conn, sid: str) -> dict:
             for r in cur.execute(
                 """SELECT DISTINCT p.primary_id AS accession, p.name_en, p.xrefs, p.pdb_ids,
                           p.source_db, p.source_record_id, p.tier::text AS tier
-                   FROM entity p JOIN edge e ON e.target_entity = p.id
-                   WHERE e.snapshot_id = %s AND p.type = 'protein'""",
+                   FROM entity p
+                   WHERE p.snapshot_id = %s AND p.type = 'protein'
+                     AND (EXISTS (SELECT 1 FROM edge e WHERE e.target_entity = p.id)
+                          OR EXISTS (SELECT 1 FROM reaction_participant x
+                                     WHERE x.entity_id = p.id))""",
                 (sid,),
             )
         },
@@ -98,7 +108,8 @@ def _load(conn, sid: str) -> dict:
                       l.molecule, l.note, l.basis, l.evidence
                FROM protein_location l JOIN entity p ON p.id = l.entity_id
                WHERE p.snapshot_id = %s
-                 AND EXISTS (SELECT 1 FROM edge e WHERE e.target_entity = p.id)
+                 AND (EXISTS (SELECT 1 FROM edge e WHERE e.target_entity = p.id)
+                      OR EXISTS (SELECT 1 FROM reaction_participant x WHERE x.entity_id = p.id))
                ORDER BY l.id""",
             sid,
         ),
@@ -116,6 +127,33 @@ def _load(conn, sid: str) -> dict:
                       target_type, target_organism, description, member
                FROM mechanism_gap WHERE snapshot_id = %s
                ORDER BY inchikey, source_record_id, member""",
+            sid,
+        ),
+        "reactions": {
+            r["id"]: r
+            for r in cur.execute(
+                """SELECT r.id, r.source_db, r.source_record_id, r.pathway_id, r.pathway_name,
+                          r.kind, r.class::text AS class, r.organ_uberon AS organ,
+                          r.organ_basis, r.cell_type_cl, r.cell_type_raw, r.tier::text AS tier,
+                          r.share_alike, r.no_sale, r.description
+                   FROM reaction r WHERE r.snapshot_id = %s ORDER BY r.source_record_id""",
+                (sid,),
+            )
+        },
+        "parts": _group(
+            conn,
+            """SELECT p.reaction_id AS k, p.role, e.type::text AS type, e.primary_id,
+                      e.name_en, e.xrefs, p.source_name
+               FROM reaction_participant p JOIN entity e ON e.id = p.entity_id
+               JOIN reaction r ON r.id = p.reaction_id AND r.source_db = p.source_db
+               WHERE r.snapshot_id = %s ORDER BY p.reaction_id, p.role, e.primary_id""",
+            sid,
+        ),
+        "reaction_refs": _group(
+            conn,
+            """SELECT v.reaction_id AS k, v.kind::text AS kind, v.ref_id AS id, v.url, v.from_db
+               FROM reaction_evidence v JOIN reaction r ON r.id = v.reaction_id
+               WHERE r.snapshot_id = %s ORDER BY v.reaction_id, v.kind, v.ref_id COLLATE "C" """,
             sid,
         ),
         "names_zh": _group(
@@ -154,6 +192,41 @@ def _protein_node(p: dict, classes: list[str], data: dict) -> dict:
     }
 
 
+def _reaction(rid: int, data: dict) -> dict:
+    """一步反应：参与者按角色列出，证据逐条带来源。"""
+    r = data["reactions"][rid]
+    refs = data["reaction_refs"].get(rid, [])
+    return {
+        "id": r["source_record_id"],
+        "kind": r["kind"],
+        "cls": CLASS_KEY[r["class"]],
+        "pathway": {"id": r["pathway_id"], "name": r["pathway_name"]},
+        "organ": r["organ"],
+        "organ_basis": r["organ_basis"],
+        "cell_type": r["cell_type_raw"],
+        "cell_type_cl": r["cell_type_cl"],
+        "tier": r["tier"],
+        "source_db": r["source_db"],
+        "source_record_id": r["source_record_id"],
+        "share_alike": r["share_alike"],
+        "no_sale": r["no_sale"],
+        "description": r["description"],
+        "parts": [
+            {
+                "role": p["role"],
+                "id": p["primary_id"],
+                "kind": p["type"],
+                "en": p["name_en"],
+                "symbol": (p["xrefs"] or {}).get("gene_symbol"),
+                "source_name": p["source_name"],
+            }
+            for p in data["parts"].get(rid, [])
+        ],
+        "refs": refs,
+        "has_literature": any(x["kind"] != "db_record" for x in refs),
+    }
+
+
 def build_slice(sid: str, inchikey: str, edges: list[dict], data: dict) -> dict:
     c = data["compounds"][inchikey]
     classes = defaultdict(set)
@@ -179,10 +252,15 @@ def build_slice(sid: str, inchikey: str, edges: list[dict], data: dict) -> dict:
                 "has_literature": any(r["kind"] != "db_record" for r in refs),
             }
         )
+    reactions = [_reaction(rid, data) for rid in sorted(data["by_compound"].get(inchikey, ()))]
     organs = defaultdict(set)
     for accession, found in classes.items():
         for o in data["organs"].get(accession, []):
             organs[o["ub"]] |= found
+    # 反应的器官来自来源库或细胞类型本体，与蛋白表达无关，两者都算
+    for x in reactions:
+        if x["organ"]:
+            organs[x["organ"]].add(x["cls"])
     ids = {"inchikey": inchikey, "chembl": c["source_record_id"]}
     if c["pubchem_cids"]:
         ids["pubchem_cid"] = c["pubchem_cids"]
@@ -195,14 +273,43 @@ def build_slice(sid: str, inchikey: str, edges: list[dict], data: dict) -> dict:
         "source_db": c["source_db"],
         "source_record_id": c["source_record_id"],
     }
+    for x in reactions:
+        for p in x["parts"]:
+            if p["kind"] == "protein":
+                classes.setdefault(p["id"], set()).add(x["cls"])
     nodes = [compound] + [
         _protein_node(data["proteins"][a], sorted(found), data)
         for a, found in sorted(classes.items())
+        if a in data["proteins"]
     ]
+    # 反应里的其他化合物（代谢物等）也要有节点，否则前端只有名字没有标识符
+    seen = {inchikey}
+    for x in reactions:
+        for p in x["parts"]:
+            if p["kind"] != "compound" or p["id"] in seen:
+                continue
+            seen.add(p["id"])
+            other = data["compounds"].get(p["id"])
+            # 来源库没给名称时 entity.name_en 是记录号，这时用 PharmGKB 的原名
+            named = other and other["name_en"] != other["source_record_id"]
+            nodes.append(
+                {
+                    "id": p["id"],
+                    "kind": "metabolite",
+                    "en": other["name_en"] if named else p["source_name"],
+                    "ids": {"inchikey": p["id"], "chembl": (other or {}).get("source_record_id")},
+                    "cls": [x["cls"]],
+                    "tier": (other or {}).get("tier", "A"),
+                    "source_db": (other or {}).get("source_db"),
+                    "source_record_id": (other or {}).get("source_record_id"),
+                    "zh_names": [n["name"] for n in data["names_zh"].get(p["id"], [])],
+                }
+            )
     names_zh = [r["name"] for r in data["names_zh"].get(inchikey, [])]
     used = {c["source_db"], "uniprot", *(["wikidata"] if names_zh else [])}
     used |= {"wikidata"} if c["inchikey_source"] == "wikidata" else set()
     used |= {s["source_db"] for e in out_edges for s in e["sources"]}
+    used |= {x["source_db"] for x in reactions}
     return {
         "schema_version": SCHEMA_VERSION,
         "snapshot_version": sid,
@@ -216,6 +323,11 @@ def build_slice(sid: str, inchikey: str, edges: list[dict], data: dict) -> dict:
         "organs": [{"ub": ub, "cls": sorted(found)} for ub, found in sorted(organs.items())],
         "nodes": nodes,
         "edges": out_edges,
+        "reactions": reactions,
+        # 已接入的来源查过但没有记录，与"尚未接入"是两回事（R2）
+        "no_record": sorted(
+            {"met"} - {x["cls"] for x in reactions} - {e["cls"] for e in out_edges}
+        ),
         "gaps": [{"reason": "source_not_integrated", "class": k} for k in NOT_INTEGRATED]
         + data["gaps"].get(inchikey, []),
     }
@@ -227,12 +339,22 @@ def write_slices(conn, sid: str, out: Path) -> int:
     by_compound = defaultdict(list)
     for e in data["edges"]:
         by_compound[e["inchikey"]].append(e)
+    # 反应按参与的化合物归档，酶与转运体不算（它们不是这一步的主角）
+    in_reactions = defaultdict(set)
+    for rid, parts in data["parts"].items():
+        for p in parts:
+            if p["type"] == "compound" and p["role"] in ("substrate", "product"):
+                in_reactions[p["primary_id"]].add(rid)
+    data["by_compound"] = in_reactions
     tmp = out.with_name(out.name + ".partial")
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
     count = 0
-    for inchikey, edges in by_compound.items():
-        if not any(e["tier"] == "A" for e in edges):
+    for inchikey in sorted(set(by_compound) | set(in_reactions)):
+        edges = by_compound.get(inchikey, [])
+        if not any(e["tier"] == "A" for e in edges) and not in_reactions.get(inchikey):
+            continue
+        if inchikey not in data["compounds"]:
             continue
         s = build_slice(sid, inchikey, edges, data)
         text = json.dumps(s, ensure_ascii=False, separators=(",", ":"))

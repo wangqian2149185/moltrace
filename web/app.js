@@ -1,12 +1,16 @@
 'use strict';
 /* 页面不含任何写死的分子数据：查询走 /api/resolve，内容全部来自切片 JSON */
 
+const CLASS_KEY = {metabolism:'met', transport:'met', pharmacodynamics:'pd', toxicology:'tox', other:'other'};
 const CLS = {
   met:{c:'var(--met)',bg:'var(--met-bg)',zh:'代谢通路'},
   pd:{c:'var(--pd)',bg:'var(--pd-bg)',zh:'药效学通路'},
   tox:{c:'var(--tox)',bg:'var(--tox-bg)',zh:'毒理通路'},
+  other:{c:'var(--ink-3)',bg:'var(--off-bg)',zh:'未分类通路'},
 };
 const CLASS_ZH = {metabolism:'代谢通路', toxicology:'毒理通路', transport:'转运'};
+const KIND_ZH = {conversion:'转化', transport:'转运'};
+const ROLE_ZH = {substrate:'底物', product:'产物', enzyme:'酶', transporter:'转运体'};
 const TIER_ZH = {A:'A 数据库策展', B:'B 确定性遍历', C:'C 人工整理 / 仅文献', D:'D 无数据'};
 const BASIS_ZH = {
   direct:'直接证据', by_similarity:'UniProt 依据同源蛋白注释',
@@ -85,7 +89,7 @@ async function show(mine){
     message('无数据 · 没有可作图的靶点', (query.gaps.length
       ? `<p>已识别为 <b>${name}</b>。ChEMBL 有作用机制记录，但无法画成“分子 → 人类蛋白”的关系：</p>` + query.gaps.map(gapHtml).join('')
       : `<p>已识别为 <b>${name}</b>，但 ChEMBL 中没有它的作用机制记录。</p>`)
-      + '<p>代谢、毒理与转运通路的数据源在本快照中尚未接入。</p>');
+      + '<p>药效学与代谢的来源已接入，但没有这个分子可作图的记录；毒理通路的数据源尚未接入。</p>');
     return;
   }
   let s;
@@ -134,9 +138,10 @@ function renderAnat(){
 /* ---------------- 筛选 ---------------- */
 function renderFilters(){
   if(!slice){ $('filters').innerHTML = '<span class="hint">当前没有通路图</span>'; return; }
-  const missing = new Set((slice?.gaps||[]).filter(g => g.reason==='source_not_integrated').map(g => CLASS_ZH[g.class]));
-  $('filters').innerHTML = Object.keys(CLS).map(k => missing.has(CLS[k].zh)
-      ? `<span class="chip na"><span class="dot" style="background:var(--off)"></span>${CLS[k].zh} · 尚未接入</span>`
+  const missing = new Set((slice?.gaps||[]).filter(g => g.reason==='source_not_integrated').map(g => CLS[CLASS_KEY[g.class]]?.zh));
+  const empty = new Set((slice?.no_record||[]).map(k => CLS[k].zh));
+  $('filters').innerHTML = Object.keys(CLS).map(k => missing.has(CLS[k].zh) || empty.has(CLS[k].zh)
+      ? `<span class="chip na"><span class="dot" style="background:var(--off)"></span>${CLS[k].zh} · ${missing.has(CLS[k].zh)?'尚未接入':'无记录'}</span>`
       : `<span class="chip ${state.show[k]?'':'off'}" data-show="${k}"><span class="dot" style="background:${CLS[k].c}"></span>${CLS[k].zh}</span>`).join('')
     + ['A','B','C'].map(t => `<span class="chip ${state.tier[t]?'':'off'}" data-tier="${t}">证据 ${t}</span>`).join('')
     + (state.organ ? `<span class="chip" data-clear="1" style="border-color:var(--ink)">器官筛选：${ORGANS[state.organ].label} ✕</span>` : '');
@@ -153,9 +158,56 @@ function renderFilters(){
 const W=900, LEFT=252, BOX=W-LEFT-14, COLS=4, NW=142, NH=44, GAP=10;
 /* 定位取 UniProt 列出的第一条直接证据；没有则如实归入另一带 */
 const mainLocation = n => n.locations.find(l => l.name && l.basis==='direct');
+/* 代谢泳道：按"底物 → 产物"分层，酶标在箭头上。转运的两端相同，画成节点上的回环 */
+function metLane(top){
+  const steps = slice.reactions.filter(r => r.parts.some(p => p.kind==='compound'));
+  const out = {pos:{}, arrows:[], loops:[], h:0, label:'', top};
+  if(!steps.length) return out;
+  const place = new Map([[slice.nodes[0].id, 0]]);
+  let grew = true;
+  while(grew){
+    grew = false;
+    steps.forEach(r => {
+      const from = r.parts.filter(p => p.role==='substrate' && p.kind==='compound');
+      const to = r.parts.filter(p => p.role==='product' && p.kind==='compound');
+      from.forEach(a => to.forEach(b => {
+        if(a.id===b.id || !place.has(a.id) || place.has(b.id)) return;
+        place.set(b.id, place.get(a.id)+1); grew = true;
+      }));
+    });
+  }
+  steps.forEach(r => r.parts.forEach(p => { if(p.kind==='compound' && !place.has(p.id)) place.set(p.id, 1); }));
+  const cols = new Map();
+  [...place].sort((a,b) => a[1]-b[1] || a[0].localeCompare(b[0])).forEach(([id, col]) => {
+    if(!cols.has(col)) cols.set(col, []);
+    cols.get(col).push(id);
+  });
+  const main = slice.nodes[0].id;   // 查询分子画在最左侧，不占泳道的列
+  cols.forEach((ids, col) => cols.set(col, ids.filter(id => id!==main)));
+  const rows = Math.max(1, ...[...cols.values()].map(c => c.length));
+  const MW = NW+36, CW = MW+74;
+  cols.forEach((ids, col) => ids.forEach((id, i) => {
+    out.pos[id] = {x:LEFT+16+Math.max(0,col-1)*CW, y:top+30+i*(NH+22)+(rows-ids.length)*(NH+22)/2, w:MW, h:NH};
+  }));
+  steps.forEach(r => {
+    const enz = r.parts.filter(p => p.role==='enzyme' || p.role==='transporter');
+    const from = r.parts.filter(p => p.role==='substrate' && p.kind==='compound');
+    const to = r.parts.filter(p => p.role==='product' && p.kind==='compound');
+    from.forEach(a => to.forEach(b => {
+      if(a.id===b.id) out.loops.push({r, id:a.id, enz});
+      else out.arrows.push({r, a:a.id, b:b.id, enz});
+    }));
+  });
+  const organs = [...new Set(steps.map(r => r.organ).filter(Boolean))];
+  const cells = [...new Set(steps.map(r => r.cell_type).filter(c => c && c!=='null'))];
+  out.label = (organs.map(organZh).join('、') || '来源库未给出器官')
+    + (cells.length ? ` · ${cells.join('、')}` : '');
+  out.h = 30 + rows*(NH+22) + 8;
+  return out;
+}
 function arrange(){
   const groups = new Map();
-  slice.nodes.filter(n => n.kind!=='compound').forEach(n => {
+  slice.nodes.filter(n => n.kind==='target' && slice.edges.some(e => e.t===n.id)).forEach(n => {
     const edges = slice.edges.filter(e => e.t===n.id);
     const sources = edges.flatMap(e => e.sources);
     const key = [...new Set(sources.map(s => s.target_id))].sort().join('|');
@@ -173,7 +225,9 @@ function arrange(){
     bands.get(label).push(g);
   }
   const out = {pos:{}, bands:[], groups:[], h:0};
-  let y = 16;
+  out.met = metLane(16);
+  let y = 16 + (out.met.h ? out.met.h+18 : 0);
+  Object.assign(out.pos, out.met.pos);
   for(const [label, gs] of [...bands].sort((a,b) => a[0].localeCompare(b[0],'zh'))){
     const top = y; y += 26;
     let x = LEFT+12, rowH = 0;
@@ -199,6 +253,7 @@ function arrange(){
 const edgeOn = e => state.show[e.cls] && state.tier[e.tier];
 function nodeOn(n){
   if(n.kind==='compound') return true;
+  if(n.kind==='metabolite') return n.cls.some(c => state.show[c]) && (!state.organ || slice.reactions.some(r => r.organ && organKey(r.organ)===state.organ && r.parts.some(p => p.id===n.id)));
   if(!slice.edges.some(e => e.t===n.id && edgeOn(e))) return false;
   return !state.organ || (state.tier.C && n.organs.some(o => organKey(o.ub)===state.organ));
 }
@@ -208,12 +263,36 @@ function renderCanvas(){
   const H = layout.h, a = layout.pos[slice.nodes[0].id];
   let s = `<svg viewBox="0 0 ${W} ${H}" style="height:auto;min-height:${Math.min(H,420)}px"><defs>` + Object.keys(CLS).map(k =>
     `<marker id="ar-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${CLS[k].c}"/></marker>`).join('') + '</defs>';
-  const wm = state.organ || (state.tier.C && slice.organs[0] && organKey(slice.organs[0].ub));
+  const pick = slice.organs.find(o => o.cls.includes('met')) || (state.tier.C ? slice.organs[0] : null);
+  const wm = state.organ || (pick && organKey(pick.ub));
   if(wm && ORGANS[wm]){
     const b = ORGANS[wm].bbox, tw = 520, th = Math.min(H-60, 420), sc = Math.min(tw/b.w, th/b.h), c = organClass(wm);
     s += `<g class="watermark" transform="translate(${LEFT+(BOX-b.w*sc)/2-b.x*sc},${(H-b.h*sc)/2-b.y*sc}) scale(${sc})">`
       + ORGANS[wm].p.map(p => `<path d="${p.d}" fill="${c?CLS[c].c:'var(--off)'}"/>`).join('') + '</g>'
       + `<text x="14" y="26" class="clabel">背景：${ORGANS[wm].label}</text>`;
+  }
+  const met = layout.met;
+  if(met.h){
+    const on = state.show.met && state.tier.A;
+    s += `<rect class="compartment sub ${on?'':'dim'}" x="${LEFT}" y="${met.top}" width="${BOX}" height="${met.h}" rx="10"/>`
+      + `<text class="clabel" x="${LEFT+12}" y="${met.top+17}">代谢与转运 · ${esc(met.label)}</text>`;
+    const enzName = p => p.symbol || p.en || p.id;
+    const enzLabel = e => e.length ? (e.slice(0,3).map(enzName).join('、') + (e.length>3?` 等 ${e.length} 个`:'')) : '来源库未给出酶';
+    met.arrows.forEach((x,i) => {
+      const a2 = layout.pos[x.a], b2 = layout.pos[x.b];
+      if(!a2 || !b2) return;
+      const x1 = a2.x+a2.w, y1 = a2.y+a2.h/2, y2 = b2.y+b2.h/2;
+      const mx = Math.max((x1+b2.x)/2, LEFT+16);   // 标签不要落到泳道外面
+      s += `<path class="edge ${on?'':'dim'}" data-rx="${esc(x.r.id)}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${b2.x-4} ${y2}" stroke="${CLS.met.c}" stroke-width="2" marker-end="url(#ar-met)" stroke-opacity=".85"/>`
+        + `<text class="elabel ${on?'':'dim'}" x="${mx}" y="${(y1+y2)/2-6}" text-anchor="middle">${esc(enzLabel(x.enz))} · ${x.r.tier}</text>`;
+    });
+    met.loops.forEach(x => {
+      const p = layout.pos[x.id];
+      if(!p) return;
+      const cx = p.x+p.w/2;
+      s += `<path class="edge ${on?'':'dim'}" data-rx="${esc(x.r.id)}" d="M ${cx-18} ${p.y} C ${cx-26} ${p.y-24}, ${cx+26} ${p.y-24}, ${cx+18} ${p.y}" stroke="${CLS.met.c}" stroke-width="2" marker-end="url(#ar-met)" stroke-opacity=".85"/>`
+        + `<text class="elabel ${on?'':'dim'}" x="${cx}" y="${p.y-26}" text-anchor="middle">${esc(KIND_ZH.transport)}：${esc(enzLabel(x.enz))}</text>`;
+    });
   }
   layout.bands.forEach(b => { s += `<rect class="compartment sub" x="${LEFT}" y="${b.y}" width="${BOX}" height="${b.h}" rx="10"/><text class="clabel" x="${LEFT+12}" y="${b.y+17}">${esc(b.label)}</text>`; });
   layout.groups.forEach((f,i) => {
@@ -236,11 +315,12 @@ function renderCanvas(){
     });
   });
   slice.nodes.forEach(n => {
-    const b = layout.pos[n.id], comp = n.kind==='compound', c = comp ? {c:'var(--ink)',bg:'#fff'} : CLS[n.cls[0]], k = 10, cy = b.y+b.h/2;
+    const b = layout.pos[n.id]; if(!b) return;
+    const comp = n.kind!=='target', c = n.kind==='compound' ? {c:'var(--ink)',bg:'#fff'} : CLS[n.cls[0]], k = 10, cy = b.y+b.h/2;
     s += `<g class="node ${nodeOn(n)?'':'dim'}" data-id="${esc(n.id)}">` + (comp
       ? `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${b.h/2}" fill="${c.bg}" stroke="${c.c}" stroke-width="1.6"/>`
       : `<polygon points="${b.x+k},${b.y} ${b.x+b.w-k},${b.y} ${b.x+b.w},${cy} ${b.x+b.w-k},${b.y+b.h} ${b.x+k},${b.y+b.h} ${b.x},${cy}" fill="${c.bg}" stroke="${c.c}" stroke-width="1.6"/>`);
-    const name = comp ? n.en : n.symbol || n.id, sub = comp ? n.ids.chembl : n.en, cap = Math.floor((b.w-26)/5.4);
+    const name = comp ? n.en : n.symbol || n.id, sub = (comp ? n.ids.chembl : n.en) || n.id, cap = Math.floor((b.w-26)/5.4);
     s += `<text class="nlabel" x="${b.x+b.w/2}" y="${cy-2}" text-anchor="middle">${esc(cut(name, Math.floor((b.w-20)/8)))}</text>
       <text class="nsub" x="${b.x+b.w/2}" y="${cy+12}" text-anchor="middle">${esc(cut(sub, cap))}</text>
       <text class="ev-badge" x="${b.x+b.w-6}" y="${b.y-3}" text-anchor="end" fill="#145c2c">${esc(n.tier)}</text><title>${esc(name)} · ${esc(sub)}</title></g>`;
@@ -251,9 +331,15 @@ function renderCanvas(){
     el.onmouseenter = () => { if(!state.pinned) fn(el.dataset[id]); };
     el.onclick = () => { state.pinned = state.pinned===key ? null : key; fn(el.dataset[id]); };
   });
-  bind('.node', 'id', id => id===slice.nodes[0].id ? showMolecule() : showProtein(nodeOf(id)));
+  bind('.node', 'id', id => {
+    const n = nodeOf(id);
+    if(id===slice.nodes[0].id) showMolecule();
+    else if(n.kind==='metabolite') showMetabolite(n);
+    else showProtein(n);
+  });
   bind('.edge[data-eid]', 'eid', id => showEdge(slice.edges.find(e => e.id===id)));
   bind('.edge[data-group]', 'group', i => showGroup(layout.groups[i].g));
+  bind('.edge[data-rx]', 'rx', id => showReaction(slice.reactions.find(r => r.id===id)));
   bind('.group', 'gi', i => showGroup(layout.groups[i].g));
 }
 
@@ -285,6 +371,25 @@ function showEdge(e){
     + refsHtml(e) + sec(`来源记录 · ${e.sources.length} 条`, e.sources.map(sourceHtml).join(''))
     + (e.share_alike ? '<div class="src">ChEMBL 派生数据，CC BY-SA 3.0（ShareAlike）</div>' : '');
 }
+function showReaction(x){
+  const by = role => x.parts.filter(p => p.role===role);
+  const part = p => `<div class="ref"><b>${esc(p.symbol || p.en || p.source_name)}</b>` + kv([
+    [p.kind==='protein'?'UniProt':'InChIKey', p.kind==='protein' ? link('https://www.uniprot.org/uniprotkb/'+p.id, p.id) : esc(p.id)],
+    ['来源库原名', esc(p.source_name)],
+  ]) + '</div>';
+  const organ = x.organ
+    ? `<div class="ref"><b>${esc(organZh(x.organ))}</b> ${esc(x.organ)}<div class="src">${x.organ_basis==='cell_type_ontology'
+        ? `来源库给的是细胞类型「${esc(x.cell_type)}」，按本体向上得到该器官` : '来源库直接给出'}</div></div>`
+    : `<div class="nodata"><b>无器官数据</b><br>${x.cell_type ? `来源库只给了细胞类型「${esc(x.cell_type)}」，本体中没有它到器官的归属` : '来源库没有给出细胞类型'}</div>`;
+  $('detail').innerHTML = `<div class="d-kind">一步反应 · ${esc(CLS[x.cls].zh)}</div>
+    <div class="d-name">${by('substrate').map(p=>esc(p.symbol||p.en||p.source_name)).join(' + ')} → ${by('product').map(p=>esc(p.symbol||p.en||p.source_name)).join(' + ')}</div>
+    <div class="d-en">${esc(KIND_ZH[x.kind]||x.kind)}${x.description?' · '+esc(x.description):''}</div>`
+    + refsHtml(x)
+    + ['substrate','product','enzyme','transporter'].map(role => by(role).length ? sec(ROLE_ZH[role], by(role).map(part).join('')) : '').join('')
+    + sec('器官', organ)
+    + sec('来源', `<div class="ref">${esc(x.pathway.name)}<div class="src">${esc(x.source_db)} 通路 ${link('https://www.clinpgx.org/pathway/'+x.pathway.id, x.pathway.id)} · 记录 ${esc(x.source_record_id)}</div></div>`)
+    + `<div class="src">${esc(x.source_db)} 派生数据，${esc(slice.licenses[x.source_db]?.license||'')}${x.no_sale?'，且不得出售':''}</div>`;
+}
 function showGroup(g){
   const sources = [...g.targets.values()];
   $('detail').innerHTML = `<div class="d-kind">靶点组</div><div class="d-name">${sources.map(s=>esc(s.target_name)).join('；')}</div>`
@@ -311,6 +416,14 @@ function showProtein(n){
       ? `<div class="src">UniProt 收录 ${n.pdb_ids.length} 条 PDB</div>` + n.pdb_ids.slice(0,12).map(p=>link('https://www.rcsb.org/structure/'+p, p)).join(' ') + (n.pdb_ids.length>12?' …':'')
       : none('无结构数据', 'UniProt 没有该蛋白的 PDB 交叉引用。'));
 }
+function showMetabolite(n){
+  const steps = slice.reactions.filter(r => r.parts.some(p => p.id===n.id));
+  $('detail').innerHTML = `<div class="d-kind">反应中的化合物</div><div class="d-name">${esc(n.en)}</div>
+    <div class="d-en">${(n.zh_names||[]).map(esc).join('、') || '无中文名记录'}</div>`
+    + kv([['InChIKey', esc(n.ids.inchikey)], ['ChEMBL', n.ids.chembl ? link('https://www.ebi.ac.uk/chembl/explore/compound/'+n.ids.chembl, n.ids.chembl) : '']])
+    + sec('参与的反应', steps.map(r => `<div class="ref">${esc(r.description || r.pathway.name)}<div class="src">${esc(ROLE_ZH[r.parts.find(p=>p.id===n.id).role])} · ${esc(r.pathway.name)}</div></div>`).join(''))
+    + `<button class="cand" onclick="lookup('${esc(n.ids.inchikey)}')"><b>以它为查询分子</b><span>看它自己的通路与靶点</span></button>`;
+}
 function showMolecule(){
   const m = slice.molecule, r = query.resolution, c = r.compound;
   const own = slice.gaps.filter(g => g.reason!=='source_not_integrated'), missing = slice.gaps.filter(g => g.reason==='source_not_integrated');
@@ -318,8 +431,15 @@ function showMolecule(){
     + (c.inchikey!==m.ids.inchikey ? `<div class="nodata"><b>你输入的是 ${esc(c.name_en||c.source_record_id)}</b><br>以下数据记录在它的母体 ${esc(m.en)} 上。</div>` : '')
     + kv([['ChEMBL', link('https://www.ebi.ac.uk/chembl/explore/compound/'+m.ids.chembl, m.ids.chembl)], ['PubChem', (m.ids.pubchem_cid||[]).map(esc).join('、')], ['InChIKey', esc(m.ids.inchikey)], ['识别依据', r.basis.map(esc).join('；')]])
     + r.notes.map(n => `<div class="src">${esc(n)}</div>`).join('')
-    + sec('药效学', `${slice.edges.length} 条作用关系，${slice.nodes.length-1} 个靶点蛋白`)
-    + sec('已知缺口', `<div class="nodata"><b>${missing.map(g=>CLASS_ZH[g.class]).join('、')}：尚未接入</b><br>相应数据源不在本快照中，不代表没有记录。</div>` + own.map(gapHtml).join(''));
+    + sec('药效学', slice.edges.length
+        ? `${slice.edges.length} 条作用关系，${new Set(slice.edges.map(e=>e.t)).size} 个靶点蛋白`
+        : '<div class="nodata"><b>无记录</b><br>已接入的来源里没有这个分子的作用机制记录。</div>')
+    + sec('代谢与转运', slice.reactions.length
+        ? `${slice.reactions.length} 步反应，来自 ${[...new Set(slice.reactions.map(r=>r.pathway.name))].length} 条策展通路`
+        : '<div class="nodata"><b>无记录</b><br>已接入的通路库中没有这个分子的代谢或转运记录。</div>')
+    + sec('已知缺口', (missing.length ? `<div class="nodata"><b>${missing.map(g=>CLASS_ZH[g.class]).join('、')}：尚未接入</b><br>相应数据源不在本快照中，不代表没有记录。</div>` : '')
+        + (slice.no_record||[]).map(k => `<div class="nodata"><b>${esc(CLS[k].zh)}：无记录</b><br>已接入的来源里没有这个分子的记录。</div>`).join('')
+        + own.map(gapHtml).join(''));
 }
 function renderAll(){ renderAnat(); renderFilters(); renderCanvas(); }
 

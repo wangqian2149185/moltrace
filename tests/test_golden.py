@@ -8,6 +8,7 @@ import pytest
 
 from etl.normalize.compounds import load_compounds
 from etl.normalize.mechanisms import load_mechanisms
+from etl.normalize.pathways import load_pathways
 from etl.normalize.protein_organs import load_protein_organs
 from etl.normalize.proteins import load_proteins
 from precompute.golden import GOLDEN, GOLDEN_DIR, accept, compare, coverage, report
@@ -27,7 +28,13 @@ def db(tmp_path_factory):
     out = tmp_path_factory.mktemp("slices")
     with psycopg.connect(DSN) as conn:
         conn.execute("INSERT INTO snapshot (id, source_versions) VALUES (%s, '{}')", (SID,))
-        for load in (load_compounds, load_proteins, load_protein_organs, load_mechanisms):
+        for load in (
+            load_compounds,
+            load_proteins,
+            load_protein_organs,
+            load_mechanisms,
+            load_pathways,
+        ):
             load(conn, SID, RAW)
         write_slices(conn, SID, out / SID)
         yield conn, out
@@ -64,6 +71,6 @@ def test_golden_set_has_exactly_two_outcomes():
 def test_coverage_report(db):
     conn, out = db
     c = coverage(conn, SID)
-    assert c["molecules_with_a_edges"] == len(list((out / SID).iterdir()))
+    assert 0 < c["molecules_with_a_edges"] <= len(list((out / SID).iterdir()))
     assert 0 < c["a_edges_without_literature"] + c["a_edges_with_three_refs"] <= c["a_edges"]
     assert f"{c['a_edges']:,}" in report(SID, c)
