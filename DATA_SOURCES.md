@@ -53,10 +53,32 @@
 ## 3. 药代/代谢通路层
 
 ### PharmGKB — PK/PD 策展通路，A 级
-- 通路页：`pharmgkb.org/pathway/{PA_id}`，每条通路提供 PDF 图 + TSV + BioPAX（部分有 GPML）
-- 内容：药物如何被代谢（PK）/ 如何起效（PD），标出关键药物基因
-- 许可：CC BY-SA 4.0（ShareAlike）
-- **接入方式：走官方 Downloads 批量包，不要调 API**（`api.pharmgkb.org` 在受限网络下不稳定）
+**网站已更名为 ClinPGx**（`clinpgx.org`），数据仍称 PharmGKB，标识符仍是 `PA*`。核实于 2026-12-17。
+
+- 批量包：`https://api.clinpgx.org/v1/download/file/data/{name}.zip`，303 跳转到 `s3.pgkb.org`
+  - `pathways-tsv` 203 KB，286 条通路，每条一个 TSV
+  - `pathways-biopax` 586 KB，129 条通路的 BioPAX（覆盖不到一半）
+  - 两者均为 2026-12-05 构建。旧域名 `api.pharmgkb.org` 已不解析，`www.pharmgkb.org` 跳转到 ClinPGx
+- 许可：CC BY-SA 4.0，随下载包附 `LICENSE.txt`（已存档）。除署名与 ShareAlike 外另有一条：
+  **"Under no circumstances can ClinPGx data be sold for other's private or commercial use."**
+  → 比单纯的 CC BY-SA 更严，商业计划须把这一层整体剥离（见 CLAUDE.md §2 ShareAlike 传染性）
+- 署名指向 `clinpgx.org/page/citingClinpgx`
+- 机器人规则：`Content-Signal: ai-train=no`，并点名禁止多个 AI 爬虫。按 DECISIONS.md 2026-12-16 的规则，
+  下载官方批量包可用脚本（如实标明自己是程序），但不得用脚本代抓网页内容
+
+**TSV 字段**（11 列）：`From` `To` `Reaction Type` `Controller` `Control Type` `Cell Type` `PMIDs` `Genes` `Drugs` `Diseases` `Summary`
+- 3,263 行，2,978 行带 PMID，共 5,834 条引用 → **文献挂在每一步上**，可满足 R3
+- 反应类型：Biochemical Reaction 1,880、Transport 402、Inhibition 384、Leads To 286、Activation 220，其余少量
+- ⚠️ **TSV 只有名称，没有任何标识符**。`From`/`To` 是化合物名或基因符号，`Controller` 是基因符号
+- 71 个文件名带 `In_Progress`（草稿通路），须单独标注或排除
+
+**BioPAX 字段**：带 GO 亚细胞定位与 PublicationXref，但标识符仍不全
+- 小分子 982 个：429 个有 PubChem CID，173 个只有 PharmGKB ID，347 个无任何 xref
+- 蛋白 2,018 个：只有基因符号与 PharmGKB 基因 ID，**没有 UniProt**
+- → 要落到 InChIKey 与 UniProt，必须另取 ClinPGx 的 `genes` 与 `drugs`/`chemicals` 批量包做映射
+
+**器官**：没有器官字段，只有 `Cell Type`（47 种，hepatocyte 1,708 行最多，633 行为 `null`）。
+细胞类型不等于器官，是否经 CL/UBERON 本体映射到器官需决策（见 M2_TASKS.md）。
 
 ### PathBank — 器官/细胞器注释最全
 - `pathbank.org`，Open Database License
