@@ -78,7 +78,12 @@
 - → 要落到 InChIKey 与 UniProt，必须另取 ClinPGx 的 `genes` 与 `drugs`/`chemicals` 批量包做映射
 
 **器官**：没有器官字段，只有 `Cell Type`（47 种，hepatocyte 1,708 行最多，633 行为 `null`）。
-细胞类型不等于器官，是否经 CL/UBERON 本体映射到器官需决策（见 M2_TASKS.md）。
+细胞类型经本体映射到器官，规则见 DECISIONS.md 2026-12-17。已有的 `uberon.obo` 内含 1,484 个 CL 条目，不需要新增数据源。
+
+**标识符映射包**（同一许可，2026-12-05 构建）：
+- `genes` 2.9 MB，25,041 个基因，18,082 个带 UniProtKB 交叉引用，25,032 个带 HGNC ID
+- `drugs` 0.7 MB，3,773 条，1,924 条带 InChI；`chemicals` 0.8 MB，5,339 条，2,837 条带 InChI
+- 实测：BioPAX 中 311 个蛋白有 298 个可得 UniProt，115 个小分子有 94 个可得 InChIKey
 
 ### PathBank — 器官/细胞器注释最全
 - `pathbank.org`，Open Database License
