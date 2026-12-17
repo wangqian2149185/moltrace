@@ -50,6 +50,7 @@ async function getJson(url){
 function staticJson(url){
   const S = window.STATIC_DATA;
   if(url.endsWith('assets/organs.json')) return S.organs;
+  if(url.endsWith('assets/pathways.json')) return S.tops || [];
   if(url.startsWith('/api/meta')) return S.meta;
   if(url.startsWith('/api/resolve')){
     const q = decodeURIComponent((url.split('q=')[1] || '')).trim().toLowerCase();

@@ -112,9 +112,11 @@ def main() -> int:
     with psycopg.connect(args.dsn) as conn:
         conn.read_only = True
         data = build(conn, args.snapshot_id, queries, args.slices)
+    assets = ROOT / "web" / "assets"
     payload = {
         "meta": {"snapshot_version": args.snapshot_id},
-        "organs": json.loads((ROOT / "web" / "assets" / "organs.json").read_text(encoding="utf-8")),
+        "organs": json.loads((assets / "organs.json").read_text(encoding="utf-8")),
+        "tops": json.loads((assets / "pathways.json").read_text(encoding="utf-8")),
         "listed": queries,
         **data,
     }
