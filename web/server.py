@@ -29,11 +29,24 @@ PUBLIC = re.compile(
 )
 
 
-def current_snapshot() -> str:
-    found = sorted(p.name for p in SLICES.glob("*") if p.is_dir() and p.suffix != ".partial")
-    if len(found) != 1:
-        raise SystemExit(f"需要用 --snapshot-id 指定快照；data/slices/ 下现有：{found or '无'}")
-    return found[0]
+def current_snapshot(dsn: str) -> str:
+    """有多个快照时取建得最晚的那个，不按名字排。"""
+    found = [p.name for p in SLICES.glob("*") if p.is_dir() and p.suffix != ".partial"]
+    if not found:
+        raise SystemExit("data/slices/ 下没有切片，先跑一次 etl/run_snapshot.py")
+    if len(found) == 1:
+        return found[0]
+    try:
+        with psycopg.connect(dsn, connect_timeout=5) as conn:
+            row = conn.execute(
+                "SELECT id FROM snapshot WHERE id = ANY(%s) ORDER BY built_at DESC LIMIT 1",
+                (sorted(found),),
+            ).fetchone()
+    except psycopg.Error as e:
+        raise SystemExit(f"需要用 --snapshot-id 指定快照：{e}") from e
+    if not row:
+        raise SystemExit(f"需要用 --snapshot-id 指定快照；data/slices/ 下现有：{sorted(found)}")
+    return row[0]
 
 
 def lookup(conn, snapshot_id: str, query: str, slices: Path = SLICES) -> dict:
@@ -106,7 +119,7 @@ def main() -> None:
     p.add_argument("--snapshot-id")
     p.add_argument("--dsn", default=os.environ.get("MOLTRACE_DSN", "dbname=moltrace"))
     args = p.parse_args()
-    sid = args.snapshot_id or current_snapshot()
+    sid = args.snapshot_id or current_snapshot(args.dsn)
     handler = partial(Handler, dsn=args.dsn, snapshot_id=sid)
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
         print(f"MolTrace: http://localhost:{args.port}/web/index.html  ({sid})", flush=True)
