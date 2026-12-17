@@ -41,9 +41,25 @@ const nodeOf = id => slice.nodes.find(n => n.id === id);
 
 /* ---------------- 载入 ---------------- */
 async function getJson(url){
+  if(window.STATIC_DATA) return staticJson(url);
   const r = await fetch(url);
   if(!r.ok) throw new Error(`${r.status}`);
   return r.json();
+}
+/* 静态版：数据打包在页面里，没有服务也没有数据库。范围之外如实说明，不假装查不到 */
+function staticJson(url){
+  const S = window.STATIC_DATA;
+  if(url.endsWith('assets/organs.json')) return S.organs;
+  if(url.startsWith('/api/meta')) return S.meta;
+  if(url.startsWith('/api/resolve')){
+    const q = decodeURIComponent((url.split('q=')[1] || '')).trim().toLowerCase();
+    return S.resolve[q] || {resolution:{query:q, status:'failed', failure:'not_in_snapshot',
+      message:`这是离线版，只打包了 ${S.listed.length} 个分子：${S.listed.join('、')}`,
+      hint:'完整版可以查这份快照里的全部分子，需要连本地服务'}, has_slice:false, gaps:[]};
+  }
+  const key = (url.match(/([A-Z]{14}-[A-Z]{10}-[A-Z])\.json$/) || [])[1];
+  if(key && S.slices[key]) return S.slices[key];
+  throw new Error('404');
 }
 async function lookup(q){
   const mine = ++request;
@@ -470,8 +486,11 @@ function renderAll(){ renderAnat(); renderFilters(); renderCanvas(); }
 /* ---------------- 启动 ---------------- */
 $('go').onclick = () => { if(ORGANS && SNAPSHOT) lookup($('q').value); };
 $('q').addEventListener('keydown', e => { if(e.key==='Enter' && !e.isComposing) $('go').click(); });
-Promise.all([getJson('assets/organs.json'), getJson('/api/meta')]).then(([o, meta]) => {
+(async () => {
+  // 离线版把数据放在同目录的 data.json 里；线上版走本地服务
+  if(window.STATIC_URL) window.STATIC_DATA = await (await fetch(window.STATIC_URL)).json();
+  const [o, meta] = await Promise.all([getJson('assets/organs.json'), getJson('/api/meta')]);
   ORGANS = o; SNAPSHOT = meta.snapshot_version;
   $('snapshot').textContent = SNAPSHOT;
   lookup($('q').value);
-}).catch(() => { $('canvas').innerHTML = '<div class="msg"><h2>页面资源载入失败</h2><p>请用 ./dev.sh 启动本地服务后再打开，不要直接双击文件。</p></div>'; });
+})().catch(() => { $('canvas').innerHTML = '<div class="msg"><h2>页面资源载入失败</h2><p>请用 ./dev.sh 启动本地服务后再打开，不要直接双击文件。</p></div>'; });

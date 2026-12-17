@@ -59,6 +59,12 @@ createdb moltrace && psql moltrace -v ON_ERROR_STOP=1 -f db/schema.sql
 Development follows `M1_TASKS.md` in order. Each task must pass its acceptance criteria before the
 next one starts.
 
+To build a standalone copy with a handful of molecules baked in (no database, no local server):
+
+```bash
+.venv/bin/python tools/build_static.py --snapshot-id <snapshot> --out /tmp/moltrace-static
+```
+
 ## Data sources and attribution
 
 Anatomical images © EMBL-EBI Expression Atlas anatomogram (CC BY 4.0)

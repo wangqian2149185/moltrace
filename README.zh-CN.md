@@ -52,6 +52,12 @@ createdb moltrace && psql moltrace -v ON_ERROR_STOP=1 -f db/schema.sql
 
 开发请从 `M1_TASKS.md` 的 T0 开始，按顺序执行，每步通过验收标准后再进入下一步。
 
+离线版（打包若干分子，不需要数据库与本地服务，可直接分享）：
+
+```bash
+.venv/bin/python tools/build_static.py --snapshot-id <快照> --out /tmp/moltrace-static
+```
+
 ## 数据来源与署名
 
 解剖图 © EMBL-EBI Expression Atlas anatomogram (CC BY 4.0)
