@@ -312,3 +312,15 @@
 
 **另记**：KER 自带的 `weight-of-evidence`（High/Moderate/Low）是来源库自己的定性评级，原值展示，不折算成我们的 A/B/C/D，两套含义不同。
 **影响**：`M3_TASKS.md`、`DATA_SOURCES.md`、后续 `etl/fetch/sources.py` 与 `etl/normalize/`。
+
+## 2026-12-17 · 毒理级联单独建表，不挤进 edge
+**决策**：毒理级联用 `tox_event` / `tox_relation` / `tox_aop` 一组新表（迁移 `0008_tox_cascade.sql`），不复用 `edge` 与 `reaction`。
+**理由**：
+- `edge` 是「分子 → 蛋白」，`reaction` 是「底物 → 产物，某酶催化」。级联的节点是**事件**，没有 InChIKey 也没有 UniProt 号，塞进 `entity` 就得给它编一个假主键。
+- 事件自带生物组织层级（分子/细胞/组织/器官/个体/群体），这是 `edge` 没有也不该有的维度。
+- 仍按 `source_db` 分区，与 0006 一致，整层剥离的能力不变。
+**两处跟着来源库走的安排**：
+- `adjacency`（adjacent / non-adjacent，实测 2,996 / 344）与证据强度（High 1,307 / Not Specified 1,135 / Moderate 749 / Low 149）挂在**AOP 与 KER 的归属关系**上，不在 KER 自身，所以放在 `tox_aop_relation`。同一条 KER 在不同 AOP 里可以有不同的评级，这是来源库的设计，不合并。
+- KER 自身的 `weight-of-evidence` 2,088/2,381 是空的，有值的也是自由 HTML 正文（「Overall weight of evidence: Moderate」之类），不是可取值字段。原样存进 `note`，不解析、不折算成 A/B/C/D。
+**证据呈现**（项目负责人 2026-12-17 同意）：AOP-Wiki 八成条目抽不出 PMID/DOI，按 R3 以「数据库策展记录 ID」入库并直链原页，能抽到文献的额外附上；界面上「文献支持」与「策展记录」分开显示，不让人以为每条级联背后都有论文。
+**影响**：`db/migrations/0008_tox_cascade.sql`、`db/schema.sql`、`tests/test_schema_guards.py`。

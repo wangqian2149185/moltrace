@@ -35,10 +35,11 @@
 
 现有的 `edge` 与 `reaction` 都表达不了「事件 A 导致事件 B」。毒理级联是另一种拓扑：节点是事件（分子/细胞/组织/器官/个体层级），边是 KER。
 
-- [ ] 新增事件表、事件关系表、AOP 表；来源、证据、分级、快照字段必填（R3、R4）
-- [ ] 事件携带生物组织层级、UBERON、GO-CC、CL
-- [ ] KER 携带 adjacency 与 weight-of-evidence 原值，不折算、不加权
-- [ ] 迁移写成新的 SQL 文件，空库与已有库结果一致
+- [x] 新增事件表、事件关系表、AOP 表；来源、证据、分级、快照字段必填（R3、R4），按来源分区
+- [x] 事件携带生物组织层级、UBERON 器官、CL 细胞类型，器官必须写明来路
+- [x] adjacency 与证据强度原值保留。实测它们挂在「AOP 与 KER 的归属」上而不是 KER 自身，
+      故放在 `tox_aop_relation`；KER 自身的 weight-of-evidence 是自由 HTML，原样存入 `note`
+- [x] 迁移写成 `0008_tox_cascade.sql`，空库与已有库 schema 逐行一致
 
 **验收**：违反 R3、R4 的记录被数据库拒绝；M1、M2 的黄金集输出不变。
 

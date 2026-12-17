@@ -214,3 +214,117 @@ def test_same_pair_may_differ_by_pathway_class(conn):
             (eid,),
         )
     check(conn)
+
+
+# ---- M3 · 毒理级联 ----
+
+
+def add_event(c, name, level="Molecular", tier="A", evidence=True):
+    eid, _ = c.execute(
+        """INSERT INTO tox_event (snapshot_id, source_db, source_record_id, title, level, tier)
+           VALUES (%s, 'aopwiki', %s, 'e', %s, %s) RETURNING id, source_db""",
+        (SID, name, level, tier),
+    ).fetchone()
+    if evidence:
+        c.execute(
+            "INSERT INTO tox_evidence (source_db, object_kind, object_id, kind, ref_id, from_db)"
+            " VALUES ('aopwiki', 'event', %s, 'db_record', %s, 'aopwiki')",
+            (eid, name),
+        )
+    return eid
+
+
+def add_aop(c, licence="BY-SA", mie=True, tier="A", evidence=True):
+    aid, _ = c.execute(
+        """INSERT INTO tox_aop (snapshot_id, source_db, source_record_id, title, licence,
+                                human_basis, tier)
+           VALUES (%s, 'aopwiki', 'a1', 't', %s, 'ncbi_taxon_9606', %s) RETURNING id, source_db""",
+        (SID, licence, tier),
+    ).fetchone()
+    if evidence:
+        c.execute(
+            "INSERT INTO tox_evidence (source_db, object_kind, object_id, kind, ref_id, from_db)"
+            " VALUES ('aopwiki', 'aop', %s, 'db_record', 'aop-1', 'aopwiki')",
+            (aid,),
+        )
+    if mie:
+        c.execute(
+            "INSERT INTO tox_aop_member VALUES (%s, 'aopwiki', %s, 'mie')",
+            (aid, add_event(c, "ke-mie")),
+        )
+    return aid
+
+
+def test_complete_cascade_accepted(conn):
+    aid = add_aop(conn)
+    up, down = add_event(conn, "ke-1"), add_event(conn, "ke-2", level="Organ")
+    rid, _ = conn.execute(
+        """INSERT INTO tox_relation (snapshot_id, source_db, source_record_id,
+                                     upstream_event, downstream_event, tier)
+           VALUES (%s, 'aopwiki', 'ker-1', %s, %s, 'A') RETURNING id, source_db""",
+        (SID, up, down),
+    ).fetchone()
+    conn.execute(
+        "INSERT INTO tox_evidence (source_db, object_kind, object_id, kind, ref_id, from_db)"
+        " VALUES ('aopwiki', 'relation', %s, 'db_record', 'ker-1', 'aopwiki')",
+        (rid,),
+    )
+    conn.execute(
+        "INSERT INTO tox_aop_relation VALUES (%s, 'aopwiki', %s, 'adjacent', 'High')",
+        (aid, rid),
+    )
+    check(conn)
+
+
+@pytest.mark.parametrize("tier", ["A", "B", "C"])
+def test_tox_relation_without_evidence_rejected(conn, tier):
+    up, down = add_event(conn, "ke-1"), add_event(conn, "ke-2")
+    conn.execute(
+        """INSERT INTO tox_relation (snapshot_id, source_db, source_record_id,
+                                     upstream_event, downstream_event, tier)
+           VALUES (%s, 'aopwiki', 'ker-1', %s, %s, %s)""",
+        (SID, up, down, tier),
+    )
+    with rejects("R3"):
+        check(conn)
+
+
+def test_aop_without_a_molecular_initiating_event_rejected(conn):
+    add_aop(conn, mie=False)
+    with rejects("R4"):
+        check(conn)
+
+
+def test_aop_reserving_all_rights_is_rejected(conn):
+    """许可逐条判断：保留所有权利的 AOP 根本不该进库。"""
+    with rejects("licence"):
+        add_aop(conn, licence="All rights reserved")
+
+
+def test_aop_must_say_why_it_applies_to_humans(conn):
+    with rejects("human_basis"):
+        conn.execute(
+            """INSERT INTO tox_aop (snapshot_id, source_db, source_record_id, title, licence,
+                                    human_basis, tier)
+               VALUES (%s, 'aopwiki', 'a2', 't', 'BY-SA', 'same_family_so_probably', 'A')""",
+            (SID,),
+        )
+
+
+def test_a_relation_may_not_point_at_itself(conn):
+    ev = add_event(conn, "ke-1")
+    with rejects("not_self"):
+        conn.execute(
+            """INSERT INTO tox_relation (snapshot_id, source_db, source_record_id,
+                                         upstream_event, downstream_event, tier)
+               VALUES (%s, 'aopwiki', 'ker-x', %s, %s, 'A')""",
+            (SID, ev, ev),
+        )
+
+
+def test_removing_the_last_cascade_evidence_is_rejected(conn):
+    aid = add_aop(conn)
+    check(conn)
+    conn.execute("DELETE FROM tox_evidence WHERE object_kind = 'aop' AND object_id = %s", (aid,))
+    with rejects("R3"):
+        check(conn)

@@ -113,3 +113,4 @@ GROUP BY e.snapshot_id, e.primary_id, e.name_en;
 \ir migrations/0005_protein_organ.sql
 \ir migrations/0006_reaction.sql
 \ir migrations/0007_pathway_path.sql
+\ir migrations/0008_tox_cascade.sql
