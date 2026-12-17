@@ -112,3 +112,105 @@ def test_entity_pdb_null_and_empty_stay_distinct(conn):
     assert conn.execute(q, (eid,)).fetchone()[0] is True
     conn.execute("UPDATE entity SET pdb_ids = '{}' WHERE id = %s", (eid,))
     assert conn.execute(q, (eid,)).fetchone()[0] is False
+
+
+# ---- M2 · 反应表 ----
+
+
+def add_reaction(c, tier="A", source_db="pharmgkb", parts=("substrate", "product"), evidence=True):
+    rid, _ = c.execute(
+        """INSERT INTO reaction (snapshot_id, source_db, source_record_id, pathway_id, kind,
+                                 class, tier, share_alike, no_sale)
+           VALUES (%s, %s, 'r1', 'PA1', 'conversion', 'metabolism', %s, true, true)
+           RETURNING id, source_db""",
+        (SID, source_db, tier),
+    ).fetchone()
+    for i, role in enumerate(parts):
+        c.execute(
+            "INSERT INTO reaction_participant VALUES (%s, %s, %s, %s, 'n', 'PA2')",
+            (rid, source_db, role, add_entity(c, f"Q{source_db}{i}{role}")),
+        )
+    if evidence:
+        c.execute(
+            "INSERT INTO reaction_evidence (reaction_id, source_db, kind, ref_id, from_db)"
+            " VALUES (%s, %s, 'pmid', '1', 'pharmgkb')",
+            (rid, source_db),
+        )
+    return rid
+
+
+def test_complete_reaction_accepted(conn):
+    add_reaction(conn)
+    check(conn)
+
+
+@pytest.mark.parametrize("tier", ["A", "B", "C"])
+def test_reaction_without_evidence_rejected(conn, tier):
+    add_reaction(conn, tier=tier, evidence=False)
+    with rejects("R3"):
+        check(conn)
+
+
+@pytest.mark.parametrize("parts", [(), ("enzyme",)])
+def test_reaction_without_substrate_or_product_rejected(conn, parts):
+    add_reaction(conn, parts=parts)
+    with rejects("R4"):
+        check(conn)
+
+
+def test_removing_the_last_evidence_is_rejected(conn):
+    rid = add_reaction(conn)
+    check(conn)
+    conn.execute("DELETE FROM reaction_evidence WHERE reaction_id = %s", (rid,))
+    with rejects("R3"):
+        check(conn)
+
+
+def test_each_source_lands_in_its_own_partition(conn):
+    """许可隔离：删掉一个来源的分区不影响其他来源（DECISIONS.md 2026-12-17）。"""
+    add_reaction(conn, source_db="pharmgkb")
+    add_reaction(conn, source_db="reactome")
+    check(conn)
+    rows = conn.execute(
+        "SELECT source_db, count(*) FROM reaction WHERE snapshot_id = %s GROUP BY 1 ORDER BY 1",
+        (SID,),
+    ).fetchall()
+    assert rows == [("pharmgkb", 1), ("reactome", 1)]
+    assert conn.execute(
+        "SELECT count(*) FROM reaction_pharmgkb WHERE snapshot_id = %s", (SID,)
+    ).fetchone() == (1,)
+
+
+def test_unknown_source_has_no_partition(conn):
+    import psycopg
+
+    with pytest.raises(psycopg.errors.CheckViolation, match="partition"):
+        add_reaction(conn, source_db="kegg")
+
+
+def test_organ_must_say_where_it_came_from(conn):
+    with rejects("organ_needs_basis"):
+        conn.execute(
+            """INSERT INTO reaction (snapshot_id, source_db, source_record_id, pathway_id, kind,
+                                     class, tier, organ_uberon)
+               VALUES (%s, 'pharmgkb', 'r9', 'PA1', 'conversion', 'metabolism', 'A',
+                       'UBERON:0002107')""",
+            (SID,),
+        )
+
+
+def test_same_pair_may_differ_by_pathway_class(conn):
+    a, b = add_entity(conn, "P9"), add_entity(conn, "P8")
+    for cls in ("pharmacodynamics", "metabolism"):
+        eid = conn.execute(
+            """INSERT INTO edge (snapshot_id, source_entity, target_entity, interaction, class,
+                                 tier) VALUES (%s, %s, %s, 'INHIBITOR', %s, 'A') RETURNING id""",
+            (SID, a, b, cls),
+        ).fetchone()[0]
+        conn.execute("INSERT INTO edge_source VALUES (%s, 'test', 'r1')", (eid,))
+        conn.execute(
+            "INSERT INTO evidence (edge_id, kind, ref_id, from_db)"
+            " VALUES (%s, 'pmid', '1', 'test')",
+            (eid,),
+        )
+    check(conn)

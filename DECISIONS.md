@@ -231,3 +231,11 @@
 - 本地 `web/server.py` 保留，用于开发。
 
 **影响**：`precompute/`、`web/`、新增发布流程。
+
+## 2026-12-17 · 反应表与许可隔离的实现
+**决策**（项目负责人同意按来源隔离）：
+- 新增 `reaction` / `reaction_participant` / `reaction_evidence` / `reaction_gap`，均按 `source_db` 做列表分区，一个来源一张分区表。移除某一层执行 `DROP TABLE <分区>` 即可，不必逐行删，也不影响其他来源。白名单外的来源没有分区，插入直接被拒。
+- 参与者角色限定为底物、产物、酶、转运体。每条反应至少要有底物或产物，A/B/C 级至少一条证据，由提交时触发的约束兜底，与 `edge` 同一套做法。
+- 器官字段必须同时写明来源（`source` 或 `cell_type_ontology`），细胞类型原文一并保留。
+- `edge` 的唯一约束由 (快照, 起点, 终点, 作用) 改为再加 `class`：同一对分子在药效与代谢下可以各有一条边，原约束会把它们挤成一条。
+**影响**：`db/migrations/0006_reaction.sql`，已在 moltrace 与 moltrace_test 应用。
