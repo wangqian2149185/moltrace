@@ -216,7 +216,11 @@ def _reaction(rid: int, data: dict) -> dict:
                 "role": p["role"],
                 "id": p["primary_id"],
                 "kind": p["type"],
-                "en": p["name_en"],
+                # 来源库没给名称时 entity.name_en 是记录号，这时用 PharmGKB 的原名
+                "en": p["source_name"]
+                if p["name_en"]
+                == (data["compounds"].get(p["primary_id"]) or {}).get("source_record_id")
+                else p["name_en"],
                 "symbol": (p["xrefs"] or {}).get("gene_symbol"),
                 "source_name": p["source_name"],
             }
