@@ -122,3 +122,15 @@ def test_opposite_directions_are_stated_not_resolved(slices):
             for other in r["opposite_direction"]:
                 assert other["source_db"] != r["source_db"]
                 assert any(x["id"] == other["id"] for x in got["reactions"])
+
+
+def test_edges_are_in_a_unique_order(slices):
+    """排序键必须唯一，否则两次重跑的切片字节不同（P8 在真实数据上查出来的问题）。
+
+    同一对分子在不同通路类别下可以各有一条边，所以 class 也要进排序键。
+    """
+    for path in slices.iterdir():
+        edges = json.loads(path.read_text())["edges"]
+        keys = [(e["t"], e["label"], e["cls"]) for e in edges]
+        assert len(set(keys)) == len(keys)
+        assert keys == sorted(keys), path.name

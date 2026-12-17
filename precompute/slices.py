@@ -61,7 +61,8 @@ def _load(conn, sid: str) -> dict:
            FROM edge e JOIN entity c ON c.id = e.source_entity AND c.type = 'compound'
            JOIN entity p ON p.id = e.target_entity
            WHERE e.snapshot_id = %s
-           ORDER BY c.primary_id, p.primary_id, e.interaction""",
+           -- 排序必须唯一：同一对分子在不同通路类别下可以各有一条边
+           ORDER BY c.primary_id, p.primary_id, e.interaction, e.class""",
         (sid,),
     ).fetchall()
     return {
@@ -141,7 +142,8 @@ def _load(conn, sid: str) -> dict:
                           r.kind, r.class::text AS class, r.organ_uberon AS organ,
                           r.organ_basis, r.cell_type_cl, r.cell_type_raw, r.tier::text AS tier,
                           r.share_alike, r.no_sale, r.description
-                   FROM reaction r WHERE r.snapshot_id = %s ORDER BY r.source_record_id""",
+                   FROM reaction r WHERE r.snapshot_id = %s
+                   ORDER BY r.source_db, r.source_record_id""",
                 (sid,),
             )
         },
