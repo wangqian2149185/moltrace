@@ -1,7 +1,8 @@
 """本地服务：静态网页、分子切片，以及 /api/resolve（调用本机数据库里的解析器）。
 
-用法：python -m web.server [--port 8000] [--snapshot-id ID]
-只监听本机；只提供下面列出的目录，不暴露仓库其他文件。运行时不访问任何外部数据库。
+用法：python -m web.server [--port 8000] [--snapshot-id ID] [--host 0.0.0.0]
+默认只监听本机。--host 0.0.0.0 让同一网络的其他设备也能访问，公共 Wi-Fi 下不要这么用。
+只提供下面列出的目录，不暴露仓库其他文件。运行时不访问任何外部数据库。
 """
 
 from __future__ import annotations
@@ -116,13 +117,20 @@ class Handler(SimpleHTTPRequestHandler):
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m web.server")
     p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--host", default="127.0.0.1", help="默认只监听本机；0.0.0.0 表示同一网络可访问")
     p.add_argument("--snapshot-id")
     p.add_argument("--dsn", default=os.environ.get("MOLTRACE_DSN", "dbname=moltrace"))
     args = p.parse_args()
     sid = args.snapshot_id or current_snapshot(args.dsn)
     handler = partial(Handler, dsn=args.dsn, snapshot_id=sid)
-    with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
+    with ThreadingHTTPServer((args.host, args.port), handler) as server:
         print(f"MolTrace: http://localhost:{args.port}/web/index.html  ({sid})", flush=True)
+        if args.host not in ("127.0.0.1", "localhost", "::1"):
+            print(
+                f"注意：正在监听 {args.host}，同一网络的其他设备都能访问本页与分子解析接口。"
+                f"公共网络下请改回默认的 127.0.0.1",
+                flush=True,
+            )
         with suppress(KeyboardInterrupt):
             server.serve_forever()
 
