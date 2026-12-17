@@ -236,6 +236,41 @@ def _reaction(rid: int, data: dict) -> dict:
     }
 
 
+def cross_source(inchikey: str, reactions: list[dict]) -> None:
+    """标出两个来源对同一个转化的记录，以及方向相反的记录（M2 · P6）。
+
+    只按"这个分子变成了什么"比对，不合并记录，也不忽略任何参与者：
+    说的是"两个来源都记录了 X → Y"，这两条记录各自原样保留。
+
+    方向相反不等于谁错了：雌酮与雌二醇这类互变反应，两个来源各记一个方向都对。
+    所以只陈述"方向相反"，判断留给看的人（R1）。
+    """
+
+    def side(x, role):
+        return {p["id"] for p in x["parts"] if p["role"] == role and p["kind"] == "compound"}
+
+    for a in reactions:
+        a.setdefault("agrees_with", [])
+        a.setdefault("opposite_direction", [])
+    for i, a in enumerate(reactions):
+        for b in reactions[i + 1 :]:
+            if a["source_db"] == b["source_db"]:
+                continue
+            shared = side(a, "product") & side(b, "product")
+            if inchikey in side(a, "substrate") & side(b, "substrate") and shared:
+                for x, y in ((a, b), (b, a)):
+                    x["agrees_with"].append(
+                        {"source_db": y["source_db"], "id": y["id"], "products": sorted(shared)}
+                    )
+            # 甲说 X → Y，乙说 Y → X：两条都留下并标明方向相反，不替来源判断对错
+            opposite = side(a, "substrate") & side(b, "product") and side(a, "product") & side(
+                b, "substrate"
+            )
+            if opposite and inchikey in side(a, "substrate") | side(a, "product"):
+                for x, y in ((a, b), (b, a)):
+                    x["opposite_direction"].append({"source_db": y["source_db"], "id": y["id"]})
+
+
 def build_slice(sid: str, inchikey: str, edges: list[dict], data: dict) -> dict:
     c = data["compounds"][inchikey]
     classes = defaultdict(set)
@@ -262,6 +297,7 @@ def build_slice(sid: str, inchikey: str, edges: list[dict], data: dict) -> dict:
             }
         )
     reactions = [_reaction(rid, data) for rid in sorted(data["by_compound"].get(inchikey, ()))]
+    cross_source(inchikey, reactions)
     organs = defaultdict(set)
     for accession, found in classes.items():
         for o in data["organs"].get(accession, []):

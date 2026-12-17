@@ -310,6 +310,8 @@ function renderCanvas(){
         + `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="6" fill="#fff" stroke="${CLS[r.cls].c}" stroke-dasharray="4 3"/>`
         + `<text class="nsub" x="${b.x+b.w/2}" y="${b.y+12}" text-anchor="middle" fill="${CLS[r.cls].c}">${esc(KIND_ZH[r.kind]||r.kind)} · ${r.tier}</text>`
         + `<text class="nsub" x="${b.x+b.w/2}" y="${b.y+24}" text-anchor="middle">${esc(cut(enzLabel(r), cap))}</text>`
+        + (r.agrees_with.length ? `<text class="nsub" x="${b.x+b.w-3}" y="${b.y-3}" text-anchor="end" fill="${CLS[r.cls].c}">2 个来源</text>` : '')
+        + (r.opposite_direction.length ? `<text class="nsub" x="${b.x+3}" y="${b.y-3}" fill="var(--tox)">方向相反</text>` : '')
         + `<title>${esc(r.description || r.pathway.name || '')}</title></g>`;
     });
   }
@@ -404,6 +406,8 @@ function showReaction(x){
   $('detail').innerHTML = `<div class="d-kind">一步反应 · ${esc(CLS[x.cls].zh)}</div>
     <div class="d-name">${by('substrate').map(p=>esc(p.symbol||p.en||p.source_name)).join(' + ')} → ${by('product').map(p=>esc(p.symbol||p.en||p.source_name)).join(' + ')}</div>
     <div class="d-en">${esc(KIND_ZH[x.kind]||x.kind)}${x.description?' · '+esc(x.description):''}</div>`
+    + (x.agrees_with.length ? `<div class="tip">另有 ${x.agrees_with.length} 个来源记录了同一个转化：${x.agrees_with.map(a=>esc(a.source_db)).join('、')}。两条记录各自保留，没有合并。</div>` : '')
+    + (x.opposite_direction.length ? `<div class="nodata"><b>另有来源记录了相反的方向</b><br>${x.opposite_direction.map(a=>esc(a.source_db)+' · '+esc(a.id)).join('；')}。可能是可逆反应，也可能是来源之间不一致，本工具不替你判断。</div>` : '')
     + refsHtml(x)
     + ['substrate','product','enzyme','transporter'].map(role => by(role).length ? sec(ROLE_ZH[role], by(role).map(part).join('')) : '').join('')
     + sec('器官', organ)

@@ -2131,7 +2131,9 @@
       "from_db": "pharmgkb"
      }
     ],
-    "has_literature": true
+    "has_literature": true,
+    "agrees_with": [],
+    "opposite_direction": []
    },
    {
     "id": "PA165986279/2acba6471deb",
@@ -2215,7 +2217,17 @@
       "from_db": "pharmgkb"
      }
     ],
-    "has_literature": true
+    "has_literature": true,
+    "agrees_with": [
+     {
+      "source_db": "reactome",
+      "id": "R-HSA-76397",
+      "products": [
+       "URNSECGXFRDEDC-UHFFFAOYSA-N"
+      ]
+     }
+    ],
+    "opposite_direction": []
    },
    {
     "id": "PA165986279/6f74efe15c11",
@@ -2321,7 +2333,9 @@
       "from_db": "pharmgkb"
      }
     ],
-    "has_literature": true
+    "has_literature": true,
+    "agrees_with": [],
+    "opposite_direction": []
    },
    {
     "id": "PA166164906/a13e779148fa",
@@ -2391,7 +2405,9 @@
       "from_db": "pharmgkb"
      }
     ],
-    "has_literature": true
+    "has_literature": true,
+    "agrees_with": [],
+    "opposite_direction": []
    },
    {
     "id": "R-HSA-76397",
@@ -2541,7 +2557,17 @@
       "from_db": "reactome"
      }
     ],
-    "has_literature": true
+    "has_literature": true,
+    "agrees_with": [
+     {
+      "source_db": "pharmgkb",
+      "id": "PA165986279/2acba6471deb",
+      "products": [
+       "URNSECGXFRDEDC-UHFFFAOYSA-N"
+      ]
+     }
+    ],
+    "opposite_direction": []
    }
   ],
   "no_record": [],

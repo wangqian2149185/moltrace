@@ -301,7 +301,9 @@
       "from_db": "pharmgkb"
      }
     ],
-    "has_literature": true
+    "has_literature": true,
+    "agrees_with": [],
+    "opposite_direction": []
    },
    {
     "id": "PA154424674/949f4c6efe67",
@@ -347,7 +349,9 @@
       "from_db": "pharmgkb"
      }
     ],
-    "has_literature": true
+    "has_literature": true,
+    "agrees_with": [],
+    "opposite_direction": []
    },
    {
     "id": "PA154424674/e550658ee4e0",
@@ -417,7 +421,9 @@
       "from_db": "pharmgkb"
      }
     ],
-    "has_literature": true
+    "has_literature": true,
+    "agrees_with": [],
+    "opposite_direction": []
    }
   ],
   "no_record": [],

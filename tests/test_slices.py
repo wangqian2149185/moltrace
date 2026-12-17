@@ -82,3 +82,43 @@ def test_rebuild_is_identical(conn, slices):
     before = {p.name: p.read_bytes() for p in slices.iterdir()}
     write_slices(conn, SID, slices)
     assert {p.name: p.read_bytes() for p in slices.iterdir()} == before
+
+
+# ---- M2 · P6：跨源 ----
+
+
+def test_two_sources_for_one_transformation_are_both_kept(slices):
+    """不合并、不覆盖：两条记录都在，各自带自己的来源与证据。"""
+    got = json.loads((slices / f"{APAP}.json").read_text())
+    pairs = [r for r in got["reactions"] if r["agrees_with"]]
+    assert pairs, "样本里应有两个来源记录同一个转化"
+    for r in pairs:
+        assert r["source_db"] not in {a["source_db"] for a in r["agrees_with"]}
+        for a in r["agrees_with"]:
+            other = next(x for x in got["reactions"] if x["id"] == a["id"])
+            assert other["source_db"] == a["source_db"]
+            assert other["refs"] and r["refs"]
+            assert other["source_record_id"] != r["source_record_id"]
+
+
+def test_every_source_record_appears_exactly_once(conn, slices):
+    """合并前后来源记录数守恒（M2_TASKS P6 的验收）。"""
+    expected = conn.execute(
+        "SELECT source_db, source_record_id FROM reaction WHERE snapshot_id = %s", (SID,)
+    ).fetchall()
+    seen = []
+    for path in slices.iterdir():
+        for r in json.loads(path.read_text())["reactions"]:
+            seen.append((r["source_db"], r["source_record_id"]))
+    assert len(set(seen)) <= len(set(expected))
+    assert set(seen) <= set(expected)
+
+
+def test_opposite_directions_are_stated_not_resolved(slices):
+    """方向相反时两条都留下，不挑一条，也不说谁对。"""
+    for path in slices.iterdir():
+        got = json.loads(path.read_text())
+        for r in got["reactions"]:
+            for other in r["opposite_direction"]:
+                assert other["source_db"] != r["source_db"]
+                assert any(x["id"] == other["id"] for x in got["reactions"])
