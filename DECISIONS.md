@@ -301,3 +301,14 @@
 - 界面：顶层通路排成一行，当前分子出现过的点亮，其余灰显；反应详情里显示完整归属链，并链到来源库的通路页。
 **暂未做**：可缩放的全局通路图。它需要整套布局与层级折叠，属于独立的工作量，数据这边已经齐了（层级链已入库），要做随时可以接。
 **影响**：`db/migrations/0007_pathway_path.sql`、`etl/normalize/reactome.py`、`precompute/pathways.py`、`web/`。
+
+## 2026-12-17 · M3 范围与 AOP-Wiki 的三条硬性约束
+**决策**：M3 做 AOP-Wiki 导入与 B 级确定性遍历，CTD、ToxCast 暂缓。步骤见 `M3_TASKS.md`。
+
+**AOP-Wiki 的三条约束**（依据见 `DATA_SOURCES.md` §4，2026-12-17 核实）：
+1. **许可逐条判断**：许可挂在每一条 AOP 上（`All rights reserved` / `BY-SA` / `Open for adoption`），不是整库一个许可。只导入后两种，ARR 一律不导入并记录条数。BY-SA 有 ShareAlike 传染性，与 PharmGKB、ChEMBL 同层隔离。
+2. **物种必须显式过滤**：`taxonomy` 是自由文本，AOP 大量是在鼠、鱼上策展的。只收明确适用于人类的，其余记入缺口表写明「非人类来源」，不展示。跨物种外推属于 R1 禁止的预测。
+3. **分子只按 InChIKey 对接**：stressor 名下会混入不相关化学物（样本中名为 Acetaminophen 的 stressor 同时列了 Acetamide 与 Acetohexamide）。只在 `chemical` 节点自带的 InChIKey 精确命中时建立「分子 → MIE」这条入口边，不按 stressor 名字匹配。
+
+**另记**：KER 自带的 `weight-of-evidence`（High/Moderate/Low）是来源库自己的定性评级，原值展示，不折算成我们的 A/B/C/D，两套含义不同。
+**影响**：`M3_TASKS.md`、`DATA_SOURCES.md`、后续 `etl/fetch/sources.py` 与 `etl/normalize/`。

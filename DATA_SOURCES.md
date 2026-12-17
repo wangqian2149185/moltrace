@@ -122,8 +122,24 @@
 ### AOP-Wiki — 毒理级联的理想结构
 - 结构：Stressor → MIE（分子起始事件）→ KE（关键事件，带生物组织层级）→ KER（关键事件关系）→ AO（不良结局）
 - 这正好对应"级联反应"需求，而且**层级标注**（Molecular / Cellular / Tissue / Organ / Individual / Population）可直接映射到 UBERON 与 GO-CC
-- 下载：全量 XML（季度存档 + 每晚导出 `aopwiki.org/downloads/aop-wiki-xml.gz`）；另有 RDF/SPARQL 端点
+- 下载：全量 XML（季度存档 `aopwiki.org/downloads/aop-wiki-xml-YYYY-MM-DD.gz` + 每晚导出 `aop-wiki-xml.gz`）；另有 RDF/SPARQL 端点
 - 注意：未关联到 AOP 的孤立 KE/KER 不在 XML 导出中
+
+**许可（2026-12-17 核实）**：许可是**逐条 AOP** 的，不是整库一个许可。
+- 取值三种：`All rights reserved`（保留所有权利）/ `BY-SA` / `Open for adoption`
+- 写在 XML 的 `aop/status/wiki-license`，可在导入时逐条判断
+- 站点说明：Open for adoption 的 AOP 按 BY-SA 授权，允许商业使用；ARR 的 AOP 在到期并经 30 天宽限后自动转为 BY-SA（2.8 版起）
+- 对我们的约束：**只导入 BY-SA 与 Open for adoption，ARR 一律不导入**。BY-SA 有 ShareAlike 传染性，与 PharmGKB、ChEMBL 同层处理
+- robots.txt 的规则全部是注释，站点未禁止程序访问
+
+**结构实测（2026-12-17，以 AOP 26 的单条 XML 为样本）**：
+- 化学物节点自带 `jchem-inchi-key` / `indigo-inchi-key`、CASRN、DSSTox ID → 可直接按 InChIKey 对接我们的主键
+- 分子接入路径：`stressor/chemicals/chemical-initiator` → `chemical`。但 stressor 名下可能混入不相关化学物（样本中名为 Acetaminophen 的 stressor 同时列了 Acetamide 与 Acetohexamide），**只能按 InChIKey 精确匹配，不能按 stressor 名字**
+- KE 带 `biological-organization-level`、`cell-term`（CL）、`organ-term`（UBERON），后两者填充稀疏（样本 14 个 KE 中 6 个有 cell-term、0 个有 organ-term）
+- KER 带 `adjacency` 与 `weight-of-evidence`（High/Moderate/Low），是来源自己的定性评级，不要折算成我们的 A/B/C/D
+- `taxonomy` 是自由文本（样本中 `name=rodents`，`source=ApacheUser`），**物种适用性必须显式过滤，否则会把鼠、鱼上的级联当成人体通路**
+- `references` 是自由 HTML 文本，不是结构化 PMID 字段，PMID/DOI 需要从文本里抽，抽取率待 P1 实测
+- `vendor-specific` 段把内部 UUID 映射到公开的 AOP-Wiki 数字编号（AOP / KE / KER / stressor 各一套）
 
 ### 补充
 - **CTD**（Comparative Toxicogenomics Database）：化学物-基因-疾病关系，带 PMID
