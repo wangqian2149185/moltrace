@@ -76,9 +76,7 @@ def test_an_aop_reserving_all_rights_is_not_imported(built, data):
     assert arr, "fixture 需要一条保留所有权利的 AOP"
     record = data["public"][arr[0]["uuid"]]
     assert record not in {a["source_record_id"] for a in kept}
-    assert any(
-        g["aop_id"] == record and g["reason"] == "licence_all_rights_reserved" for g in gaps
-    )
+    assert any(g["aop_id"] == record and g["reason"] == "licence_all_rights_reserved" for g in gaps)
     assert stats["dropped_licence_all_rights_reserved"] == 1
 
 

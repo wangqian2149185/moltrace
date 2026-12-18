@@ -48,8 +48,7 @@ def test_the_shipped_rules_load_and_default_to_two_hops():
 def test_b_may_not_be_derived_from_b(tmp_path: Path):
     bad = tmp_path / "t.toml"
     bad.write_text(
-        'max_hop = 2\nfollow_tiers = ["A", "B"]\n'
-        "cross_compartment = true\ncross_organ = false\n",
+        'max_hop = 2\nfollow_tiers = ["A", "B"]\ncross_compartment = true\ncross_organ = false\n',
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="B 级只能由 A 级派生"):

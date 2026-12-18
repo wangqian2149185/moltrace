@@ -536,8 +536,7 @@ def load_aopwiki(conn, snapshot_id: str, raw: Path) -> dict[str, int]:
                 ],
             )
             cur.executemany(
-                "INSERT INTO tox_aop_relation VALUES (%s, %s, %s, %s, %s)"
-                " ON CONFLICT DO NOTHING",
+                "INSERT INTO tox_aop_relation VALUES (%s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
                 [
                     (
                         aid,
