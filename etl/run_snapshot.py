@@ -26,6 +26,7 @@ sys.path.insert(0, str(REPO_ROOT))  # 允许 python etl/run_snapshot.py 直接�
 
 from etl.fetch.common import source_version  # noqa: E402
 from etl.fetch.sources import FETCHERS, fetch_source  # noqa: E402
+from etl.merge.traverse import load_traversal  # noqa: E402
 from etl.normalize.aopwiki import load_aopwiki  # noqa: E402
 from etl.normalize.compounds import load_compounds  # noqa: E402
 from etl.normalize.mechanisms import load_mechanisms  # noqa: E402
@@ -84,6 +85,8 @@ def stage_normalize(ctx: RunContext) -> None:
         ("pathways", load_pathways),  # 依赖 compounds 与 proteins
         ("reactome", load_reactome),  # 同上
         ("aopwiki", load_aopwiki),  # 依赖 compounds
+        # B 级遍历放在最后：它只用库里已有的 A 级记录
+        ("traversal", load_traversal),
     )
     for name, load in loaders:
         with psycopg.connect(ctx.dsn) as conn:

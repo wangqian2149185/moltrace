@@ -1,0 +1,31 @@
+# B 级确定性遍历的规则（CLAUDE.md §4）。
+# 规则写在这里，不写进业务逻辑：改参数不改代码，改了要在 DECISIONS.md 记理由。
+#
+# B 级的含义：本分子经若干步**策展记录的反应**生成某个产物，而该产物有一条 A 级作用关系。
+# 结论是"本分子的代谢产物作用于该靶点"，每一步都能回溯到具体的反应记录。
+# 这是沿着记录走，不是推断：任何一步没有记录就走不下去，也就不会有这条边。
+
+# 从查询分子数起，最多走几步反应。默认 2。
+max_hop = 2
+
+# 只沿这些证据级别的反应走。B 级不得由 B 级再派生，否则会越传越远。
+follow_tiers = ["A"]
+
+# 连续两步可否处在不同的亚细胞区室。来源库的区室填充稀疏，置为 false 会把绝大多数链条掐断。
+cross_compartment = true
+
+# 连续两步可否处在不同的器官。两步都写明了器官且不同时停下。
+cross_organ = false
+
+# 不作为落脚点的化合物：它们参与成百上千步反应，顺着走能把任意两个分子连起来。
+# 它们仍可以作为某一步的共底物或共产物出现，只是链条不从它们继续往下走。
+# 名称是来源库自己的名称，按参与步数从多到少列出，便于核对。
+[cofactors]
+"XLYOFNOQVPJJNP-UHFFFAOYSA-N" = "WATER（参与 1451 步）"
+"MYMOFIZGZYHOMD-UHFFFAOYSA-N" = "OXYGEN（379 步）"
+"MEFKEPWMEQBLKI-AIRLBKTGSA-O" = "S-腺苷甲硫氨酸（198 步，来源库未给名称）"
+"ZJUKTBDSGOFHSH-WFMPWKQPSA-N" = "S-ADENOSYLHOMOCYSTEINE（183 步）"
+"CURLTUGMZLYLDI-UHFFFAOYSA-N" = "CARBON DIOXIDE（163 步）"
+"NPYPAHLBTDXSSS-UHFFFAOYSA-N" = "POTASSIUM ION（98 步）"
+"MHAJPDPJQMAIIY-UHFFFAOYSA-N" = "HYDROGEN PEROXIDE（82 步）"
+"PTFCDOFLOPIGGS-UHFFFAOYSA-N" = "ZINC ION（43 步）"

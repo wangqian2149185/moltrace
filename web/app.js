@@ -416,7 +416,8 @@ function renderCanvas(){
     drawn.forEach((e,i) => {
       const p = whole ? g.box : layout.pos[e.t], y2 = p.y+p.h/2+(whole||edges.filter(x=>x.t===e.t).length>1 ? i%3*8 : 0);
       const on = edgeOn(e) && (whole ? g.nodes.some(nodeOn) : nodeOn(nodeOf(e.t)));
-      s += `<path class="edge ${on?'':'dim'}" ${whole ? `data-group="${layout.groups.findIndex(f => f.g===g)}"` : `data-eid="${esc(e.id)}"`} d="${path(p.x,y2)}" stroke="${CLS[e.cls].c}" stroke-width="2" marker-end="url(#ar-${e.cls})" stroke-opacity=".8"/>`;
+      /* B 级画成虚线：它不是来源库直接写的，是走出来的（CLAUDE.md §4） */
+      s += `<path class="edge ${on?'':'dim'}" ${whole ? `data-group="${layout.groups.findIndex(f => f.g===g)}"` : `data-eid="${esc(e.id)}"`} d="${path(p.x,y2)}" stroke="${CLS[e.cls].c}" stroke-width="2" marker-end="url(#ar-${e.cls})" stroke-opacity=".8"${e.tier==='B'?' stroke-dasharray="6 4"':''}/>`;
       if(!whole) s += `<text class="elabel ${on?'':'dim'}" x="${p.x+p.w+10}" y="${y2+3}">${esc(e.label)} · ${e.tier}</text>`;
       else s += `<text class="elabel ${on?'':'dim'}" x="${p.x+p.w-8}" y="${p.y+p.h-6-i*13}" text-anchor="end">${esc(e.label)} · ${e.tier}</text>`;
     });
@@ -475,10 +476,30 @@ function sourceHtml(s){
     ['来源备注', esc(s.comment)],
   ]) + (s.target_type==='SINGLE PROTEIN' ? '' : '<div class="src">来源记录的对象是整组靶点，没有对每个成员分别下结论。</div>') + '</div>';
 }
+/* B 级：这条边不是来源库直接写的，是沿策展反应走出来的。把每一步原样列出来，
+   让人能自己核对，而不是只给一个角标（CLAUDE.md §4） */
+function pathHtml(e){
+  const p = e.traversal_path;
+  if(!p) return '';
+  const nameOf = k => (nodeOf(k)||{}).en || k;
+  const steps = p.steps.map((x,i) => `<div class="ref"><b>第 ${i+1} 步</b> ${esc(x.from_name||nameOf(x.from))} → ${esc(x.to_name||nameOf(x.to))}
+      <div class="src">${esc(x.source_db)} 反应 ${esc(x.reaction)}${x.organ?` · ${esc(organZh(x.organ))}`:''}</div></div>`).join('');
+  const last = `<div class="ref"><b>终点</b> ${esc(nameOf(p.a_edge.compound)||p.a_edge.compound)} 对该靶点有 A 级作用关系
+      <div class="src">这一步是来源库直接策展的记录，不是走出来的</div></div>`;
+  const r = p.rules;
+  return sec(`遍历路径 · ${p.steps.length} 步`, steps + last
+    + `<div class="src">规则：最多 ${r.max_hop} 步 · 只沿 ${r.follow_tiers.join('、')} 级反应 ·
+        ${r.cross_organ?'允许跨器官':'不跨器官'} · ${r.cross_compartment?'允许跨区室':'不跨区室'} ·
+        ${r.cofactors.length} 个辅因子不作落脚点。规则写在 etl/merge/traversal.toml。</div>`);
+}
 function showEdge(e){
   const n = nodeOf(e.t);
   $('detail').innerHTML = `<div class="d-kind">作用关系 · ${CLS[e.cls].zh}</div><div class="d-name">${esc(slice.molecule.en)} → ${esc(n.symbol||n.id)}</div>
     <div class="d-en">${esc(e.label)}</div>${e.conflict?'<div class="nodata"><b>来源之间结论不一致</b></div>':''}`
+    + (e.tier==='B' ? `<div class="tip">这条关系来源库没有直接写。它是沿 ${e.hop_count} 步策展反应走出来的：
+        ${esc(slice.molecule.en)} 经代谢生成 ${esc((nodeOf(e.traversal_path.a_edge.compound)||{}).en || e.traversal_path.a_edge.compound)}，
+        而后者对该靶点有 A 级记录。每一步都列在下面，可逐条核对。</div>` : '')
+    + pathHtml(e)
     + refsHtml(e) + sec(`来源记录 · ${e.sources.length} 条`, e.sources.map(sourceHtml).join(''))
     + (e.share_alike ? '<div class="src">ChEMBL 派生数据，CC BY-SA 3.0（ShareAlike）</div>' : '');
 }
@@ -552,7 +573,9 @@ const pathwayUrl = x => x.source_db==='reactome'
 function showGroup(g){
   const sources = [...g.targets.values()];
   $('detail').innerHTML = `<div class="d-kind">靶点组</div><div class="d-name">${sources.map(s=>esc(s.target_name)).join('；')}</div>`
-    + [...new Map(slice.edges.filter(e => g.nodes.some(n => n.id===e.t)).map(e => [e.label+JSON.stringify(e.refs), e])).values()].map(e => sec(`作用 · ${esc(e.label)}`, '')+refsHtml(e)).join('')
+    + [...new Map(slice.edges.filter(e => g.nodes.some(n => n.id===e.t)).map(e => [e.label+JSON.stringify(e.refs), e])).values()].map(e => sec(`作用 · ${esc(e.label)}`, '')
+        + (e.tier==='B' ? `<div class="tip">这条关系来源库没有直接写，是沿 ${e.hop_count} 步策展反应走出来的。</div>` + pathHtml(e) : '')
+        + refsHtml(e)).join('')
     + sec('来源记录', sources.map(sourceHtml).join('')) + sec(`图中成员 · ${g.nodes.length} 个`, g.nodes.map(n => esc(n.symbol||n.id)).join('、'));
 }
 function locationHtml(l){
@@ -566,7 +589,9 @@ function showProtein(n){
   const none = (t, d) => `<div class="nodata"><b>${t}</b><br>${d}</div>`;
   $('detail').innerHTML = `<div class="d-kind">靶点蛋白 · ${n.cls.map(c=>CLS[c].zh).join('、')}</div><div class="d-name">${esc(n.symbol||n.id)}</div><div class="d-en">${esc(n.en)}</div>`
     + kv([['UniProt', link('https://www.uniprot.org/uniprotkb/'+n.id, n.id)], ['HGNC', (n.ids.hgnc||[]).map(esc).join('、')]])
-    + slice.edges.filter(e => e.t===n.id).map(e => sec(`作用 · ${esc(e.label)}`, '') + refsHtml(e) + sec('来源记录', e.sources.map(sourceHtml).join(''))).join('')
+    + slice.edges.filter(e => e.t===n.id).map(e => sec(`作用 · ${esc(e.label)}`, '')
+        + (e.tier==='B' ? `<div class="tip">这条关系来源库没有直接写，是沿 ${e.hop_count} 步策展反应走出来的。</div>` + pathHtml(e) : '')
+        + refsHtml(e) + sec('来源记录', e.sources.map(sourceHtml).join(''))).join('')
     + sec('器官', n.organs.length ? n.organs.map(o => `<div class="ref"><b>${esc(organZh(o.ub))}</b> ${esc(o.ub)} ${tierTag(o.tier)}<div class="src">人工整理，表示该蛋白在此器官有表达：${o.pmids.map(p=>link(`https://pubmed.ncbi.nlm.nih.gov/${p}/`,'PMID '+p)).join('、')}</div></div>`).join('')
       : none('无器官数据', '尚未整理该蛋白的器官文献。'))
     + sec('亚细胞定位 · 直接证据', direct.length ? direct.map(locationHtml).join('') : none('无直接证据的定位数据', n.locations_withheld ? `UniProt 另有 ${n.locations_withheld} 条仅由序列模型预测的记录，按规则不采用。` : 'UniProt 没有给出带直接证据的定位。'))

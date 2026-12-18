@@ -116,6 +116,14 @@ def coverage(conn, sid: str) -> dict[str, float | int]:
                JOIN tox_aop a ON a.id = s.aop_id WHERE a.snapshot_id = %(s)s"""
         )[0],
         "tox_gaps": one("SELECT count(*) FROM tox_gap WHERE snapshot_id = %(s)s")[0],
+        "b_edges": one("SELECT count(*) FROM edge WHERE snapshot_id = %(s)s AND tier = 'B'")[0],
+        "b_edges_one_hop": one(
+            "SELECT count(*) FROM edge WHERE snapshot_id = %(s)s AND tier = 'B' AND hop_count = 1"
+        )[0],
+        "molecules_with_b_edges": one(
+            """SELECT count(DISTINCT e.source_entity) FROM edge e
+               WHERE e.snapshot_id = %(s)s AND e.tier = 'B'"""
+        )[0],
         "reactions": reactions,
         "reaction_pathways": pathways,
         "reactions_with_organ": with_organ,
@@ -193,6 +201,12 @@ def report(sid: str, c: dict) -> str:
 | 结构未查询 | {share("proteins_structure_not_queried", "target_proteins")} |
 | 没有直接证据的亚细胞定位 | {share("proteins_without_direct_location", "target_proteins")} |
 | 有器官数据 | {share("proteins_with_organs", "target_proteins")} |
+
+| B 级确定性遍历 | 数量 |
+|---|---|
+| 走出来的作用关系 | {c["b_edges"]:,} |
+| 其中一步可达 | {share("b_edges_one_hop", "b_edges")} |
+| 有 B 级关系的分子 | {c["molecules_with_b_edges"]:,} |
 
 | 毒理级联 | 数量 |
 |---|---|

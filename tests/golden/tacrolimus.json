@@ -375,6 +375,8 @@
     "label": "INHIBITOR",
     "tier": "A",
     "conflict": false,
+    "hop_count": null,
+    "traversal_path": null,
     "source_db": "chembl",
     "source_record_id": "386",
     "share_alike": true,

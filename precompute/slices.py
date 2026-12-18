@@ -64,7 +64,8 @@ def _load(conn, sid: str) -> dict:
     cur = conn.cursor(row_factory=dict_row)
     edges = cur.execute(
         """SELECT e.id, c.primary_id AS inchikey, p.primary_id AS target, e.interaction,
-                  e.class::text AS class, e.tier::text AS tier, e.conflict_flag
+                  e.class::text AS class, e.tier::text AS tier, e.conflict_flag,
+                  e.hop_count, e.traversal_path
            FROM edge e JOIN entity c ON c.id = e.source_entity AND c.type = 'compound'
            JOIN entity p ON p.id = e.target_entity
            WHERE e.snapshot_id = %s
@@ -423,6 +424,9 @@ def build_slice(sid: str, inchikey: str, edges: list[dict], data: dict) -> dict:
                 "label": e["interaction"],
                 "tier": e["tier"],
                 "conflict": e["conflict_flag"],
+                # B 级专用：走了几步，每一步是哪条反应记录（CLAUDE.md §4）
+                "hop_count": e["hop_count"],
+                "traversal_path": e["traversal_path"],
                 "source_db": sources[0]["source_db"],
                 "source_record_id": sources[0]["source_record_id"],
                 "share_alike": any(s["share_alike"] for s in sources),
