@@ -223,8 +223,14 @@ def load_traversal(conn, snapshot_id: str, raw: Path) -> dict[str, int]:
                     }
                     for s in e["path"]
                 ],
-                # 最后一步不是反应，是终点产物自己的那条 A 级作用关系
-                "a_edge": {"id": e["from_edge"], "compound": e["via"], "target": e["target"]},
+                # 最后一步不是反应，是终点产物自己的那条 A 级作用关系。
+                # 这里只记它的稳定身份（分子、靶点、作用类型），不记数据库自增号：
+                # 自增号在不同库里不一样，写进切片会让同一份快照在两个库里产出不同的文件。
+                "a_edge": {
+                    "compound": e["via"],
+                    "target": e["target"],
+                    "interaction": e["interaction"],
+                },
             }
             new_id = cur.execute(
                 """INSERT INTO edge (snapshot_id, source_entity, target_entity, interaction, class,

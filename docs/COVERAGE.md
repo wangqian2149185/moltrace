@@ -1,6 +1,6 @@
 # 覆盖率报告
 
-快照：`2026-12-chembl37-uniprot2026_04-pharmgkb2026_12_05-reactome98`。由 `python -m precompute.golden` 生成，请勿手改。
+快照：`2026-12-chembl37-uniprot2026_04-pharmgkb2026_12_05-reactome98-aopwiki2026_10`。由 `python -m precompute.golden` 生成，请勿手改。
 
 | 分子 | 数量 |
 |---|---|

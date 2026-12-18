@@ -350,3 +350,9 @@
 
 **复现**：同一产物有多条等长链时取反应记录号排序最小的那条，结果与输入顺序无关，重跑逐行一致。
 **影响**：`etl/merge/traversal.toml`、`etl/merge/traverse.py`、`etl/run_snapshot.py`、`precompute/slices.py`、`web/app.js`、`tests/test_traverse.py`。
+
+## 2026-12-17 · 切片里不得出现数据库自增号
+**事实**：M3 · P7 的空库全量重建查出，3,401 份切片里有 32 份与现库逐字节不同。差异只有一处：B 级边把终点那条 A 级边的 `edge.id` 写进了 `traversal_path`。自增号是每个库各自分配的，两个库必然不同。
+**决策**：切片里只记实体的稳定身份。`a_edge` 改为记分子 InChIKey、靶点 UniProt 号与作用类型，不记自增号。数据库里的 `edge.derived_from` 仍是自增号外键，那是库内部的事，不进切片。
+**为什么重要**：ETL 幂等（CLAUDE.md §5）要求同一快照重跑结果一致。同一个库里重跑是一致的——自增号没变——所以这个问题只有真的换一个空库重建才会暴露。以后新增任何写进切片的字段，都要问一句"换个库还一样吗"。
+**影响**：`etl/merge/traverse.py`、`tests/golden/*.json`。
