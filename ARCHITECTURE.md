@@ -87,9 +87,9 @@
 **验收**：对乙酰氨基酚的代谢边从 C 级升到 A 级
 
 ### M3 · 毒理与级联（持续）
-- [ ] AOP-Wiki XML 导入，MIE/KE/AO 映射到 UBERON + GO-CC
-- [ ] B 级确定性遍历实现（可配置 max_hop，可回溯路径）
-- [ ] CTD / ToxCast 作为"硬性指标"证据类型接入
+- [x] AOP-Wiki XML 导入，MIE/KE/AO 映射到 UBERON + CL，见 DECISIONS.md 2026-12-17
+- [x] B 级确定性遍历实现（规则在 `etl/merge/traversal.toml`，路径可完整回溯）
+- [ ] CTD / ToxCast 作为"硬性指标"证据类型接入（暂缓，见 M3_TASKS.md 文末）
 
 ### M4 · 工程化
 - [ ] snapshot 版本管理与回滚

@@ -18,10 +18,12 @@ The full set of constraints is in [CLAUDE.md](CLAUDE.md) (in Chinese).
 
 ## Status
 
-Early development (milestone M1). The web page reads real snapshot data: ChEMBL
-mechanisms of action for 2,880 molecules with UniProt protein details, plus 3,058 curated metabolic and
-transport steps from PharmGKB and Reactome. Toxicological pathways are not integrated yet, and the page
-says so.
+Early development (milestone M3). The web page reads real snapshot data: ChEMBL
+mechanisms of action for 2,880 molecules with UniProt protein details, 3,058 curated metabolic and
+transport steps from PharmGKB and Reactome, and 93 human adverse outcome pathways from AOP-Wiki
+(389 events, 468 relations). Relations the sources state directly are tier A; 130 more are derived by
+walking at most two curated reactions, shown dashed with their full path. A molecule with no record in
+an integrated source is shown as "no record", with the reason.
 
 ## Documentation
 
@@ -34,6 +36,7 @@ The documents below are in Chinese.
 | `ARCHITECTURE.md` | Architecture, the three rendering layers, milestones and open questions |
 | `M1_TASKS.md` | Step-by-step M1 tasks with acceptance criteria |
 | `M2_TASKS.md` | Step-by-step M2 tasks: pathway integration |
+| `M3_TASKS.md` | Step-by-step M3 tasks: toxicology and cascades |
 | `DECISIONS.md` | Decision log. Changes to sources, identifiers or evidence tiers must be recorded here |
 | `docs/COVERAGE.md` | Coverage report for the current snapshot |
 | `db/schema.sql` | Schema of the normalized graph |
